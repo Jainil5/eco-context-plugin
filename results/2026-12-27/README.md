@@ -72,7 +72,22 @@ systems spent 38% of their budget on per-sentence headers; `core/compact.py` wri
 the measure closest to what a reader needs, moves significantly only at B=1000 (+0.016 [+0.003, +0.031]). Whole-turn
 BM25 still scores higher on gold content, because including a turn credits all of its sentences.
 
-FULL_PLACEHOLDER
+### Whole history (~115K tokens), ids blinded, dev, n = 94, exploratory
+
+Only the 50 turns BM25 ranks highest are split into sentences and embedded. That is 10.5% of the history's tokens and
+keeps 90.4% of the gold turns (`scripts/gate_recall.py`), so no vectors need to be stored for the rest.
+
+| System | answer present B=250 | B=500 | B=1000 | gold content B=500 |
+|---|---|---|---|---|
+| ECO-compact | 0.452 | 0.505 | 0.543 | **0.404** |
+| Rank order, compact | 0.457 | 0.500 | 0.543 | 0.401 |
+| ECO-spans | **0.473** | **0.527** | 0.537 | 0.381 |
+| Rank order, old rendering | 0.457 | 0.511 | **0.548** | 0.385 |
+| BM25, whole turns | 0.362 | 0.431 | 0.489 | 0.675 |
+
+Sentence systems hold nearly the answer presence they have when handed only the evidence sessions, and all beat
+whole-turn BM25. The compact rendering again carries more gold content (+0.041, +0.022, +0.035 over ECO-spans, every CI
+above zero) but **does not raise answer presence here** (-0.021, -0.021, +0.005, no CI excluding zero).
 
 ## Two problems found on the way
 

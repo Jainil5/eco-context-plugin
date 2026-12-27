@@ -1,0 +1,13 @@
+system,baseline,budget,metric,n,mean_diff,ci_low,ci_high,better,worse,run_id
+eco_compact,bm25,250,content_recall,94,-0.2038,-0.2713,-0.1356,20,59,20261227-180603_compare_dev_full_recall
+eco_compact,eco_spans,250,content_recall,94,0.0408,0.0224,0.0614,22,1,20261227-180603_compare_dev_full_recall
+eco_compact,span_hybrid,250,content_recall,94,0.0319,0.0132,0.0523,19,4,20261227-180603_compare_dev_full_recall
+eco_compact,span_hybrid_compact,250,content_recall,94,-0.0158,-0.0301,-0.0027,5,13,20261227-180603_compare_dev_full_recall
+eco_compact,bm25,500,content_recall,94,-0.2715,-0.3464,-0.1958,22,63,20261227-180603_compare_dev_full_recall
+eco_compact,eco_spans,500,content_recall,94,0.0224,0.0125,0.0334,16,0,20261227-180603_compare_dev_full_recall
+eco_compact,span_hybrid,500,content_recall,94,0.0191,0.0092,0.0299,14,1,20261227-180603_compare_dev_full_recall
+eco_compact,span_hybrid_compact,500,content_recall,94,0.0026,-0.009,0.0152,6,6,20261227-180603_compare_dev_full_recall
+eco_compact,bm25,1000,content_recall,94,-0.2589,-0.327,-0.1881,17,64,20261227-180603_compare_dev_full_recall
+eco_compact,eco_spans,1000,content_recall,94,0.0345,0.0188,0.0519,20,1,20261227-180603_compare_dev_full_recall
+eco_compact,span_hybrid,1000,content_recall,94,0.0357,0.0212,0.0521,20,0,20261227-180603_compare_dev_full_recall
+eco_compact,span_hybrid_compact,1000,content_recall,94,0.0013,-0.0139,0.0145,5,2,20261227-180603_compare_dev_full_recall
