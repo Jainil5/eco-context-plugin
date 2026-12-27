@@ -1,0 +1,17 @@
+system,system_name,budget,qtype,n,accuracy,accuracy_ci_low,accuracy_ci_high,verbatim_recall,verbatim_recall_ci_low,verbatim_recall_ci_high,evidence_recall,evidence_recall_ci_low,evidence_recall_ci_high,avg_context_tokens,avg_view_tokens,llm_build_tokens_per_q,llm_query_tokens_per_query,embedding_tokens_per_q,run_id
+bm25,bm25_turns,128,ALL,94,,,,0.3488,0.2791,0.4241,0.3488,0.2791,0.4241,104.4,5751.3,0,0,0,20261227-163112_compare_dev_oracle_recall
+eco_spans,ECO-spans,128,ALL,94,,,,0.0,0.0,0.0,0.4832,0.4078,0.5621,117.9,5751.3,0,0,5804,20261227-163112_compare_dev_oracle_recall
+span_hybrid,span_hybrid_rrf,128,ALL,94,,,,0.0,0.0,0.0,0.5656,0.4876,0.6472,117.6,5751.3,0,0,5804,20261227-163112_compare_dev_oracle_recall
+span_mmr,span_mmr,128,ALL,94,,,,0.0,0.0,0.0,0.5426,0.461,0.6259,117.3,5751.3,0,0,5804,20261227-163112_compare_dev_oracle_recall
+bm25,bm25_turns,250,ALL,94,,,,0.6023,0.5236,0.68,0.6023,0.5236,0.68,222.6,5751.3,0,0,0,20261227-163112_compare_dev_oracle_recall
+eco_spans,ECO-spans,250,ALL,94,,,,0.0,0.0,0.0,0.7534,0.6832,0.8227,236.3,5751.3,0,0,5804,20261227-163112_compare_dev_oracle_recall
+span_hybrid,span_hybrid_rrf,250,ALL,94,,,,0.0,0.0,0.0,0.7812,0.7113,0.8457,236.3,5751.3,0,0,5804,20261227-163112_compare_dev_oracle_recall
+span_mmr,span_mmr,250,ALL,94,,,,0.0,0.0,0.0,0.7383,0.6645,0.8106,236.4,5751.3,0,0,5804,20261227-163112_compare_dev_oracle_recall
+bm25,bm25_turns,500,ALL,94,,,,0.7472,0.6704,0.8227,0.7472,0.6704,0.8227,462.2,5751.3,0,0,0,20261227-163112_compare_dev_oracle_recall
+eco_spans,ECO-spans,500,ALL,94,,,,0.0,0.0,0.0,0.8805,0.827,0.9284,479.6,5751.3,0,0,5804,20261227-163112_compare_dev_oracle_recall
+span_hybrid,span_hybrid_rrf,500,ALL,94,,,,0.0,0.0,0.0,0.8699,0.8121,0.9215,479.4,5751.3,0,0,5804,20261227-163112_compare_dev_oracle_recall
+span_mmr,span_mmr,500,ALL,94,,,,0.0,0.0,0.0,0.8867,0.833,0.9348,479.0,5751.3,0,0,5804,20261227-163112_compare_dev_oracle_recall
+bm25,bm25_turns,1000,ALL,94,,,,0.8243,0.7576,0.8892,0.8243,0.7576,0.8892,955.5,5751.3,0,0,0,20261227-163112_compare_dev_oracle_recall
+eco_spans,ECO-spans,1000,ALL,94,,,,0.0,0.0,0.0,0.9401,0.9,0.9741,964.6,5751.3,0,0,5804,20261227-163112_compare_dev_oracle_recall
+span_hybrid,span_hybrid_rrf,1000,ALL,94,,,,0.0,0.0,0.0,0.9374,0.8956,0.9723,964.9,5751.3,0,0,5804,20261227-163112_compare_dev_oracle_recall
+span_mmr,span_mmr,1000,ALL,94,,,,0.0,0.0,0.0,0.9321,0.8887,0.9681,965.7,5751.3,0,0,5804,20261227-163112_compare_dev_oracle_recall

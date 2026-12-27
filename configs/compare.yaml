@@ -29,6 +29,13 @@ compare:
   # honest n=94 test, and the 12-question numbers stay in the record.
   # TESTED 2026-10-25: PRIMARY failed (memorycpt +0.181 significant at B=250), SECONDARY held. Full verdict:
   # README "The architecture claim, tested" section; canonical run 20261025-164642_compare_dev_oracle_qa.
+  # Compact rendering, registered 2026-12-27 after dev run 20261227-170413 and before its test run (oracle view, all
+  # answerable test questions, systems bm25, eco_spans, span_hybrid, span_hybrid_compact, eco_compact):
+  #   PRIMARY   - eco_compact delivers more gold evidence than eco_spans at the same budget: content_recall higher at
+  #               B=250, 500 and 1000 with every 95% paired CI above zero, and answer_in_ctx not lower with a CI
+  #               excluding zero at any of them.
+  #   OBJECTIVE - eco_compact against span_hybrid_compact (same rendering, plain rank order). Dev shows no clear
+  #               difference; unless the CI excludes zero the gain belongs to the rendering, not to coverage.
   systems: [eco_spans, span_hybrid, span_mmr, eco, bm25, hybrid, mmr]
   workers: 8
   pool_models: null        # e.g. [openai/gpt-oss-20b] to pin one provider from model.py LLM_POOL
