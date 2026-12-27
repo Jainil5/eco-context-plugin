@@ -1,0 +1,13 @@
+system,baseline,budget,metric,n,mean_diff,ci_low,ci_high,better,worse,run_id
+span_hybrid_compact,bm25,250,answer_in_ctx,376,0.0572,0.0253,0.0904,38,13,20261227-170609_compare_test_oracle_recall
+span_hybrid_compact,eco_compact,250,answer_in_ctx,376,0.0066,-0.004,0.0186,6,2,20261227-170609_compare_test_oracle_recall
+span_hybrid_compact,eco_spans,250,answer_in_ctx,376,0.0146,-0.004,0.0332,12,6,20261227-170609_compare_test_oracle_recall
+span_hybrid_compact,span_hybrid,250,answer_in_ctx,376,0.0106,-0.0053,0.0279,9,5,20261227-170609_compare_test_oracle_recall
+span_hybrid_compact,bm25,500,answer_in_ctx,376,0.0199,-0.0027,0.0426,21,12,20261227-170609_compare_test_oracle_recall
+span_hybrid_compact,eco_compact,500,answer_in_ctx,376,0.004,-0.004,0.0133,3,2,20261227-170609_compare_test_oracle_recall
+span_hybrid_compact,eco_spans,500,answer_in_ctx,376,0.0066,-0.0106,0.0239,9,6,20261227-170609_compare_test_oracle_recall
+span_hybrid_compact,span_hybrid,500,answer_in_ctx,376,0.0066,-0.0093,0.0239,9,6,20261227-170609_compare_test_oracle_recall
+span_hybrid_compact,bm25,1000,answer_in_ctx,376,0.0213,0.0066,0.0372,16,5,20261227-170609_compare_test_oracle_recall
+span_hybrid_compact,eco_compact,1000,answer_in_ctx,376,-0.0053,-0.012,0.0,0,3,20261227-170609_compare_test_oracle_recall
+span_hybrid_compact,eco_spans,1000,answer_in_ctx,376,0.0106,-0.0013,0.0239,8,2,20261227-170609_compare_test_oracle_recall
+span_hybrid_compact,span_hybrid,1000,answer_in_ctx,376,0.0106,-0.0013,0.0239,8,2,20261227-170609_compare_test_oracle_recall

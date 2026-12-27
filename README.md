@@ -10,6 +10,24 @@ The result this repo is organized around is the first table under **Results**: o
 other table is something smaller than the system — a proxy that makes no LLM calls, a granularity control, or one
 objective mechanism switched on inside `eco_spans` — and is labelled as such.
 
+## Newest result (2026-12-27): repair outdated memory, do not drop it
+
+A coding agent's memory goes out of date as the code changes, and the common answer, including our own paper's design,
+is to drop what no longer matches. Replaying real fixes from SWE-bench in history order says otherwise: over 1,291
+later tasks in four held-out repositories, dropping outdated fixes makes the context *worse* at pointing to the right
+files, and among the ten most relevant memories an outdated one is 1.37 times [1.25, 1.51] as likely to be useful as
+an intact one. **ECO-locate** (`systems/coding/`) keeps the lesson and its location, follows moved files, removes only
+code lines that no longer exist, and picks fixes to cover the code locations that past fixes vote for.
+
+![Recall against context budget](results/2026-12-27/replay_test.png)
+
+It beats relevance-only retrieval at 500 and 1,000 tokens (pre-registered); from 2,000 tokens the file-level advantage
+disappears, and most of the gain is the compact rendering. This measures whether the context points at the right
+code. No agent was run, so it is **not** a task-success result. Full tables, controls and caveats:
+[`results/2026-12-27/README.md`](results/2026-12-27/README.md).
+
+Everything below is the earlier LongMemEval study.
+
 ## The idea
 
 Top-k retrieval ranks and cuts: it fills the budget with the highest-scoring turns, and turns that score alike tend to
@@ -574,11 +592,14 @@ configs/            base.yaml, compare.yaml, splits/
 core/               shared plumbing: data + views, llm client/cache/cost, retrieval, eval, runner
 systems/            one package per system: baselines/, eco/ (select.py the solver, objective.py the mechanisms,
                     spans.py the span-level system, method.py the turn-level one), refind/, memorycpt/
-scripts/            run_compare.py, make_table.py, paired_compare.py, score_traces.py, efficiency.py,
+                    coding/ (state.py code validity, policies.py which past fixes are shown and how)
+scripts/            build_coding_bench.py, run_replay.py, stale_value.py, make_replay_figure.py (coding replay),
+                    bridge_check.py, run_compare.py, make_table.py, paired_compare.py, score_traces.py, efficiency.py,
                     redundancy.py, mechanisms.py, sweep_eco.py, sweep_spans.py, readme_results.py,
                     prepare_data.py, list_models.py
 tests/              pytest suite (no network or paid LLM calls)
-results/tables/     generated CSVs
+results/tables/     generated CSVs up to 2026-11
+results/<date>/     one folder per later round (set ECO_TABLES)
 ```
 
 Add a system: create `systems/<name>/`, implement `build_memory(q)` and

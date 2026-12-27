@@ -1,0 +1,13 @@
+system,baseline,budget,metric,n,mean_diff,ci_low,ci_high,better,worse,run_id
+eco_compact,bm25,250,content_recall,376,-0.2216,-0.2586,-0.1845,81,233,20261227-170609_compare_test_oracle_recall
+eco_compact,eco_spans,250,content_recall,376,0.0564,0.0454,0.0684,117,7,20261227-170609_compare_test_oracle_recall
+eco_compact,span_hybrid,250,content_recall,376,0.0579,0.0457,0.0711,117,11,20261227-170609_compare_test_oracle_recall
+eco_compact,span_hybrid_compact,250,content_recall,376,-0.0033,-0.0107,0.0039,24,33,20261227-170609_compare_test_oracle_recall
+eco_compact,bm25,500,content_recall,376,-0.2197,-0.2554,-0.185,61,246,20261227-170609_compare_test_oracle_recall
+eco_compact,eco_spans,500,content_recall,376,0.0775,0.0646,0.0911,131,0,20261227-170609_compare_test_oracle_recall
+eco_compact,span_hybrid,500,content_recall,376,0.0782,0.0654,0.0924,135,1,20261227-170609_compare_test_oracle_recall
+eco_compact,span_hybrid_compact,500,content_recall,376,0.0044,-0.0037,0.0123,29,16,20261227-170609_compare_test_oracle_recall
+eco_compact,bm25,1000,content_recall,376,-0.1596,-0.1926,-0.1266,61,217,20261227-170609_compare_test_oracle_recall
+eco_compact,eco_spans,1000,content_recall,376,0.0703,0.0581,0.0829,122,0,20261227-170609_compare_test_oracle_recall
+eco_compact,span_hybrid,1000,content_recall,376,0.0768,0.0628,0.0908,129,1,20261227-170609_compare_test_oracle_recall
+eco_compact,span_hybrid_compact,1000,content_recall,376,0.0063,-0.0002,0.0128,26,12,20261227-170609_compare_test_oracle_recall

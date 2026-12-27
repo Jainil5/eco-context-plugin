@@ -92,3 +92,32 @@ vs `span_hybrid` 0.713 and `bm25` 0.702 at B=500 — no CI excluding zero, one o
 and D-005 says the reframe cannot be about LongMemEval selection either. Two things must be settled before paid runs:
 a reader stronger than `gpt-oss-20b` with a **different** judge, and a power analysis that shrinks the ≈19,200-row grid
 to an affordable pre-registered subset.
+
+## D-009 · 2026-12-27 · The code had drifted from the paper; the coding setting is now the main line
+
+The paper's ECO selects *agent experiences* with a validity check against the current code. The repo's ECO selected
+*chat sentences* on LongMemEval, where validity does not exist and every selector ties. The replay in
+`systems/coding/` tests the paper's own setting without an LLM. LongMemEval stays as the secondary, chat setting.
+
+## D-010 · 2026-12-27 · Validity is a repair signal, not a gate
+
+Run `20261227-165439_replay_test` (n = 1,291, rule in `configs/replay.yaml` committed first): the hard gate lowers
+file_recall@5 by 0.103 and 0.131 at B=500 and 1000; H1's retrieval half is refuted. `eco-locate` passes its primary
+claim. `20261227-172639_stale_value_test`: outdated experiences are the more useful ones (1.37, exploratory). The
+paper's utility equation, Algorithm 1 and "no experiments were run" need to change if this is used; a draft is in
+`results/2026-12-27/paper_section_draft.tex`.
+
+Plain file_recall was the first metric and was dropped as a criterion on dev, before the test run: a list of
+often-fixed paths scored 0.92 on it.
+
+## D-011 · 2026-12-27 · Session ids are blinded in the full view
+
+All 948 gold session ids start with `answer_`, none of the 22,919 others do, and contexts print them. The n=8
+full-view probes of 2026-10-24 (`005417`, `010714`) were run with the leak and should not be cited.
+
+## Next, in order
+
+1. Task success: a real agent on SWE-bench Verified with four arms (no memory, relevance, gate, eco-locate). Needs a
+   paid model and an execution sandbox. This decides whether the finding matters; REM reports it may not.
+2. Necessity N and task compatibility T can only be estimated from those agent outcomes. Neither is tested yet.
+3. LongMemEval QA for `eco_compact` with a reader and a different judge.

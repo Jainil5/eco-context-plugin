@@ -1,0 +1,29 @@
+% DRAFT for Section VIII (ECO agenda). Not part of the submitted manuscript; authors decide.
+% If used, these statements elsewhere must change with it:
+%   - Section VIII opening: "No experiments were run, and no performance claims are made."
+%   - Threats to Validity, "The ECO agenda": "a conceptual synthesis, not an empirical result"
+%   - the utility equation and Algorithm 1: validity as a hard gate
+%   - abstract and conclusion: "a hard validity gate"
+\subsection{Preliminary Replay Study: Gate or Repair?}
+\label{sec:ecopilot}
+The retrieval half of H1 was tested without running an agent. Fixes from SWE-bench~\cite{jimenez2023swebench} were
+replayed in order: a fix becomes an experience only at the commit where its code appears in the repository history,
+and every later issue is a task. Two repositories (pytest, xarray) were used for design and four (sphinx,
+scikit-learn, sympy, django) were run once, under a rule fixed in advance. Of their tasks, 1,291 have at least one earlier
+experience in a file that the real fix changes. The measure is the share of truly changed files among the first five
+files named by the context.
+
+Only 35\% of the stored experiences are still fully valid ($V=1$) at the time of an average task. Gating on $V=1$
+lowered the measure relative to relevance-only retrieval at both 500 tokens (0.238 against 0.341; difference $-0.103$,
+95\% CI $[-0.124,-0.081]$) and 1,000 tokens (0.316 against 0.447; $-0.131$, $[-0.155,-0.107]$), in all four
+repositories. H1 is therefore refuted in its retrieval half. A likely reason is that change itself is informative: among
+the ten most relevant experiences, one whose code had changed was 1.37 times as likely to concern a file of the
+current fix as an unchanged one (95\% CI $[1.25,1.51]$; 1.29, $[1.16,1.43]$, for single-file fixes). This second
+analysis was exploratory, and scikit-learn showed no difference.
+
+The result suggests treating validity as a repair signal rather than a gate: keep the lesson and its location, follow
+moved files, and drop only the code lines that no longer exist. Combined with a compact rendering and a submodular
+objective over code locations, this reached 0.495 at 500 tokens ($+0.153$, $[0.134,0.174]$, over relevance-only) and
+0.502 at 1,000 ($+0.055$, $[0.038,0.072]$); from 2,000 tokens the advantage on this measure disappears. Ablations
+attribute most of the gain to the compact rendering and a smaller, significant part to repair. The study measures
+whether the context points at the right code, not whether an agent resolves the issue, which remains to be tested.
