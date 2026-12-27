@@ -14,7 +14,7 @@ warnings.filterwarnings("ignore", message="No price")
 
 import json  # noqa: E402
 
-from core.config import CONFIG_DIR, REPO_ROOT, load_config  # noqa: E402
+from core.config import CONFIG_DIR, REPO_ROOT, TABLES_DIR, load_config  # noqa: E402
 from core.data.longmemeval import load_longmemeval  # noqa: E402
 from core.data.split import load_split, stratified_dev  # noqa: E402
 from core.data.views import apply_view  # noqa: E402
@@ -91,7 +91,7 @@ for (s, b), rs in sorted(agg.items(), key=lambda x: (x[0][1], x[0][0])):
     print(f"{s:<12}{b:>6}{len(rs):>5}{(sum(v) / len(v) if v else float('nan')):>17.3f}"
           f"{sum(r['n_tokens'] for r in rs) / len(rs):>8.0f}")
 if rows:
-    for path in build_tables(run, REPO_ROOT / "results" / "tables"):
+    for path in build_tables(run, TABLES_DIR):
         print(f"wrote {path.relative_to(REPO_ROOT)}")
 if (run / "errors.jsonl").exists():
     print(f"\n{sum(1 for _ in open(run / 'errors.jsonl'))} jobs failed; see {(run / 'errors.jsonl').relative_to(REPO_ROOT)}")

@@ -36,3 +36,31 @@ def build_span_index(turns, services, qid: str, min_tokens: int = 8) -> SpanInde
     texts = [s.text for s in spans] or [""]
     return SpanIndex(qid=qid, turns=turns, spans=spans, bm25=BM25Index(texts),
                      dense=DenseIndex(texts, services.embedder, qid=qid))
+
+
+def gate_turns(turns: list, query: str, k: int) -> list:
+    """The k turns BM25 ranks highest for the query, in their original order.
+
+    First stage for the full haystack (~500 turns, ~115K tokens): sentences are split and embedded only inside the
+    turns that survive, so no sentence vectors have to be stored for the rest of the history.
+    """
+    if len(turns) <= k:
+        return turns
+    keep = sorted(i for i, _ in BM25Index([t.text for t in turns]).rank(query)[:k])
+    return [turns[i] for i in keep]
+
+
+def span_memory(q, services, min_tokens: int = 8, pool_turns: int | None = None) -> dict:
+    """Memory of a span system: the full span index, or just the turns when a query-time gate builds it later."""
+    if pool_turns is None:
+        return {"qid": q.qid, "index": build_span_index(q.haystack, services, q.qid, min_tokens)}
+    return {"qid": q.qid, "turns": q.haystack, "pool_turns": pool_turns, "min_tokens": min_tokens, "by_query": {}}
+
+
+def span_index(memory: dict, query: str, services) -> SpanIndex:
+    if "index" in memory:
+        return memory["index"]
+    if query not in memory["by_query"]:
+        turns = gate_turns(memory["turns"], query, memory["pool_turns"])
+        memory["by_query"][query] = build_span_index(turns, services, memory["qid"], memory["min_tokens"])
+    return memory["by_query"][query]

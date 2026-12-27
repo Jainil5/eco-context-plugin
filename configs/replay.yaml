@@ -1,0 +1,32 @@
+extends: base.yaml
+
+# Chronological replay (scripts/run_replay.py): past fixes as agent memory, evaluated against real later fixes.
+# Pre-registered 2026-12-27, after tuning on dev (pytest, xarray) and before any run on the test repositories.
+# Frozen: eco-locate tau 2, entity_share 0.3 (best mean of file_recall@5 + entity_recall over the four budgets, 15
+# settings); paper_lambda 0.03 (the paper's own best of 0, 0.03, 0.1, 0.3 by the same rule).
+# Plain file_recall is reported but is not a criterion: `hot-files`, a bare list of often-fixed paths, wins it.
+#   PRIMARY    eco-locate beats `relevance` on file_recall@5 AND entity_recall at B=500 and B=1000, every 95% paired
+#              bootstrap CI above zero. FAIL otherwise.
+#   H1 (paper) the hard gate V=1 "does not reduce" usefulness against relevance-only retrieval. REFUTED on its
+#              retrieval half if relevance+gate is below `relevance` on file_recall@5 at B=500 and B=1000 with both
+#              CIs below zero.
+#   PARTS      eco-locate vs pointer+refresh = the objective; pointer+refresh vs pointer = the repair. Reported as
+#              no measurable difference unless the CI excludes zero.
+# stale_lines is zero for every refresh policy BY CONSTRUCTION; it is a property of the design, not a finding.
+budgets: [500, 1000, 2000, 4000]
+replay:
+  dev: [pytest, xarray]                                   # design and debugging only
+  test: [sphinx, scikit-learn, sympy, django]             # run once
+  key_chars: 1500                                         # issue text used as retrieval key and as query
+  paper_lambda: 0.03                                      # redundancy weight of the paper's Algorithm 1; chosen on dev
+  contrasts:
+    - [eco-locate, relevance]
+    - [relevance+gate, relevance]
+    - [eco-locate, paper]
+    - [eco-locate, pointer+refresh]
+    - [eco-locate, eco-refresh]
+    - [pointer+refresh, pointer]
+    - [eco-locate, recent-pointer+refresh]
+    - [eco-locate, hot-files]
+    - [paper, paper-no-gate]
+    - [relevance+refresh, relevance]

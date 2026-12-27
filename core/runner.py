@@ -64,7 +64,8 @@ class Runner:
 
     def run_one(self, q: Question, system: str, budgets: list[int]) -> list[dict]:
         chat_model = self.chat_for(q.qid)
-        method = build_system(system, self.services(system, chat_model), self.cfg.get("construction_parallel", 4))
+        method = build_system(system, self.services(system, chat_model), self.cfg.get("construction_parallel", 4),
+                              self.cfg.get("span_pool_turns"))
         tok = get_tokenizer()
         t0 = time.perf_counter()
         with self.qid_lock(q.qid):  # index/embed the shared haystack once, not once per system

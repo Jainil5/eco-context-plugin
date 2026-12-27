@@ -12,7 +12,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from core.config import REPO_ROOT  # noqa: E402
+from core.config import REPO_ROOT, TABLES_DIR  # noqa: E402
 
 run = Path(sys.argv[1])
 run = run if run.is_absolute() else REPO_ROOT / run
@@ -45,7 +45,7 @@ for b in sorted({b for _, b in vals}):
 
 suffix = "" if preds_file == "predictions.jsonl" else f"_{Path(preds_file).stem}"
 name = f"{run.name}_paired_{system}{suffix}" + ("" if metric == "verbatim_recall" else f"_{metric}")
-out = REPO_ROOT / "results" / "tables" / f"{name}.csv"
+out = TABLES_DIR / f"{name}.csv"
 with open(out, "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0]))
     w.writeheader()

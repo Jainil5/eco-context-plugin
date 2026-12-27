@@ -17,6 +17,9 @@ dependencies = [
     "langchain-nvidia-ai-endpoints==1.4.3",
 ]
 
+[project.optional-dependencies]
+onnx = ["onnxruntime>=1.20", "tokenizers>=0.20,<1"]  # embeddings without Ollama (core/llm/onnx_embed.py)
+
 [dependency-groups]
 dev = [
     "matplotlib>=3.11.2",

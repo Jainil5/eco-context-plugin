@@ -20,14 +20,17 @@ SPAN_VARIANTS = {
 }
 
 LLM_FREE = {"recent", "bm25", "dense", "hybrid", "mmr", "oracle", "eco",
-            "span_hybrid", "span_mmr"} | set(SPAN_VARIANTS)
+            "span_hybrid", "span_mmr", "span_hybrid_compact", "eco_compact"} | set(SPAN_VARIANTS)
 NEEDS_EMBEDDINGS = {"dense", "hybrid", "mmr", "oracle", "eco", "eco_facts", "memorycpt",
-                    "span_hybrid", "span_mmr"} | set(SPAN_VARIANTS)
+                    "span_hybrid", "span_mmr", "span_hybrid_compact", "eco_compact"} | set(SPAN_VARIANTS)
 
 
-def build_system(name: str, services: Services, construction_parallel: int = 4):
+def build_system(name: str, services: Services, construction_parallel: int = 4,
+                 pool_turns: int | None = None):
+    """pool_turns: span systems only - split and embed sentences just for the BM25 top turns (full-haystack runs)."""
     from systems.baselines.simple import BM25Turns, DenseTurns, HybridRRF, MMRTurns, OracleEvidence, RecentWindow
-    from systems.baselines.span import SpanHybridRRF, SpanMMR
+    from systems.baselines.span import SpanHybridCompact, SpanHybridRRF, SpanMMR
+    from systems.eco.compact import ECOCompact
     from systems.eco.method import ECO
     from systems.eco.spans import ECOspans
     from systems.memorycpt.memorycpt import MemoryCPTLite
@@ -40,9 +43,12 @@ def build_system(name: str, services: Services, construction_parallel: int = 4):
         "mmr": lambda: MMRTurns(services),
         "oracle": lambda: OracleEvidence(HybridRRF(services)),  # upper bound: gold turns first
         "eco": lambda: ECO(services, use_facts=False),
-        "span_hybrid": lambda: SpanHybridRRF(services),
-        "span_mmr": lambda: SpanMMR(services),
-        **{key: (lambda k=key: ECOspans(services, name=SPAN_VARIANTS[k][0], **SPAN_VARIANTS[k][1]))
+        "span_hybrid": lambda: SpanHybridRRF(services, pool_turns=pool_turns),
+        "span_mmr": lambda: SpanMMR(services, pool_turns=pool_turns),
+        "span_hybrid_compact": lambda: SpanHybridCompact(services, pool_turns=pool_turns),
+        "eco_compact": lambda: ECOCompact(services, pool_turns=pool_turns),
+        **{key: (lambda k=key: ECOspans(services, name=SPAN_VARIANTS[k][0], pool_turns=pool_turns,
+                                             **SPAN_VARIANTS[k][1]))
            for key in SPAN_VARIANTS},
         "eco_facts": lambda: ECO(services, use_facts=True, construction_parallel=construction_parallel),
         "refind": lambda: ReFind(services),

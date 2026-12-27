@@ -34,6 +34,7 @@ compare:
   pool_models: null        # e.g. [openai/gpt-oss-20b] to pin one provider from model.py LLM_POOL
 
 budgets: [250, 500, 1000]
+span_pool_turns: null      # set (e.g. 50) on view=full: span systems split/embed only the BM25 top turns
 construction_parallel: 4   # parallel extraction calls inside one memory build (eco_facts, memorycpt)
 
 models:                    # names for cost estimates only; actual models come from model.py

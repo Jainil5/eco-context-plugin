@@ -1,6 +1,7 @@
 """YAML config loading: `extends:` chains + dotted CLI overrides, resolved to a plain dict."""
 from __future__ import annotations
 
+import os
 import copy
 from pathlib import Path
 from typing import Any
@@ -9,6 +10,9 @@ import yaml
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CONFIG_DIR = REPO_ROOT / "configs"
+# Where scripts write tables. Set ECO_TABLES (e.g. results/2026-12-27) to keep a new round apart from the archive.
+TABLES_DIR = REPO_ROOT / os.getenv("ECO_TABLES", "results/tables")
+TABLES_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def deep_merge(base: dict, over: dict) -> dict:

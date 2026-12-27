@@ -14,7 +14,7 @@ from math import comb
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from core.config import REPO_ROOT  # noqa: E402
+from core.config import REPO_ROOT, TABLES_DIR  # noqa: E402
 
 run = Path(sys.argv[1])
 run = run if run.is_absolute() else REPO_ROOT / run
@@ -54,7 +54,7 @@ for b in sorted({b for _, b in vals}):
                      "p_exact": round(exact_p(up, down), 4), "run_id": run.name})
 
 name = f"{run.name}_mcnemar_{system}" + ("" if metric == "correct" else f"_{metric}")
-out = REPO_ROOT / "results" / "tables" / f"{name}.csv"
+out = TABLES_DIR / f"{name}.csv"
 with open(out, "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0]))
     w.writeheader()

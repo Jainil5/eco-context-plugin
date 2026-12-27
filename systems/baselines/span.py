@@ -8,24 +8,25 @@ from __future__ import annotations
 
 import numpy as np
 
+from core.compact import fill_compact
 from core.context import fill_items
 from core.data.longmemeval import Question
 from core.retrieval.mmr import mmr_order
-from core.retrieval.spans import build_span_index
+from core.retrieval.spans import span_index, span_memory
 
 
 class SpanHybridRRF:
     """Fill the budget with the highest-scoring spans, in fused BM25 + dense order."""
     name = "span_hybrid_rrf"
 
-    def __init__(self, services):
-        self.services = services
+    def __init__(self, services, pool_turns: int | None = None):
+        self.services, self.pool_turns = services, pool_turns
 
     def build_memory(self, q: Question):
-        return {"qid": q.qid, "index": build_span_index(q.haystack, self.services, q.qid)}
+        return span_memory(q, self.services, pool_turns=self.pool_turns)
 
     def ranked(self, query, memory):
-        ix = memory["index"]
+        ix = span_index(memory, query, self.services)
         return [ix.spans[i] for i, _ in ix.fused(query, len(ix.spans))]
 
     def build_context(self, query, memory, token_budget, query_date=None):
@@ -36,14 +37,14 @@ class SpanMMR:
     """MMR (lambda 0.7, the turn-level setting) over the same span pool."""
     name = "span_mmr"
 
-    def __init__(self, services, lam: float = 0.7):
-        self.services, self.lam = services, lam
+    def __init__(self, services, lam: float = 0.7, pool_turns: int | None = None):
+        self.services, self.lam, self.pool_turns = services, lam, pool_turns
 
     def build_memory(self, q: Question):
-        return {"qid": q.qid, "index": build_span_index(q.haystack, self.services, q.qid)}
+        return span_memory(q, self.services, pool_turns=self.pool_turns)
 
     def ranked(self, query, memory):
-        ix = memory["index"]
+        ix = span_index(memory, query, self.services)
         rel = np.zeros(len(ix.spans))
         for i, s in ix.fused(query, len(ix.spans)):
             rel[i] = s
@@ -53,3 +54,12 @@ class SpanMMR:
 
     def build_context(self, query, memory, token_budget, query_date=None):
         return fill_items([s.item for s in self.ranked(query, memory)], token_budget, query_date)
+
+
+class SpanHybridCompact(SpanHybridRRF):
+    """`span_hybrid` with the compact transcript rendering: the control that separates rendering from selection."""
+    name = "span_hybrid_compact"
+
+    def build_context(self, query, memory, token_budget, query_date=None):
+        spans = self.ranked(query, memory)
+        return fill_compact(spans, span_index(memory, query, self.services).turns, token_budget, query_date)

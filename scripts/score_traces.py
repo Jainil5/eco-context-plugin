@@ -25,7 +25,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from core.config import REPO_ROOT  # noqa: E402
+from core.config import REPO_ROOT, TABLES_DIR  # noqa: E402
 from core.data.longmemeval import load_longmemeval  # noqa: E402
 from core.eval.compare import bootstrap_ci  # noqa: E402
 from core.eval.recall import answer_in_context, content_recall  # noqa: E402
@@ -70,7 +70,7 @@ for (s, b, qt), rs in sorted(groups.items(), key=lambda x: (x[0][1], x[0][0], x[
     row["run_id"] = run.name
     out.append(row)
 
-table = REPO_ROOT / "results" / "tables" / f"{run.name}_trace_metrics.csv"
+table = TABLES_DIR / f"{run.name}_trace_metrics.csv"
 with table.open("w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(out[0]))
     w.writeheader()

@@ -31,7 +31,11 @@ LLM = LLM_POOL[1]
 # the judge 1024 output tokens instead of the official 10 (configs/poc.yaml judge_max_tokens).
 JUDGE_LLM = ChatNVIDIA(model="openai/gpt-oss-20b", api_key=NVIDIA_KEY, temperature=0, timeout=300)
 
-EMBEDDINGS = OllamaEmbeddings(model="nomic-embed-text:latest")
+if os.getenv("ECO_ONNX_DIR"):  # same nomic weights without Ollama, see core/llm/onnx_embed.py
+    from core.llm.onnx_embed import OnnxNomicEmbeddings
+    EMBEDDINGS = OnnxNomicEmbeddings(os.environ["ECO_ONNX_DIR"])
+else:
+    EMBEDDINGS = OllamaEmbeddings(model="nomic-embed-text:latest")
 
 
 if __name__ == "__main__":  # quick check: python model.py

@@ -66,6 +66,6 @@ def test_oracle_view_keeps_only_evidence_sessions():
     assert {t.session_id for t in o.haystack} == {"s1", "s1#2"}
     assert set(q.evidence_turn_ids) <= {t.turn_id for t in o.haystack}
     assert [t.turn_id for t in o.haystack] == [t.turn_id for t in q.haystack if t.session_id in ("s1", "s1#2")]
-    assert apply_view(q, "full") is q
+    assert [t.text for t in apply_view(q, "full").haystack] == [t.text for t in q.haystack]  # ids are blinded, text is not
     with pytest.raises(ValueError):
         apply_view(q, "tiny")

@@ -12,8 +12,8 @@ from core.llm.cost import CostLogger, Pricing
 from core.llm.tokenizer import count_tokens
 from systems import LLM_FREE, SPAN_VARIANTS, build_system
 
-SPAN_SYSTEMS = {"span_hybrid", "span_mmr"} | set(SPAN_VARIANTS)  # candidates are sentences, not turns
-OPTIMIZERS = {"eco"} | set(SPAN_VARIANTS)  # they skip items that add no coverage, so they need not use everything
+SPAN_SYSTEMS = {"span_hybrid", "span_mmr", "span_hybrid_compact", "eco_compact"} | set(SPAN_VARIANTS)  # candidates are sentences, not turns
+OPTIMIZERS = {"eco", "eco_compact"} | set(SPAN_VARIANTS)  # they skip items that add no coverage, so they need not use everything
 
 
 class BagEmbed:

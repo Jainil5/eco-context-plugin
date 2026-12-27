@@ -20,7 +20,7 @@ from __future__ import annotations
 from core.context import fill_items, header
 from core.data.longmemeval import Question
 from core.llm.tokenizer import get_tokenizer
-from core.retrieval.spans import build_span_index
+from core.retrieval.spans import span_index, span_memory
 from systems.eco.derive import derive_facts
 from systems.eco.objective import build_objective
 from systems.eco.select import select
@@ -32,7 +32,8 @@ class ECOspans:
     def __init__(self, services, top_k: int = 100, rel_tau: float | None = 2.0, sim_floor: float = 0.7,
                  min_tokens: int = 8, supersede: float | None = None, one_per: str | None = None,
                  facets: int = 0, facet_weight: float = 1.0, session_weight: float = 0.0,
-                 auto_tau: str | None = None, derive: bool = False, name: str = "ECO-spans"):
+                 auto_tau: str | None = None, derive: bool = False, name: str = "ECO-spans",
+                 pool_turns: int | None = None):
         self.services, self.top_k, self.min_tokens = services, top_k, min_tokens
         self.rel_tau, self.sim_floor = rel_tau, sim_floor
         self.supersede, self.one_per, self.facets, self.facet_weight = supersede, one_per, facets, facet_weight
@@ -40,12 +41,13 @@ class ECOspans:
         self.auto_tau = auto_tau
         self.derive = derive
         self.name = name
+        self.pool_turns = pool_turns
 
     def build_memory(self, q: Question):
-        return {"qid": q.qid, "index": build_span_index(q.haystack, self.services, q.qid, self.min_tokens)}
+        return span_memory(q, self.services, self.min_tokens, self.pool_turns)
 
     def build_context(self, query, memory, token_budget, query_date=None):
-        ix = memory["index"]
+        ix = span_index(memory, query, self.services)
         fused = ix.fused(query, self.top_k)
         cand = [i for i, _ in fused]
         if not cand:
