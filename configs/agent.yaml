@@ -20,7 +20,7 @@ agent:
   parallel_arms: 1                         # 1 for a local server (arms share the cached issue prefix), 4 for an API
   extra_body: {reasoning_effort: low, seed: 0}
   max_tokens: 1500
-  explore: 6                               # search / open calls
+  explore: 7                               # search / open calls
   attempts: 4                              # further turns, edit or finish only
   max_lines: 60                            # lines of code per open
   max_hits: 10                             # matches per search

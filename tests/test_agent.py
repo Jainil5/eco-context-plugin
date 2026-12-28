@@ -49,8 +49,10 @@ def test_open_symbol_outline_and_missing_path(ws):
 
 
 def test_edit_refuses_ambiguous_missing_and_broken_code(ws):
-    assert "occurs 2 times" in ws.edit("pkg/shape.py", "return", "x")
-    assert "occurs 0 times" in ws.edit("pkg/shape.py", "nope", "x")
+    assert "occurs at lines 5, 10" in ws.edit("pkg/shape.py", "return", "yield")
+    assert "Nothing similar" in ws.edit("pkg/shape.py", "nope", "x")
+    r = ws.edit("pkg/shape.py", "def area(w, h):\n    return w - h", "x")
+    assert "not in pkg/shape.py" in r and "5\t    return w + h" in r      # shows the real code to copy
     assert "valid Python" in ws.edit("pkg/shape.py", "    return w + h", "return (")
     assert ws.patch() == ""
 
@@ -91,3 +93,21 @@ def test_grading_helpers():
     assert metrics(r, {})["resolved"] is False                        # empty patch: unresolved, not "no verdict"
     r["patch"] = "x"
     assert metrics(r, {})["resolved"] is None and metrics(r, {patch_key(r): True})["resolved"] is True
+
+
+@pytest.mark.parametrize("old,new", [
+    ("return w + h", "return w * h"),                                    # part of a line
+    ("5\t    return w + h", "5\t    return w * h"),                      # copied with its line number
+    ("def area(w, h):\n  return w + h", "def area(w, h):\n    return w * h"),
+    ("    def area(w, h):\n        return w + h\n", "    def area(w, h):\n        return w * h\n"),   # shifted indent
+])
+def test_edit_accepts_harmless_differences(ws, old, new):
+    assert ws.edit("pkg/shape.py", old, new).startswith("Edit applied")
+    assert ws.text("pkg/shape.py") == SRC.replace("w + h", "w * h")
+
+
+def test_edit_one_of_several_or_all(ws):
+    assert ws.edit("pkg/shape.py", "return", "yield", line=10).startswith("Edit applied")
+    assert ws.text("pkg/shape.py").count("yield") == 1 and "yield 1" in ws.text("pkg/shape.py")
+    assert ws.edit("pkg/shape.py", "w", "v", all=True).startswith("Edit applied")
+    assert "def area(v, h):\n    return v + h" in ws.text("pkg/shape.py")

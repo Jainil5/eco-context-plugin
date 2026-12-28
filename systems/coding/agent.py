@@ -5,6 +5,7 @@ The agent sees code but never runs it: a run ends in a patch, and the official S
 """
 from __future__ import annotations
 
+import difflib
 import json
 import re
 import subprocess
@@ -40,12 +41,39 @@ TOOLS = [
           path=("string", "path from the repository root"),
           symbol=("string", "function, class, or Class.method to show in full"),
           line=("integer", "show the code around this line")),
-    _tool("edit", "Replace one exact snippet of a file. `old` must match the file exactly and occur once.",
+    _tool("edit", "Replace a snippet of a file: one or more whole lines, or a unique part of one line.",
           ["path", "old", "new"], path=("string", "path from the repository root"),
-          old=("string", "exact current text, with its indentation and without line numbers"),
-          new=("string", "replacement text")),
+          old=("string", "the current code to replace"), new=("string", "the replacement code"),
+          line=("integer", "if `old` occurs more than once: the line of the one to change"),
+          all=("boolean", "if `old` occurs more than once: change every one")),
     _tool("finish", "Call this when the fix is complete.", []),
 ]
+
+
+_NUM = re.compile(r"^\s*\d+\t")
+
+
+def _unnumber(text: str) -> str:
+    """Drops the line numbers `open` prints, when every non-empty line carries one."""
+    ls = text.split("\n")
+    if all(_NUM.match(l) or not l.strip() for l in ls):
+        return "\n".join(_NUM.sub("", l) for l in ls)
+    return text
+
+
+def all_equal(have: list[str], want: list[str]) -> bool:
+    return all(h.strip() == w.strip() for h, w in zip(have, want))
+
+
+def _indent(line: str) -> int:
+    return len(line) - len(line.lstrip())
+
+
+def _reindent(put: list[str], want: list[str], have: list[str]) -> list[str]:
+    """Shifts the replacement by however far the snippet's indentation was off from the file's."""
+    k = next(i for i, w in enumerate(want) if w.strip())
+    shift = _indent(have[k]) - _indent(want[k])
+    return [(" " * max(0, _indent(l) + shift) + l.lstrip()) if l.strip() else "" for l in put]
 
 
 class Workspace:
@@ -105,20 +133,53 @@ class Workspace:
         extra = f"; and {len(names) - 60} more" if len(names) > 60 else ""
         return f"Outline of {path}: " + ("; ".join(names[:60]) or "no functions or classes") + extra
 
-    def edit(self, path: str, old: str, new: str) -> str:
+    def edit(self, path: str, old: str, new: str, line: int = 0, all: bool = False) -> str:
         if path not in self.tree:
             return self._missing(path)
         src = self.text(path)
-        n = src.count(old) if old else 0
-        if n != 1:
-            return f"Edit refused: `old` occurs {n} times in {path}. Copy the exact text, enough of it to be unique."
-        out = src.replace(old, new)
-        if out == src:
-            return "Edit refused: nothing would change."
+        lines, want, put = src.split("\n"), _unnumber(old).strip("\n").split("\n"), _unnumber(new).strip("\n").split("\n")
+        if not old.strip():
+            return "Edit refused: `old` is empty."
+        if old.strip() == new.strip():
+            return "Edit refused: `old` and `new` are the same."
+        starts = []                                    # whole lines first, ignoring indentation
+        for i in range(len(lines) - len(want) + 1):
+            if all_equal(lines[i:i + len(want)], want) and (not starts or i >= starts[-1] + len(want)):
+                starts.append(i)
+        if not starts:                                 # then part of a line
+            if len(want) > 1 or want[0].strip() not in src:
+                return f"Edit refused: `old` is not in {path}. " + self._closest(path, lines, want)
+            old1 = want[0].strip()
+            starts = [i for i, l in enumerate(lines) if old1 in l]
+        else:
+            old1 = None
+        if len(starts) > 1 and not all:
+            if not line:
+                return (f"Edit refused: `old` occurs at lines {', '.join(str(i + 1) for i in starts[:12])}. "
+                        "Repeat with line=<one of them>, or all=true to change every one.")
+            starts = [min(starts, key=lambda i: abs(i + 1 - int(line)))]
+        for i in reversed(starts):
+            if old1 is not None:
+                lines[i] = lines[i].replace(old1, "\n".join(put).strip())
+            else:
+                lines[i:i + len(want)] = _reindent(put, want, lines[i:i + len(want)])
+        out = "\n".join(lines)
         if file_state(src).parsed and not file_state(out).parsed:
-            return "Edit refused: the file would no longer be valid Python. Check the indentation."
+            return "Edit refused: the file would no longer be valid Python. Check the indentation and brackets."
         self.edits[path] = out
         return "Edit applied. Call finish if the fix is complete."
+
+    def _closest(self, path: str, lines: list[str], want: list[str], span: int = 16) -> str:
+        """The code most like a snippet that was not found, so the next attempt can copy it."""
+        want_l = [w.strip() for w in want if w.strip()]
+        near = {w: set(difflib.get_close_matches(w, {l.strip() for l in lines if l.strip()}, 3, 0.7)) for w in want_l}
+        score = [sum(l.strip() in near[w] for w in want_l) for l in lines]
+        if not any(score):
+            return "Nothing similar is there."
+        n = max(len(want), 1)
+        i = max(range(len(lines)), key=lambda i: (sum(score[i:i + n]), -i))
+        a, b = max(0, i - 3), min(len(lines), i + max(n, span - 6) + 3)
+        return "The closest code is:\n" + "\n".join(f"{k + 1}\t{lines[k]}" for k in range(a, b))
 
     def patch(self) -> str:
         """The edits as one git diff."""
