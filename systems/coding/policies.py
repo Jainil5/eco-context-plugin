@@ -103,6 +103,7 @@ POLICIES = {
     "paper-no-gate": Policy(select="paper"),
     "relevance+refresh": Policy(refresh=True),
     "pointer": Policy(style="pointer"),            # control: compact rendering, stale lines left in
+    "pointer+gate": Policy(style="pointer", gate=1.0),      # agent experiment: drop stale, same rendering
     "pointer+refresh": Policy(style="pointer", refresh=True),
     "recent-pointer+refresh": Policy(style="pointer", refresh=True, select="recent"),   # control: no relevance
     "eco-refresh": Policy(style="pointer", refresh=True, select="cover"),

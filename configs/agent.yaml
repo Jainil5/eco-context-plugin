@@ -1,0 +1,37 @@
+extends: base.yaml
+
+# Agent experiment (scripts/run_agent.py, scripts/grade_agent.py): does repairing stale memory help an agent fix bugs?
+# Registered 2026-12-28, after piloting the loop on dev (pytest) and before any agent run on a test repository.
+# Seen beforehand on the test tasks: only how often each memory text names a file of the real fix (keep 0.56,
+# drop 0.35, repair 0.61); no model output.
+#   TASKS      the first 60 of 117 eligible tasks in a fixed random order (seed 0): SWE-bench Verified, "<15 min fix",
+#              django / sympy / sphinx / scikit-learn, with a past fix in a file the real fix changes.
+#   ARMS       none; keep (stale memory shown as stored); drop (V = 1 gate); repair (eco-locate). The three memories
+#              use the same compact rendering and 500 tokens; repair also selects by location votes.
+#   PRIMARY    repair minus drop on `resolved` (official tests). Claimed only if the 95% paired bootstrap CI excludes 0.
+#              About 60 pairs can only show a difference of roughly 15 points or more, so a null here is weak evidence.
+#   MECHANISM  repair minus drop on `edited_gold` (the patch changes a file the real fix changed), same rule.
+#   REPORTED   all other contrasts, as exploratory; every arm's result, whatever the direction.
+# An empty patch counts as unresolved. A task is excluded only if the test harness itself gives no verdict.
+agent:
+  base_url: http://127.0.0.1:8091/v1       # any OpenAI-compatible endpoint
+  api_key_env: AGENT_API_KEY               # name of the variable that holds the key; unused for the local server
+  model: gpt-oss-20b
+  parallel_arms: 1                         # 1 for a local server (arms share the cached issue prefix), 4 for an API
+  extra_body: {reasoning_effort: low, seed: 0}
+  max_tokens: 1500
+  explore: 6                               # search / open calls
+  attempts: 4                              # further turns, edit or finish only
+  max_lines: 60                            # lines of code per open
+  max_hits: 10                             # matches per search
+  issue_chars: 4000
+  memory_budget: 500
+  key_chars: 1500                          # retrieval key, as in replay.yaml
+  arms:                                    # arm -> policy in systems/coding/policies.py; one rendering for all three
+    none: null
+    keep: pointer
+    drop: pointer+gate
+    repair: eco-locate
+  n_tasks: 60
+  dev: [pytest, xarray]
+  test: [django, sympy, sphinx, scikit-learn]
