@@ -1,10 +1,12 @@
 extends: base.yaml
 
 # Agent experiment (scripts/run_agent.py, scripts/grade_agent.py): does repairing stale memory help an agent fix bugs?
-# Registered 2026-12-28, after piloting the loop on dev (pytest) and before any agent run on a test repository.
-# Seen beforehand on the test tasks: only how often each memory text names a file of the real fix (keep 0.56,
-# drop 0.35, repair 0.61); no model output.
-#   TASKS      the first 60 of 117 eligible tasks in a fixed random order (seed 0): SWE-bench Verified, "<15 min fix",
+# Registered 2026-12-28, after piloting on dev and before any agent run on the 60 tasks below.
+# A first test run was stopped after 11 tasks because the edit tool refused most edits over formatting. Its outputs
+# were read to find that fault, so those tasks, and the 12th that had started, are left out (skip_tasks) and unused.
+# Seen beforehand on all test tasks: how often each memory text names a file of the real fix (keep 0.56, drop 0.35,
+# repair 0.61).
+#   TASKS      tasks 13 to 72 of 117 eligible ones in a fixed random order (seed 0): SWE-bench Verified, "<15 min fix",
 #              django / sympy / sphinx / scikit-learn, with a past fix in a file the real fix changes.
 #   ARMS       none; keep (stale memory shown as stored); drop (V = 1 gate); repair (eco-locate). The three memories
 #              use the same compact rendering and 500 tokens; repair also selects by location votes.
@@ -32,6 +34,7 @@ agent:
     keep: pointer
     drop: pointer+gate
     repair: eco-locate
+  skip_tasks: 12                           # test only; seen in the stopped run
   n_tasks: 60
   dev: [pytest, xarray]
   test: [django, sympy, sphinx, scikit-learn]

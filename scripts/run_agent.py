@@ -97,6 +97,8 @@ def build_tasks(split: str) -> None:
         repo.close()
     rows.sort(key=lambda r: r["task"])
     random.Random(0).shuffle(rows)                     # fixed order: stopping early leaves a random sample
+    if split == "test":
+        rows = rows[A["skip_tasks"]:]
     (out / "tasks.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     (out / "config.yaml").write_text(yaml.safe_dump({**cfg, "split": split, "git": git_state()}, sort_keys=False))
     print("tasks", len(rows))
