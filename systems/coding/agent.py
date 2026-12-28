@@ -10,6 +10,7 @@ import json
 import re
 import subprocess
 import tempfile
+import urllib.error
 import urllib.request
 from collections import Counter
 from pathlib import Path
@@ -199,14 +200,24 @@ class Workspace:
         return "".join(out)
 
 
+class UnreadableCall(Exception):
+    """The model wrote a tool call the server could not parse."""
+
+
 def chat(cfg: dict, messages: list[dict], tools: list[dict], key: str = "none") -> dict:
     """One call to any OpenAI-compatible endpoint."""
     body = {"model": cfg["model"], "messages": messages, "tools": tools, "temperature": 0,
             "max_tokens": cfg["max_tokens"], **(cfg.get("extra_body") or {})}
     req = urllib.request.Request(cfg["base_url"].rstrip("/") + "/chat/completions", json.dumps(body).encode(),
                                  {"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
-    with urllib.request.urlopen(req, timeout=cfg.get("timeout", 1800)) as r:
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=cfg.get("timeout", 1800)) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as err:
+        text = err.read().decode(errors="replace")
+        if err.code == 500 and "model produced output that does not match" in text:     # llama.cpp's parse failure
+            raise UnreadableCall(text[:300]) from err
+        raise
 
 
 def run_agent(ws: Workspace, issue: str, memory: str, explore: int, attempts: int, call) -> dict:
@@ -220,7 +231,14 @@ def run_agent(ws: Workspace, issue: str, memory: str, explore: int, attempts: in
     msgs = [{"role": "system", "content": SYSTEM.format(explore=explore)}, {"role": "user", "content": user}]
     log, usage, end, turns = [], Counter(), "turns", explore + attempts
     for t in range(turns):
-        r = call(msgs, TOOLS)
+        try:
+            r = call(msgs, TOOLS)
+        except UnreadableCall as err:                  # costs the turn, like bad arguments; a retry would repeat it
+            log.append({"turn": t, "tool": None, "result": f"Unreadable tool call: {err}"})
+            msgs.append({"role": "user", "content": "Your last tool call could not be read. " + (
+                "Call finish, or edit again." if ws.edits else
+                "Call edit now with your best attempt." if t >= explore - 1 else "Use a tool: search, open or edit.")})
+            continue
         usage += Counter({k: v for k, v in (r.get("usage") or {}).items() if isinstance(v, int)})
         m = r["choices"][0]["message"]
         calls = (m.get("tool_calls") or [])[:1]        # one action per turn, so every arm has the same budget

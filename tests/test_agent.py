@@ -1,11 +1,14 @@
 import json
 import subprocess
 import sys
+import threading
+import urllib.error
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 import pytest
 
-from systems.coding.agent import Workspace, run_agent
+from systems.coding.agent import UnreadableCall, Workspace, chat, run_agent
 from systems.coding.state import Repo
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -111,3 +114,35 @@ def test_edit_one_of_several_or_all(ws):
     assert ws.text("pkg/shape.py").count("yield") == 1 and "yield 1" in ws.text("pkg/shape.py")
     assert ws.edit("pkg/shape.py", "w", "v", all=True).startswith("Edit applied")
     assert "def area(v, h):\n    return v + h" in ws.text("pkg/shape.py")
+
+
+@pytest.mark.parametrize("message, error", [
+    ("The model produced output that does not match the expected peg-native format", UnreadableCall),
+    ("out of memory", urllib.error.HTTPError)])
+def test_only_a_parse_failure_is_an_unreadable_call(message, error):
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            self.rfile.read(int(self.headers["Content-Length"]))
+            self.send_response(500)
+            self.end_headers()
+            self.wfile.write(json.dumps({"error": {"code": 500, "message": message}}).encode())
+
+        def log_message(self, *a):
+            pass
+
+    with HTTPServer(("127.0.0.1", 0), Handler) as srv:
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        with pytest.raises(error):
+            chat({"model": "m", "max_tokens": 5, "base_url": f"http://127.0.0.1:{srv.server_port}/v1"}, [], [])
+        srv.shutdown()
+
+
+def test_an_unreadable_call_costs_one_turn(ws):
+    rest, n = script(FIX), iter(range(9))
+
+    def call(msgs, tools):
+        if next(n) == 0:
+            raise UnreadableCall("x")
+        return rest(msgs, tools)
+    r = run_agent(ws, "bug", "", 0, 2, call)
+    assert r["turns"] == 2 and "Unreadable" in r["log"][0]["result"] and "w * h" in r["patch"]

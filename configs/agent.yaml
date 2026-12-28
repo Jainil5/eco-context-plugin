@@ -14,6 +14,8 @@ extends: base.yaml
 #              About 60 pairs can only show a difference of roughly 15 points or more, so a null here is weak evidence.
 #   MECHANISM  repair minus drop on `edited_gold` (the patch changes a file the real fix changed), same rule.
 #   REPORTED   all other contrasts, as exploratory; every arm's result, whatever the direction.
+# Amended after 6 of the 60 tasks, ungraded: a tool call the server cannot parse now costs the turn instead of crashing
+# the run. It is the same for every arm; none of the 6 finished tasks had one, and the task that crashed is rerun whole.
 # An empty patch counts as unresolved. A task is excluded only if the test harness itself gives no verdict.
 agent:
   base_url: http://127.0.0.1:8091/v1       # any OpenAI-compatible endpoint
