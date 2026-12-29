@@ -21,9 +21,9 @@ from core.config import REPO_ROOT, load_config  # noqa: E402
 from core.retrieval.bm25 import BM25Index  # noqa: E402
 from core.retrieval.dense import normalize  # noqa: E402
 from core.retrieval.rrf import rrf  # noqa: E402
-from systems.coding.codesearch import CodeSearch, mentions  # noqa: E402
-from systems.coding.policies import Experience, reanchor  # noqa: E402
-from systems.coding.state import Repo, file_state, is_test  # noqa: E402
+from systems.coding.codesearch import CodeSearch, follow, mentions  # noqa: E402
+from systems.coding.policies import Experience  # noqa: E402
+from systems.coding.state import Repo, is_test  # noqa: E402
 
 TAU = 2.0                    # rank decay of a memory's vote, frozen in configs/replay.yaml
 KEY_CHARS, ISSUE_CHARS = 1500, 8000
@@ -32,7 +32,7 @@ FILE_COLS = ["bm25_file", "bm25_best_fn", "path_spelled", "names_named", "size",
              "vote_intact", "vote_part", "vote_gone", "simi_intact", "simi_stale",
              "moved_part", "moved_gone", "fixes_intact", "fixes_stale", "recent_intact", "recent_stale",
              "drop_vote", "drop_recent"]      # drop_*: ranks taken again after stale memories are removed
-FN_COLS = ["bm25_fn", "named", "is_class", "size", "vote_intact", "vote_part", "vote_gone", "drop_vote"]
+FN_COLS = ["bm25_fn", "named", "is_class", "size", "vote_intact", "vote_part", "vote_gone", "drop_vote", "moved_vote"]
 
 
 def build(name: str, vecs: np.ndarray, repos: str, out: str) -> str:
@@ -47,9 +47,6 @@ def build(name: str, vecs: np.ndarray, repos: str, out: str) -> str:
             continue
         tree = {p: s for p, s in repo.tree(task["base"]).items() if not is_test(p)}
         cs.at(tree, repo.show)
-
-        def state_of(path):
-            return file_state(repo.show(tree[path])) if path in tree else None
 
         issue = task["issue"][:ISSUE_CHARS]
         bm, fn = cs.search(issue)
@@ -78,11 +75,13 @@ def build(name: str, vecs: np.ndarray, repos: str, out: str) -> str:
                 kind = "intact" if v >= 1 else "part" if v > 0 else "gone"
                 half = "intact" if v >= 1 else "stale"
                 vote, ents = math.exp(-rank / TAU), [k.split("::", 1) for k in e.entities if "::<module>" not in k]
+                gone: dict[str, str | None] = {}
                 for p in dict.fromkeys(e.paths):
                     q, moved = p, False
                     if p not in at:
                         names = [n for f, n in ents if f == p]
-                        q = reanchor(p, names, tree, state_of) if names else None
+                        q = follow(p, names, cs.files)
+                        gone[p] = q
                         moved = True
                     if q is None:
                         continue
@@ -97,12 +96,16 @@ def build(name: str, vecs: np.ndarray, repos: str, out: str) -> str:
                     if v >= 1:
                         X[at[q], col["drop_vote"]] += math.exp(-whole_rank[i] / TAU) / len(e.paths)
                         X[at[q], col["drop_recent"]] = max(X[at[q], col["drop_recent"]], 1 / (1 + whole_new[i]))
-                for p, n in ents:
-                    fn_vote.setdefault((p, n), np.zeros(4))[["intact", "part", "gone"].index(kind)] += vote / len(ents)
+                for p, n in ents:                      # functions of a moved file: "moved_vote", used by repair only
+                    if p not in at:
+                        if gone.get(p):
+                            fn_vote.setdefault((gone[p], n), np.zeros(5))[4] += vote / len(ents)
+                        continue
+                    fn_vote.setdefault((p, n), np.zeros(5))[["intact", "part", "gone"].index(kind)] += vote / len(ents)
                     if v >= 1:
                         fn_vote[p, n][3] += math.exp(-whole_rank[i] / TAU) / len(ents)
         near = set()
-        for s in (X[:, 0], X[:, 1], X[:, 5:8].sum(1), X[:, 2] + X[:, 3]):
+        for s in (X[:, 0], X[:, 1], X[:, 5:8].sum(1) + X[:, 10:12].sum(1), X[:, 2] + X[:, 3]):
             near |= {int(i) for i in np.argsort(-s, kind="stable")[:TOP_FILES] if s[i] > 0}
         fn_keys, F = [], []
         for i in sorted(near):
@@ -111,7 +114,7 @@ def build(name: str, vecs: np.ndarray, repos: str, out: str) -> str:
             for n, length in zip(ix.names, ix.name_len):
                 fn_keys.append((i, n))
                 F.append([fn[p][n], n in named[p], _is_class(n), math.log1p(length),
-                          *fn_vote.get((p, n), (0, 0, 0, 0))])
+                          *fn_vote.get((p, n), (0, 0, 0, 0, 0))])
         rows.append({"repo": name, "task": task["id"], "files": files, "X": X, "gold": gold, "fn": fn_keys,
                      "F": np.array(F, dtype=np.float32).reshape(len(fn_keys), len(FN_COLS)),
                      "gold_fn": sorted(k for k in task["entities"] if "::<module>" not in k),

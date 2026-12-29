@@ -63,9 +63,9 @@ def fn_features(F: np.ndarray, col: dict[str, int], file_score: np.ndarray, memo
     if memory == "drop":
         out["vote"] = g["drop_vote"]
     elif memory in ("keep", "repair", "similar"):
-        out["vote"] = g["vote_intact"] + g["vote_part"] + g["vote_gone"]
+        out["vote"] = g["vote_intact"] + g["vote_part"] + g["vote_gone"] + (0 if memory == "keep" else g["moved_vote"])
     elif memory == "trust":
-        out |= {k: g[k] for k in ("vote_intact", "vote_part", "vote_gone")}
+        out |= {"vote_intact": g["vote_intact"], "vote_part": g["vote_part"], "vote_gone": g["vote_gone"] + g["moved_vote"]}
     return np.stack(list(out.values()), 1), list(out)
 
 

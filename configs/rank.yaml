@@ -6,16 +6,16 @@ rank:
   test: [matplotlib, astropy, pylint, requests, seaborn, flask]    # never used; scored once
   alpha: 0.3                                                       # BugLocator's weight on similar past bugs
   contrasts:
-    - [code+repair, code]
-    - [code+repair, code+drop]
-    - [code+trust, code+repair]
-    - [code+drop, code]
+    - [code+keep, code]
     - [code+keep, code+drop]
-    - [code+repair, code+popular]
-    - [code+repair, code+similar]
+    - [code+trust, code+keep]
+    - [code+drop, code]
+    - [code+repair, code+keep]
+    - [code+keep, code+popular]
+    - [code+keep, code+similar]
     - [code+popular, code]
     - [code+trust, code+drop]
-    - [code+trust, buglocator]
+    - [code+keep, buglocator]
     - [code, bm25]
     - [buglocator, bm25]
     - [memory-repair, memory-drop]

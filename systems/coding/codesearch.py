@@ -56,6 +56,29 @@ def index_blob(text: str, path: str) -> BlobIndex:
     return BlobIndex(terms, sum(terms.values()), names, lens, postings)
 
 
+def follow(path: str, names: list[str], files: dict[str, BlobIndex]) -> str | None:
+    """Where a file that is gone went. `names` are the functions and classes the memory touched in it.
+
+    Same file name up to case and outer underscores (logistic.py -> _logistic.py), or a package made out of it
+    (impute.py -> impute/_base.py): needs one of the names, or the same folder. Any other file needs all the names, at
+    least two, and must be the only such file. Uses the current tree only, no git history."""
+    stem = lambda p: p.rsplit("/", 1)[-1][:-3].strip("_").lower()  # noqa: E731
+    folder, want, best = path.rpartition("/")[0], set(names), []
+    for p, ix in files.items():
+        hit = len(want & set(ix.names))
+        if stem(p) == stem(path) or p.startswith(path[:-3] + "/"):
+            near = p.rpartition("/")[0] == folder
+            if hit or (near and stem(p) == stem(path)):
+                best.append((hit, near, -len(p), p))
+    if best:
+        return max(best)[-1]
+    if len(want) >= 2:
+        whole = [p for p, ix in files.items() if want <= set(ix.names)]
+        if len(whole) == 1:
+            return whole[0]
+    return None
+
+
 def _idf(n: int, df: int) -> float:
     return math.log(1 + (n - df + 0.5) / (df + 0.5))
 

@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from systems.coding.codesearch import CodeSearch, code_terms, mentions
+from systems.coding.codesearch import CodeSearch, code_terms, follow, mentions
 from systems.coding.rank import file_features, fit, fn_features, log_softmax
 
 BLOBS = {"1": "def parse_header(raw):\n    return raw.split(':')\n\n\nclass Cookie:\n    def expire(self):\n        self.age = 0\n",
@@ -83,7 +83,18 @@ def test_fit_finds_the_informative_feature():
 
 
 def test_function_features_drop_uses_reranked_votes():
-    nc = {c: i for i, c in enumerate(["bm25_fn", "named", "is_class", "size", "vote_intact", "vote_part", "vote_gone", "drop_vote"])}
-    F = np.array([[1, 0, 0, 1, .2, .3, .5, .7]])
+    nc = {c: i for i, c in enumerate(["bm25_fn", "named", "is_class", "size", "vote_intact", "vote_part", "vote_gone", "drop_vote", "moved_vote"])}
+    F = np.array([[1, 0, 0, 1, .2, .3, .5, .7, .4]])
     vote = lambda k: dict(zip(*reversed([fn_features(F, nc, np.zeros(1), k)[0][0], fn_features(F, nc, np.zeros(1), k)[1]])))["vote"]  # noqa: E731
-    assert vote("drop") == pytest.approx(.7) and vote("keep") == pytest.approx(1.0)
+    assert vote("drop") == pytest.approx(.7) and vote("keep") == pytest.approx(1.0) and vote("repair") == pytest.approx(1.4)
+
+
+def test_follow_renamed_and_split_files():
+    c = CodeSearch()
+    c.at({"m/_logistic.py": "a", "m/impute/_base.py": "b", "x/new.py": "c", "x/other.py": "2"},
+         {"a": "def fit():\n    pass\n", "b": "class Imputer:\n    pass\n", "c": "def one():\n    pass\n\n\ndef two():\n    pass\n", "2": BLOBS["2"]}.get)
+    assert follow("m/logistic.py", ["fit"], c.files) == "m/_logistic.py"
+    assert follow("m/logistic.py", [], c.files) == "m/_logistic.py"
+    assert follow("m/impute.py", ["Imputer"], c.files) == "m/impute/_base.py"
+    assert follow("old/place.py", ["one", "two"], c.files) == "x/new.py"
+    assert follow("old/place.py", ["one"], c.files) is None and follow("old/place.py", ["one", "gone"], c.files) is None

@@ -43,10 +43,11 @@ def hard(t: dict) -> tuple[np.ndarray, np.ndarray]:
     """Training candidates: the changed locations, the 60 best by each text signal, and everything a memory or the issue
     names. The same for every treatment. Scoring always ranks all candidates."""
     X, F = t["X"], t["F"]
-    keep = t["mask"] | (X[:, FC["path_spelled"]] + X[:, FC["names_named"]] + X[:, FC["fixes_intact"]] + X[:, FC["fixes_stale"]] > 0)
+    keep = t["mask"] | (X[:, FC["path_spelled"]] + X[:, FC["names_named"]] + X[:, FC["fixes_intact"]] + X[:, FC["fixes_stale"]]
+                        + X[:, FC["moved_part"]] + X[:, FC["moved_gone"]] > 0)
     for c in ("bm25_file", "bm25_best_fn"):
         keep[first(X[:, FC[c]], 60)] = True
-    kf = t["fn_mask"] | (F[:, NC["named"]] + F[:, NC["vote_intact"]] + F[:, NC["vote_part"]] + F[:, NC["vote_gone"]] > 0)
+    kf = t["fn_mask"] | (F[:, NC["named"]] + F[:, NC["vote_intact"]] + F[:, NC["vote_part"]] + F[:, NC["vote_gone"]] + F[:, NC["moved_vote"]] > 0)
     kf[first(F[:, NC["bm25_fn"]], 60)] = True
     return keep, kf
 
