@@ -1,6 +1,7 @@
 """Build the chronological replay benchmark from SWE-bench and real git history. No LLM, no test execution.
 
   python scripts/build_coding_bench.py swebench=<test.parquet> repos=<dir of bare clones> [only=pytest,xarray]
+                                       [last=300: only each project's latest issues]
 
 Each SWE-bench instance is used twice: as a TASK (its issue text at its base commit) and, once its fix has landed, as
 an EXPERIENCE for later tasks. Leakage control: an experience exists for a task only if the commit where the fixed
@@ -85,6 +86,8 @@ if __name__ == "__main__":
     by_repo: dict[str, list[dict]] = {}
     for r in pq.read_table(args["swebench"]).to_pylist():
         by_repo.setdefault(r["repo"].split("/")[1], []).append(r)
+    if "last" in args:
+        by_repo = {n: sorted(r, key=lambda x: (x["created_at"], x["instance_id"]))[-int(args["last"]):] for n, r in by_repo.items()}
     only = args["only"].split(",") if "only" in args else sorted(by_repo)
     jobs = [(n, by_repo[n], str(Path(args["repos"]) / f"{n}.git")) for n in only
             if (Path(args["repos"]) / f"{n}.git").exists()]
