@@ -1,6 +1,6 @@
 """Features for ranking the files and functions of a repository for one issue: code search, and past-fix memory.
 
-  python scripts/build_rank_features.py repos=<dir of bare clones> names=pytest,xarray out=<dir>
+  python scripts/build_rank_features.py repos=<dir of bare clones> names=pytest,xarray out=<dir> [latest=100]
 
 One pickle per repository, a list with one dict per task (every task whose fix changes a non-test Python file, whether
 or not memory can help). Memory votes are kept apart by how much of the memory's code is unchanged (intact, partly
@@ -35,15 +35,16 @@ FILE_COLS = ["bm25_file", "bm25_best_fn", "path_spelled", "names_named", "size",
 FN_COLS = ["bm25_fn", "named", "is_class", "size", "vote_intact", "vote_part", "vote_gone", "drop_vote", "moved_vote"]
 
 
-def build(name: str, vecs: np.ndarray, repos: str, out: str) -> str:
+def build(name: str, vecs: np.ndarray, repos: str, out: str, latest: int) -> str:
     data = [json.loads(l) for l in open(REPO_ROOT / "dataset" / "coding" / f"{name}.jsonl")]
     keys = [x["issue"][:KEY_CHARS] for x in data]
     pos = {x["id"]: i for i, x in enumerate(data)}
     exps = [Experience(x["id"], x["issue"], x["patch"], x["entities"]) for x in data]
     repo, cs, rows, t0 = Repo(Path(repos) / f"{name}.git"), CodeSearch(), [], time.time()
+    ranked = set([i for i, e in enumerate(exps) if e.paths][-latest:])      # earlier issues still serve as memory
     for ti, task in enumerate(data):
         gold = sorted(set(exps[ti].paths))
-        if not gold:
+        if ti not in ranked:
             continue
         tree = {p: s for p, s in repo.tree(task["base"]).items() if not is_test(p)}
         cs.at(tree, repo.show)
@@ -150,5 +151,6 @@ if __name__ == "__main__":
                                          dtype=np.float32)))
     del emb
     with ProcessPoolExecutor(int(args.get("workers", 3))) as ex:
-        for msg in ex.map(build, names, vecs, [args["repos"]] * len(names), [str(out)] * len(names)):
+        for msg in ex.map(build, names, vecs, [args["repos"]] * len(names), [str(out)] * len(names),
+                          [int(args.get("latest", 100000))] * len(names)):
             print(msg, flush=True)

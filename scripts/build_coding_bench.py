@@ -39,7 +39,10 @@ def entities_after_fix(repo: Repo, base: str, patch: str) -> dict[tuple[str, str
 def landing_commit(repo: Repo, base: str, ents: dict) -> str | None:
     """First commit after `base` in which every touched entity reads exactly as the fix left it."""
     paths = sorted({p for p, _ in ents})
-    log = (repo.git("log", "--reverse", "--topo-order", "--format=%H", f"{base}..HEAD", "--", *paths) or "").split()
+    tips = ["HEAD"]
+    if repo.git("merge-base", "--is-ancestor", base, "HEAD") is None:     # developed on another branch (docker/compose v1)
+        tips = (repo.git("for-each-ref", "--contains", base, "--format=%(refname)", "refs/heads") or "").split() or tips
+    log = (repo.git("log", "--reverse", "--topo-order", "--format=%H", *tips, f"^{base}", "--", *paths) or "").split()
     for c in log[:MAX_LANDING_COMMITS]:
         def state_of(path, c=c):
             t = repo.show(f"{c}:{path}")
