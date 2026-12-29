@@ -43,6 +43,8 @@ in between.
 
 ## Results
 
+![Files found by each ranker](rank_test_rankers.png)
+
 | Ranker | files@5 | fns@10 |
 |---|---|---|
 | keyword search (BM25) | 0.513 | 0.329 |
@@ -61,6 +63,8 @@ defined. The table's averages are over all rows, as in
 
 ### Registered claims (files@5)
 
+![Paired differences with 95% intervals](rank_test_differences.png)
+
 | Claim | Difference | 95% CI over issues | 95% CI over projects | Projects up / same / down | Verdict |
 |---|---|---|---|---|---|
 | 1. Memory adds to code search (keep − code) | +0.016 | [0.009, 0.022] | [0.009, 0.022] | 11 / 1 / 4 | **pass, general** |
@@ -70,6 +74,8 @@ defined. The table's averages are over all rows, as in
 does not mean every project gains. With every project counted equally, the
 means are +0.011 and +0.008. The issue-level intervals were recomputed with
 separate code and match.
+
+![Gain in each project](rank_test_projects.png)
 
 ### Exploratory
 
@@ -128,6 +134,8 @@ so only the test above counts as evidence.
 - `rank_test_summary.csv`, `rank_test_paired.csv`: averages and comparisons,
   overall, by group and by project.
 - `rank_test_per_task.csv`: every issue. `rank_test_weights.json`: the models.
+- `rank_test_{rankers,differences,projects}` (`.png`, `.pdf`): the charts, drawn from these tables by
+  `scripts/make_rank_figures.py results/2026-12-29/rank_test`.
 - `design_cv_*`: the design-stage results.
 
 To rerun: `scripts/build_coding_bench.py`, `scripts/build_rank_features.py` and
