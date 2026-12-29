@@ -1,0 +1,109 @@
+tasks,ranker,n,files@5,fns@10
+all,bm25,1868,0.6429,0.3999
+all,semantic,1868,0.5956,0.0
+all,buglocator,1868,0.6168,0.3999
+all,code,1868,0.7612,0.5004
+all,code+keep,1868,0.7833,0.5126
+all,code+drop,1868,0.7686,0.5041
+all,code+repair,1868,0.7832,0.5122
+all,code+trust,1868,0.784,0.514
+all,code+popular,1868,0.7724,0.5053
+all,code+similar,1868,0.7793,0.5133
+all,memory-drop,1868,0.2616,0.4499
+all,memory-repair,1868,0.4019,0.4652
+past fix in a changed file,bm25,1469,0.6344,0.3826
+past fix in a changed file,semantic,1469,0.5728,0.0
+past fix in a changed file,buglocator,1469,0.6347,0.3826
+past fix in a changed file,code,1469,0.7457,0.4753
+past fix in a changed file,code+keep,1469,0.7748,0.4973
+past fix in a changed file,code+drop,1469,0.757,0.482
+past fix in a changed file,code+repair,1469,0.7747,0.4974
+past fix in a changed file,code+trust,1469,0.7762,0.4975
+past fix in a changed file,code+popular,1469,0.7613,0.482
+past fix in a changed file,code+similar,1469,0.7677,0.4964
+past fix in a changed file,memory-drop,1469,0.3324,0.4418
+past fix in a changed file,memory-repair,1469,0.5074,0.4684
+no such past fix,bm25,399,0.6744,0.4655
+no such past fix,semantic,399,0.6796,0.0
+no such past fix,buglocator,399,0.5508,0.4655
+no such past fix,code,399,0.8184,0.5953
+no such past fix,code+keep,399,0.8145,0.5706
+no such past fix,code+drop,399,0.8109,0.5875
+no such past fix,code+repair,399,0.8145,0.568
+no such past fix,code+trust,399,0.8128,0.5763
+no such past fix,code+popular,399,0.8132,0.5932
+no such past fix,code+similar,399,0.8218,0.5771
+no such past fix,memory-drop,399,0.0013,0.4806
+no such past fix,memory-repair,399,0.0138,0.4529
+pytest,bm25,114,0.5985,0.3175
+pytest,semantic,114,0.6044,0.0
+pytest,buglocator,114,0.6146,0.3175
+pytest,code,114,0.7291,0.4022
+pytest,code+keep,114,0.7886,0.4249
+pytest,code+drop,114,0.7557,0.4276
+pytest,code+repair,114,0.7886,0.4249
+pytest,code+trust,114,0.7803,0.4339
+pytest,code+popular,114,0.7576,0.407
+pytest,code+similar,114,0.7696,0.4249
+pytest,memory-drop,114,0.289,0.3593
+pytest,memory-repair,114,0.4257,0.3951
+xarray,bm25,110,0.4883,0.2588
+xarray,semantic,110,0.5754,0.0
+xarray,buglocator,110,0.3981,0.2588
+xarray,code,110,0.7341,0.3498
+xarray,code+keep,110,0.7608,0.3834
+xarray,code+drop,110,0.7484,0.3542
+xarray,code+repair,110,0.7608,0.3834
+xarray,code+trust,110,0.7657,0.3884
+xarray,code+popular,110,0.7439,0.3474
+xarray,code+similar,110,0.763,0.3856
+xarray,memory-drop,110,0.1969,0.3386
+xarray,memory-repair,110,0.4835,0.3549
+sphinx,bm25,187,0.4338,0.2248
+sphinx,semantic,187,0.6087,0.0
+sphinx,buglocator,187,0.5543,0.2248
+sphinx,code,187,0.6623,0.3196
+sphinx,code+keep,187,0.6931,0.3305
+sphinx,code+drop,187,0.6654,0.3362
+sphinx,code+repair,187,0.6931,0.3314
+sphinx,code+trust,187,0.6984,0.3323
+sphinx,code+popular,187,0.6797,0.3319
+sphinx,code+similar,187,0.6993,0.3328
+sphinx,memory-drop,187,0.3345,0.2597
+sphinx,memory-repair,187,0.5417,0.284
+scikit-learn,bm25,227,0.7611,0.4873
+scikit-learn,semantic,227,0.7306,0.0
+scikit-learn,buglocator,227,0.6898,0.4873
+scikit-learn,code,227,0.8699,0.6595
+scikit-learn,code+keep,227,0.8657,0.6592
+scikit-learn,code+drop,227,0.8562,0.6645
+scikit-learn,code+repair,227,0.8657,0.6548
+scikit-learn,code+trust,227,0.8706,0.669
+scikit-learn,code+popular,227,0.8684,0.6583
+scikit-learn,code+similar,227,0.8623,0.6581
+scikit-learn,memory-drop,227,0.1476,0.5467
+scikit-learn,memory-repair,227,0.2979,0.5398
+sympy,bm25,383,0.5152,0.2962
+sympy,semantic,383,0.5215,0.0
+sympy,buglocator,383,0.5179,0.2962
+sympy,code,383,0.6707,0.4038
+sympy,code+keep,383,0.697,0.4277
+sympy,code+drop,383,0.6912,0.4054
+sympy,code+repair,383,0.697,0.4277
+sympy,code+trust,383,0.6935,0.4169
+sympy,code+popular,383,0.6973,0.4098
+sympy,code+similar,383,0.6925,0.4216
+sympy,memory-drop,383,0.1972,0.3534
+sympy,memory-repair,383,0.2951,0.3638
+django,bm25,847,0.7413,0.489
+django,semantic,847,0.5915,0.0
+django,buglocator,847,0.6845,0.489
+django,code,847,0.8028,0.5718
+django,code+keep,847,0.8224,0.5785
+django,code+drop,847,0.8072,0.5703
+django,code+repair,847,0.8222,0.5785
+django,code+trust,847,0.8235,0.5813
+django,code+popular,847,0.8067,0.5772
+django,code+similar,847,0.8173,0.582
+django,memory-drop,847,0.31,0.5339
+django,memory-repair,847,0.4335,0.5523

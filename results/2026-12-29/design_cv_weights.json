@@ -1,0 +1,215 @@
+{
+ "code": {
+  "files": {
+   "bm25_file": 1.137,
+   "bm25_file_rr": -0.12,
+   "bm25_best_fn": 4.545,
+   "bm25_best_fn_rr": -0.534,
+   "path_spelled": 2.115,
+   "names_named": 0.743,
+   "size": 0.874,
+   "dense": 5.455,
+   "dense_rr": 0.46
+  },
+  "functions": {
+   "bm25_fn": 2.174,
+   "bm25_fn_rr": 0.505,
+   "named": 1.204,
+   "is_class": -1.221,
+   "size": 1.277,
+   "file": 0.637
+  }
+ },
+ "code+keep": {
+  "files": {
+   "bm25_file": 1.366,
+   "bm25_file_rr": -0.183,
+   "bm25_best_fn": 4.367,
+   "bm25_best_fn_rr": -0.564,
+   "path_spelled": 2.01,
+   "names_named": 0.79,
+   "size": -1.255,
+   "dense": 4.998,
+   "dense_rr": 0.347,
+   "vote": 1.658,
+   "simi": -1.463,
+   "fixes": 0.585,
+   "recent": 0.383
+  },
+  "functions": {
+   "bm25_fn": 2.337,
+   "bm25_fn_rr": 0.486,
+   "named": 1.181,
+   "is_class": -1.077,
+   "size": 0.953,
+   "file": 0.626,
+   "vote": 1.683
+  }
+ },
+ "code+drop": {
+  "files": {
+   "bm25_file": 1.339,
+   "bm25_file_rr": -0.159,
+   "bm25_best_fn": 4.332,
+   "bm25_best_fn_rr": -0.482,
+   "path_spelled": 2.018,
+   "names_named": 0.716,
+   "size": -0.465,
+   "dense": 5.341,
+   "dense_rr": 0.41,
+   "vote": 1.016,
+   "simi": -0.801,
+   "fixes": 0.973,
+   "recent": 0.127
+  },
+  "functions": {
+   "bm25_fn": 2.368,
+   "bm25_fn_rr": 0.384,
+   "named": 1.239,
+   "is_class": -1.175,
+   "size": 1.322,
+   "file": 0.625,
+   "vote": 1.821
+  }
+ },
+ "code+repair": {
+  "files": {
+   "bm25_file": 1.382,
+   "bm25_file_rr": -0.196,
+   "bm25_best_fn": 4.375,
+   "bm25_best_fn_rr": -0.583,
+   "path_spelled": 2.011,
+   "names_named": 0.787,
+   "size": -1.309,
+   "dense": 4.978,
+   "dense_rr": 0.354,
+   "vote": 1.655,
+   "simi": -1.455,
+   "fixes": 0.593,
+   "recent": 0.377
+  },
+  "functions": {
+   "bm25_fn": 2.34,
+   "bm25_fn_rr": 0.481,
+   "named": 1.18,
+   "is_class": -1.081,
+   "size": 0.96,
+   "file": 0.627,
+   "vote": 1.627
+  }
+ },
+ "code+trust": {
+  "files": {
+   "bm25_file": 1.364,
+   "bm25_file_rr": -0.194,
+   "bm25_best_fn": 4.401,
+   "bm25_best_fn_rr": -0.595,
+   "path_spelled": 1.992,
+   "names_named": 0.777,
+   "size": -1.133,
+   "dense": 5.036,
+   "dense_rr": 0.347,
+   "vote_intact": 1.487,
+   "vote_part": 1.861,
+   "vote_gone": 1.558,
+   "simi_intact": -0.463,
+   "simi_stale": -2.128,
+   "fixes_intact": 0.629,
+   "fixes_stale": 0.562,
+   "recent_intact": -0.059,
+   "recent_stale": 0.15
+  },
+  "functions": {
+   "bm25_fn": 2.34,
+   "bm25_fn_rr": 0.466,
+   "named": 1.173,
+   "is_class": -1.103,
+   "size": 1.049,
+   "file": 0.629,
+   "vote_intact": 2.163,
+   "vote_part": 2.346,
+   "vote_gone": 1.179
+  }
+ },
+ "code+popular": {
+  "files": {
+   "bm25_file": 1.353,
+   "bm25_file_rr": -0.135,
+   "bm25_best_fn": 4.475,
+   "bm25_best_fn_rr": -0.502,
+   "path_spelled": 1.945,
+   "names_named": 0.705,
+   "size": -2.134,
+   "dense": 5.37,
+   "dense_rr": 0.411,
+   "fixes": 0.535,
+   "recent": 0.48
+  },
+  "functions": {
+   "bm25_fn": 2.434,
+   "bm25_fn_rr": 0.366,
+   "named": 1.246,
+   "is_class": -1.232,
+   "size": 1.287,
+   "file": 0.631
+  }
+ },
+ "code+similar": {
+  "files": {
+   "bm25_file": 1.376,
+   "bm25_file_rr": -0.188,
+   "bm25_best_fn": 4.284,
+   "bm25_best_fn_rr": -0.579,
+   "path_spelled": 2.061,
+   "names_named": 0.786,
+   "size": -0.318,
+   "dense": 5.0,
+   "dense_rr": 0.354,
+   "vote": 1.709,
+   "simi": -0.187
+  },
+  "functions": {
+   "bm25_fn": 2.273,
+   "bm25_fn_rr": 0.526,
+   "named": 1.174,
+   "is_class": -1.087,
+   "size": 0.969,
+   "file": 0.622,
+   "vote": 1.62
+  }
+ },
+ "memory-drop": {
+  "files": {
+   "vote": 2.59,
+   "simi": -1.198,
+   "fixes": 1.081,
+   "recent": 0.625
+  },
+  "functions": {
+   "bm25_fn": 5.285,
+   "bm25_fn_rr": -0.015,
+   "named": 1.704,
+   "is_class": -0.865,
+   "size": 0.073,
+   "file": 0.383,
+   "vote": 1.69
+  }
+ },
+ "memory-repair": {
+  "files": {
+   "vote": 3.058,
+   "simi": -0.903,
+   "fixes": 0.72,
+   "recent": 0.665
+  },
+  "functions": {
+   "bm25_fn": 5.264,
+   "bm25_fn_rr": 0.078,
+   "named": 1.638,
+   "is_class": -0.794,
+   "size": -0.551,
+   "file": 0.427,
+   "vote": 1.53
+  }
+ }
+}

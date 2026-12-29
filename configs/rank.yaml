@@ -1,9 +1,27 @@
 extends: base.yaml
 
-# DRAFT while designing; frozen and registered before any test project is scored.
+# Does memory of past fixes add anything to code search, and what does dropping stale memories cost?
+# (scripts/build_rank_features.py, build_dense_files.py, run_rank.py; models in systems/coding/rank.py)
+#
+# Registered 2026-12-29, before any of the 16 test projects was scored. Designed on the six projects of the earlier
+# replays, all seen before. Leave-one-project-out there, files@5: code 0.761, code+drop 0.769, code+keep 0.783.
+#   TASKS      every SWE-bench test issue of the six projects never used so far, and the latest 300 issues of the ten
+#              projects with the most issues in the SWE-bench train split (google-cloud-python left out for its size).
+#              All issues whose fix changes a non-test Python file count, also those where no past fix can help.
+#   RANKERS    one linear model per memory treatment, trained on the six design projects, same form and same code search
+#              (BM25 on files and functions, embeddings, names in the issue). They differ only in the memory columns.
+#   STALE      a memory is stale when any function its fix touched has a different text at the issue's commit (V < 1).
+#   PRIMARY 1  code+keep minus code on files@5: memory adds to code search.
+#   PRIMARY 2  code+keep minus code+drop on files@5: dropping stale memories loses part of that.
+#              Each is claimed only if its 95% paired bootstrap CI over issues is above 0. It is called general across
+#              projects only if the CI resampled by project is above 0 as well.
+#   REPORTED   everything else, as exploratory: fns@10, repair, trust, the popularity and similarity controls, projects.
+#              Expected from design: repair and trust add nothing to keep.
+# Scored once. Whatever comes out is reported.
 rank:
   design: [pytest, xarray, sphinx, scikit-learn, sympy, django]    # seen before, now all used for design
-  test: [matplotlib, astropy, pylint, requests, seaborn, flask]    # never used; scored once
+  test: [matplotlib, astropy, pylint, requests, seaborn, flask,    # never used; scored once
+         pandas, qiskit, transformers, meson, numpy, pants, conan, ipython, pip, conda]
   alpha: 0.3                                                       # BugLocator's weight on similar past bugs
   contrasts:
     - [code+keep, code]
