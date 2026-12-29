@@ -1,0 +1,61 @@
+ranker,baseline,metric,n,diff,ci_low,ci_high,projects,project_ci_low,project_ci_high,better,worse,projects_better,projects_worse
+eco-history,swerank,files@1,1929,0.0729,0.0579,0.0883,22,0.058,0.0885,233,81,21,1
+eco-history,swerank,files@5,1929,0.068,0.0563,0.0798,22,0.0524,0.084,248,56,21,1
+eco-history,swerank,files@10,1929,0.0347,0.0257,0.0437,22,0.0228,0.048,159,58,20,2
+eco-history,swerank,acc@5,1929,0.0643,0.0513,0.0772,22,0.0477,0.0811,148,24,21,1
+eco-history,code+reader,files@1,1929,0.0033,-0.0076,0.014,22,-0.008,0.0153,82,74,10,10
+eco-history,code+reader,files@5,1929,0.0166,0.0086,0.025,22,0.0053,0.0288,102,64,14,6
+eco-history,code+reader,files@10,1929,0.0117,0.0061,0.0174,22,0.0054,0.0184,69,28,14,5
+eco-history,code+reader,acc@5,1929,0.0145,0.0052,0.0238,22,0.004,0.0257,56,28,14,5
+eco-history,"eco-history, stale dropped",files@1,1929,0.002,-0.0088,0.0126,22,-0.0078,0.0112,80,81,13,8
+eco-history,"eco-history, stale dropped",files@5,1929,0.0184,0.01,0.027,22,0.008,0.0295,103,63,16,6
+eco-history,"eco-history, stale dropped",files@10,1929,0.0111,0.0056,0.0168,22,0.0046,0.0188,72,34,16,3
+eco-history,"eco-history, stale dropped",acc@5,1929,0.0176,0.0083,0.027,22,0.0079,0.028,60,26,15,3
+eco-history,"eco-history, random dropped",files@1,1929,-0.0018,-0.0121,0.0082,22,-0.0117,0.0089,68,75,8,12
+eco-history,"eco-history, random dropped",files@5,1929,0.0128,0.006,0.0198,22,0.0059,0.0207,79,50,17,4
+eco-history,"eco-history, random dropped",files@10,1929,0.005,-0.0003,0.0102,22,-0.0015,0.0121,60,35,12,8
+eco-history,"eco-history, random dropped",acc@5,1929,0.0114,0.0036,0.0192,22,0.0042,0.0192,40,18,14,3
+"eco-history, stale dropped","eco-history, random dropped",files@1,1929,-0.0038,-0.0128,0.0054,22,-0.0109,0.0033,55,61,9,11
+"eco-history, stale dropped","eco-history, random dropped",files@5,1929,-0.0056,-0.0135,0.0023,22,-0.0137,0.0023,61,73,7,14
+"eco-history, stale dropped","eco-history, random dropped",files@10,1929,-0.0061,-0.0116,-0.0009,22,-0.0115,-0.0008,37,53,6,14
+"eco-history, stale dropped","eco-history, random dropped",acc@5,1929,-0.0062,-0.015,0.0026,22,-0.0148,0.0023,32,44,4,11
+"eco-history, stale dropped",code+reader,files@1,1929,0.0013,-0.0059,0.0086,22,-0.0071,0.0099,45,36,8,10
+"eco-history, stale dropped",code+reader,files@5,1929,-0.0018,-0.0078,0.0043,22,-0.0067,0.003,44,48,7,12
+"eco-history, stale dropped",code+reader,files@10,1929,0.0005,-0.0035,0.0047,22,-0.0047,0.0065,37,36,6,11
+"eco-history, stale dropped",code+reader,acc@5,1929,-0.0031,-0.0104,0.0041,22,-0.0079,0.0015,22,28,4,9
+eco-history,code+reader+issues,files@1,1929,-0.0029,-0.0141,0.0082,22,-0.0119,0.0064,78,87,10,11
+eco-history,code+reader+issues,files@5,1929,0.0147,0.0064,0.0233,22,0.0055,0.0253,100,67,14,6
+eco-history,code+reader+issues,files@10,1929,0.0045,-0.0013,0.0101,22,-0.0016,0.0103,57,44,14,7
+eco-history,code+reader+issues,acc@5,1929,0.0161,0.0067,0.0259,22,0.0063,0.0274,60,29,13,4
+eco-history,code+reader+habits,files@1,1929,0.0017,-0.0086,0.0121,22,-0.0071,0.0112,76,75,7,12
+eco-history,code+reader+habits,files@5,1929,0.0069,-0.0004,0.0145,22,-0.0035,0.018,70,58,12,8
+eco-history,code+reader+habits,files@10,1929,0.0084,0.0031,0.0141,22,0.0025,0.0152,59,41,15,3
+eco-history,code+reader+habits,acc@5,1929,0.0062,-0.0021,0.015,22,-0.0037,0.0167,41,29,11,7
+eco-history,code+reader+words,files@1,1929,0.0011,-0.0068,0.0088,22,-0.005,0.0074,46,45,10,10
+eco-history,code+reader+words,files@5,1929,0.0023,-0.0031,0.0077,22,-0.0032,0.0077,37,35,12,7
+eco-history,code+reader+words,files@10,1929,-0.0011,-0.0039,0.0015,22,-0.0036,0.0012,24,18,8,10
+eco-history,code+reader+words,acc@5,1929,0.001,-0.0047,0.0067,22,-0.0042,0.0065,18,16,7,6
+eco-history,code+reader+meaning,files@1,1929,-0.0058,-0.0138,0.0022,22,-0.0139,0.0019,34,49,6,14
+eco-history,code+reader+meaning,files@5,1929,0.006,0.0003,0.0121,22,-0.0,0.0118,58,43,15,6
+eco-history,code+reader+meaning,files@10,1929,0.0048,0.0003,0.0094,22,0.002,0.0075,37,35,14,6
+eco-history,code+reader+meaning,acc@5,1929,0.0047,-0.0021,0.0114,22,-0.0025,0.0117,27,18,11,6
+eco-history,"eco-history, no reader",files@1,1929,0.0432,0.0288,0.0578,22,0.0276,0.0586,184,95,18,3
+eco-history,"eco-history, no reader",files@5,1929,0.0371,0.0269,0.0477,22,0.0271,0.0466,187,70,19,3
+eco-history,"eco-history, no reader",files@10,1929,0.0165,0.0081,0.0249,22,0.0068,0.0255,129,70,14,7
+eco-history,"eco-history, no reader",acc@5,1929,0.0368,0.0254,0.0487,22,0.0252,0.0475,104,33,18,3
+"eco-history, no reader",code,files@1,1929,0.0299,0.0162,0.0438,22,0.0157,0.0436,165,87,16,5
+"eco-history, no reader",code,files@5,1929,0.0323,0.0229,0.0423,22,0.0203,0.0459,162,64,18,3
+"eco-history, no reader",code,files@10,1929,0.029,0.0202,0.038,22,0.0144,0.0461,145,49,16,3
+"eco-history, no reader",code,acc@5,1929,0.0316,0.0213,0.0425,22,0.0216,0.0426,88,27,17,0
+eco-history,code,files@1,1929,0.0731,0.0574,0.0897,22,0.0556,0.0898,256,89,20,1
+eco-history,code,files@5,1929,0.0694,0.0572,0.0821,22,0.0539,0.0861,274,70,22,0
+eco-history,code,files@10,1929,0.0455,0.0352,0.0559,22,0.0324,0.0598,202,55,18,2
+eco-history,code,acc@5,1929,0.0684,0.055,0.0824,22,0.0548,0.0829,163,31,21,0
+code+reader,code,files@1,1929,0.0698,0.0552,0.085,22,0.052,0.0874,235,76,20,2
+code+reader,code,files@5,1929,0.0528,0.0411,0.0649,22,0.0364,0.0684,244,71,19,2
+code+reader,code,files@10,1929,0.0338,0.0237,0.0441,22,0.0223,0.0455,177,63,17,3
+code+reader,code,acc@5,1929,0.0539,0.041,0.0674,22,0.0364,0.0702,139,35,19,2
+code+reader,swerank,files@1,1929,0.0696,0.0556,0.0841,22,0.055,0.0844,208,64,20,1
+code+reader,swerank,files@5,1929,0.0514,0.0403,0.0627,22,0.0346,0.069,208,58,21,1
+code+reader,swerank,files@10,1929,0.0231,0.0148,0.0316,22,0.0121,0.0353,126,64,18,4
+code+reader,swerank,acc@5,1929,0.0498,0.0378,0.0622,22,0.033,0.0677,125,29,20,0

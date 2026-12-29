@@ -1,0 +1,372 @@
+tasks,ranker,n,files@1,files@5,files@10,acc@5
+all,bm25,1929,0.2702,0.5522,0.6613,0.479
+all,embedding,1929,0.254,0.4947,0.5947,0.4272
+all,swerank,1929,0.4268,0.6988,0.7835,0.6185
+all,buglocator,1929,0.238,0.5305,0.6513,0.4557
+all,code,1929,0.4266,0.6974,0.7728,0.6143
+all,code+reader,1929,0.4963,0.7502,0.8066,0.6682
+all,code+reader+issues,1929,0.5025,0.7522,0.8138,0.6667
+all,code+reader+habits,1929,0.498,0.7599,0.8098,0.6765
+all,code+reader+words,1929,0.4986,0.7645,0.8193,0.6817
+all,code+reader+meaning,1929,0.5055,0.7608,0.8135,0.6781
+all,eco-history,1929,0.4997,0.7668,0.8183,0.6827
+all,"eco-history, stale dropped",1929,0.4976,0.7484,0.8071,0.6651
+all,"eco-history, random dropped",1929,0.5015,0.754,0.8133,0.6713
+all,"eco-history, no reader",1929,0.4565,0.7297,0.8018,0.6459
+all,code+issues,1929,0.4444,0.7164,0.7877,0.633
+all,history only,1929,0.3408,0.6101,0.7137,0.5298
+flask,bm25,11,0.4167,0.7727,0.947,0.6364
+flask,embedding,11,0.6894,0.8864,0.9091,0.7273
+flask,swerank,11,0.5985,0.8182,0.9091,0.7273
+flask,buglocator,11,0.3258,0.8636,0.9167,0.7273
+flask,"swerank, whole codebase",11,0.6894,0.9091,0.9091,0.8182
+flask,code,11,0.6894,0.8864,0.9394,0.7273
+flask,code+reader,11,0.5985,0.9091,0.9394,0.8182
+flask,code+reader+issues,11,0.5985,0.9091,0.9394,0.8182
+flask,code+reader+habits,11,0.5985,0.9091,0.9394,0.8182
+flask,code+reader+words,11,0.5985,0.9091,0.9394,0.8182
+flask,code+reader+meaning,11,0.6894,0.9091,0.9394,0.8182
+flask,eco-history,11,0.6894,0.9091,0.9394,0.8182
+flask,"eco-history, stale dropped",11,0.5985,0.8864,0.9394,0.7273
+flask,"eco-history, random dropped",11,0.5985,0.9091,0.9394,0.8182
+flask,"eco-history, no reader",11,0.6894,0.8864,0.9394,0.7273
+flask,code+issues,11,0.6894,0.8864,0.9394,0.7273
+flask,history only,11,0.6894,0.8864,0.9394,0.7273
+seaborn,bm25,22,0.3333,0.6667,0.8636,0.5
+seaborn,embedding,22,0.0909,0.4848,0.6667,0.3636
+seaborn,swerank,22,0.4318,0.7576,0.8561,0.6364
+seaborn,buglocator,22,0.2652,0.7121,0.8106,0.5455
+seaborn,"swerank, whole codebase",22,0.4773,0.8182,0.9015,0.7273
+seaborn,code,22,0.3409,0.8561,0.9318,0.7273
+seaborn,code+reader,22,0.3712,0.8561,0.9318,0.7273
+seaborn,code+reader+issues,22,0.3712,0.8333,0.947,0.7273
+seaborn,code+reader+habits,22,0.3712,0.8409,0.9318,0.7273
+seaborn,code+reader+words,22,0.3258,0.8561,0.9394,0.7273
+seaborn,code+reader+meaning,22,0.3712,0.8939,0.9318,0.7727
+seaborn,eco-history,22,0.3258,0.8788,0.9318,0.7727
+seaborn,"eco-history, stale dropped",22,0.3712,0.8561,0.9318,0.7273
+seaborn,"eco-history, random dropped",22,0.3939,0.8561,0.9394,0.7273
+seaborn,"eco-history, no reader",22,0.3712,0.9015,0.9545,0.8182
+seaborn,code+issues,22,0.3409,0.8409,0.9318,0.7273
+seaborn,history only,22,0.3485,0.6742,0.7652,0.5455
+requests,bm25,44,0.4598,0.8201,0.9342,0.7727
+requests,embedding,44,0.187,0.5421,0.7694,0.4545
+requests,swerank,44,0.4067,0.7126,0.8774,0.6591
+requests,buglocator,44,0.4129,0.8603,0.91,0.8182
+requests,"swerank, whole codebase",44,0.4029,0.7254,0.8106,0.6591
+requests,code,44,0.4711,0.9058,0.9669,0.8636
+requests,code+reader,44,0.5279,0.8603,0.9342,0.7955
+requests,code+reader+issues,44,0.5848,0.8603,0.9328,0.7955
+requests,code+reader+habits,44,0.5507,0.8845,0.9342,0.8182
+requests,code+reader+words,44,0.5052,0.9186,0.9569,0.8636
+requests,code+reader+meaning,44,0.5848,0.9171,0.9342,0.8636
+requests,eco-history,44,0.5166,0.9186,0.9555,0.8636
+requests,"eco-history, stale dropped",44,0.5166,0.8603,0.9342,0.7955
+requests,"eco-history, random dropped",44,0.5279,0.8944,0.9356,0.8409
+requests,"eco-history, no reader",44,0.5507,0.9527,0.9669,0.9091
+requests,code+issues,44,0.5166,0.9299,0.9669,0.8864
+requests,history only,44,0.4924,0.9384,0.9702,0.9091
+xarray,bm25,100,0.1087,0.4838,0.6902,0.37
+xarray,embedding,100,0.3228,0.5712,0.6934,0.48
+xarray,swerank,100,0.3992,0.7636,0.8377,0.65
+xarray,buglocator,100,0.1281,0.3979,0.6583,0.29
+xarray,code,100,0.3371,0.737,0.8465,0.62
+xarray,code+reader,100,0.4992,0.8201,0.8724,0.71
+xarray,code+reader+issues,100,0.4981,0.7963,0.8812,0.68
+xarray,code+reader+habits,100,0.4848,0.8327,0.8644,0.72
+xarray,code+reader+words,100,0.4793,0.8028,0.8639,0.69
+xarray,code+reader+meaning,100,0.4739,0.7969,0.8634,0.68
+xarray,eco-history,100,0.4735,0.8104,0.8654,0.69
+xarray,"eco-history, stale dropped",100,0.485,0.818,0.8697,0.7
+xarray,"eco-history, random dropped",100,0.4864,0.8137,0.8719,0.7
+xarray,"eco-history, no reader",100,0.3562,0.7479,0.8421,0.63
+xarray,code+issues,100,0.3763,0.7433,0.85,0.62
+xarray,history only,100,0.1689,0.5677,0.7342,0.44
+pytest,bm25,100,0.3867,0.624,0.7443,0.57
+pytest,embedding,100,0.3275,0.629,0.7073,0.57
+pytest,swerank,100,0.4537,0.7095,0.8178,0.66
+pytest,buglocator,100,0.3433,0.6423,0.716,0.59
+pytest,code,100,0.4925,0.7328,0.8385,0.67
+pytest,code+reader,100,0.5258,0.7878,0.8565,0.73
+pytest,code+reader+issues,100,0.5258,0.7898,0.8465,0.73
+pytest,code+reader+habits,100,0.5258,0.7878,0.854,0.73
+pytest,code+reader+words,100,0.5067,0.8173,0.8565,0.75
+pytest,code+reader+meaning,100,0.5042,0.8103,0.859,0.75
+pytest,eco-history,100,0.4992,0.8223,0.8565,0.76
+pytest,"eco-history, stale dropped",100,0.5358,0.8098,0.8415,0.75
+pytest,"eco-history, random dropped",100,0.5278,0.7923,0.8565,0.73
+pytest,"eco-history, no reader",100,0.525,0.7598,0.8385,0.71
+pytest,code+issues,100,0.5,0.7673,0.8635,0.71
+pytest,history only,100,0.3733,0.6182,0.7652,0.56
+pip,bm25,100,0.1997,0.3621,0.4455,0.3
+pip,embedding,100,0.1778,0.3724,0.4793,0.33
+pip,swerank,100,0.2985,0.6063,0.7035,0.55
+pip,buglocator,100,0.1438,0.3064,0.4404,0.23
+pip,code,100,0.2617,0.5142,0.6214,0.45
+pip,code+reader,100,0.3439,0.6119,0.6988,0.55
+pip,code+reader+issues,100,0.3839,0.6269,0.7092,0.55
+pip,code+reader+habits,100,0.3739,0.6334,0.7102,0.56
+pip,code+reader+words,100,0.3852,0.6314,0.7279,0.56
+pip,code+reader+meaning,100,0.3664,0.6459,0.7215,0.58
+pip,eco-history,100,0.3989,0.6497,0.7286,0.58
+pip,"eco-history, stale dropped",100,0.3739,0.6199,0.7142,0.55
+pip,"eco-history, random dropped",100,0.3864,0.6281,0.719,0.56
+pip,"eco-history, no reader",100,0.3504,0.5786,0.6684,0.5
+pip,code+issues,100,0.3229,0.5662,0.6363,0.49
+pip,history only,100,0.2694,0.478,0.5779,0.43
+conan,bm25,100,0.2845,0.558,0.6375,0.48
+conan,embedding,100,0.2388,0.5231,0.6605,0.46
+conan,swerank,100,0.4134,0.7154,0.796,0.61
+conan,buglocator,100,0.1879,0.4489,0.5937,0.38
+conan,code,100,0.4147,0.7059,0.7689,0.61
+conan,code+reader,100,0.5251,0.75,0.8024,0.64
+conan,code+reader+issues,100,0.5181,0.751,0.8104,0.64
+conan,code+reader+habits,100,0.5367,0.763,0.7974,0.65
+conan,code+reader+words,100,0.5131,0.7537,0.8183,0.66
+conan,code+reader+meaning,100,0.5251,0.734,0.8069,0.64
+conan,eco-history,100,0.5281,0.759,0.8205,0.66
+conan,"eco-history, stale dropped",100,0.5131,0.7352,0.8013,0.63
+conan,"eco-history, random dropped",100,0.5117,0.754,0.8174,0.65
+conan,"eco-history, no reader",100,0.4567,0.7305,0.7874,0.64
+conan,code+issues,100,0.4347,0.7106,0.8119,0.62
+conan,history only,100,0.3262,0.5483,0.6646,0.45
+sphinx,bm25,100,0.155,0.3567,0.4922,0.29
+sphinx,embedding,100,0.3106,0.5455,0.6266,0.48
+sphinx,swerank,100,0.4142,0.6994,0.7614,0.62
+sphinx,buglocator,100,0.235,0.4601,0.5874,0.37
+sphinx,code,100,0.3514,0.5766,0.6735,0.51
+sphinx,code+reader,100,0.4437,0.6824,0.7622,0.63
+sphinx,code+reader+issues,100,0.4398,0.7227,0.7761,0.67
+sphinx,code+reader+habits,100,0.4448,0.7269,0.7997,0.67
+sphinx,code+reader+words,100,0.4581,0.7319,0.7872,0.67
+sphinx,code+reader+meaning,100,0.4537,0.7211,0.7722,0.66
+sphinx,eco-history,100,0.4437,0.7369,0.7822,0.66
+sphinx,"eco-history, stale dropped",100,0.4748,0.6852,0.7997,0.62
+sphinx,"eco-history, random dropped",100,0.4637,0.7202,0.7983,0.65
+sphinx,"eco-history, no reader",100,0.3948,0.6861,0.8097,0.6
+sphinx,code+issues,100,0.4014,0.6419,0.7364,0.56
+sphinx,history only,100,0.3487,0.5888,0.7005,0.49
+scikit-learn,bm25,100,0.4911,0.7739,0.88,0.73
+scikit-learn,embedding,100,0.4592,0.7519,0.8381,0.69
+scikit-learn,swerank,100,0.7519,0.9233,0.9317,0.87
+scikit-learn,buglocator,100,0.4067,0.6928,0.8006,0.64
+scikit-learn,code,100,0.7344,0.9008,0.9308,0.83
+scikit-learn,code+reader,100,0.8044,0.9267,0.9367,0.87
+scikit-learn,code+reader+issues,100,0.7944,0.9217,0.9367,0.86
+scikit-learn,code+reader+habits,100,0.7994,0.9256,0.9367,0.87
+scikit-learn,code+reader+words,100,0.7844,0.9206,0.9417,0.86
+scikit-learn,code+reader+meaning,100,0.7944,0.925,0.9317,0.87
+scikit-learn,eco-history,100,0.7844,0.9206,0.9417,0.86
+scikit-learn,"eco-history, stale dropped",100,0.7869,0.9217,0.9367,0.86
+scikit-learn,"eco-history, random dropped",100,0.7844,0.9267,0.9317,0.87
+scikit-learn,"eco-history, no reader",100,0.7594,0.8931,0.9458,0.83
+scikit-learn,code+issues,100,0.7444,0.8958,0.9308,0.83
+scikit-learn,history only,100,0.5678,0.7889,0.8431,0.75
+django,bm25,100,0.4308,0.7578,0.8653,0.71
+django,embedding,100,0.3028,0.6582,0.7973,0.59
+django,swerank,100,0.5995,0.8703,0.9048,0.82
+django,buglocator,100,0.3628,0.6837,0.8153,0.62
+django,code,100,0.5575,0.879,0.9368,0.81
+django,code+reader,100,0.6645,0.8848,0.9298,0.83
+django,code+reader+issues,100,0.702,0.8873,0.9298,0.83
+django,code+reader+habits,100,0.6645,0.8948,0.9323,0.85
+django,code+reader+words,100,0.6545,0.9048,0.9323,0.86
+django,code+reader+meaning,100,0.652,0.8898,0.9273,0.84
+django,eco-history,100,0.6645,0.9148,0.9323,0.87
+django,"eco-history, stale dropped",100,0.647,0.8798,0.9248,0.82
+django,"eco-history, random dropped",100,0.6645,0.9023,0.9348,0.85
+django,"eco-history, no reader",100,0.5545,0.8815,0.9123,0.82
+django,code+issues,100,0.5825,0.8823,0.9248,0.82
+django,history only,100,0.4725,0.8253,0.8898,0.77
+meson,bm25,100,0.2534,0.5877,0.7311,0.48
+meson,embedding,100,0.1767,0.4001,0.487,0.3
+meson,swerank,100,0.2863,0.5917,0.7386,0.47
+meson,buglocator,100,0.2393,0.565,0.6828,0.47
+meson,code,100,0.3892,0.6313,0.7535,0.5
+meson,code+reader,100,0.388,0.6848,0.7761,0.57
+meson,code+reader+issues,100,0.3963,0.7089,0.7685,0.58
+meson,code+reader+habits,100,0.3883,0.6956,0.771,0.58
+meson,code+reader+words,100,0.4237,0.6965,0.7864,0.58
+meson,code+reader+meaning,100,0.4567,0.7019,0.7865,0.57
+meson,eco-history,100,0.4471,0.7033,0.7931,0.58
+meson,"eco-history, stale dropped",100,0.4183,0.6704,0.7702,0.56
+meson,"eco-history, random dropped",100,0.3813,0.6615,0.7482,0.54
+meson,"eco-history, no reader",100,0.4404,0.6631,0.7598,0.54
+meson,code+issues,100,0.4187,0.6724,0.7472,0.56
+meson,history only,100,0.3356,0.6232,0.7333,0.52
+conda,bm25,100,0.1446,0.3525,0.4912,0.27
+conda,embedding,100,0.1177,0.2658,0.356,0.2
+conda,swerank,100,0.252,0.4802,0.5754,0.38
+conda,buglocator,100,0.1413,0.3646,0.4914,0.27
+conda,code,100,0.2251,0.5034,0.6152,0.41
+conda,code+reader,100,0.3062,0.6017,0.6676,0.5
+conda,code+reader+issues,100,0.2907,0.587,0.6651,0.49
+conda,code+reader+habits,100,0.2799,0.6158,0.6683,0.51
+conda,code+reader+words,100,0.3057,0.597,0.6631,0.5
+conda,code+reader+meaning,100,0.3028,0.5652,0.6632,0.47
+conda,eco-history,100,0.3028,0.5713,0.6705,0.48
+conda,"eco-history, stale dropped",100,0.2711,0.6,0.6677,0.5
+conda,"eco-history, random dropped",100,0.2982,0.5636,0.6633,0.46
+conda,"eco-history, no reader",100,0.2734,0.5376,0.6282,0.44
+conda,code+issues,100,0.2251,0.5488,0.6268,0.46
+conda,history only,100,0.1463,0.4131,0.5288,0.34
+pylint,bm25,57,0.217,0.5363,0.6626,0.4035
+pylint,embedding,57,0.2295,0.4474,0.5278,0.3684
+pylint,swerank,57,0.3982,0.6006,0.7254,0.4561
+pylint,buglocator,57,0.1477,0.567,0.6713,0.4211
+pylint,code,57,0.3684,0.6497,0.695,0.5263
+pylint,code+reader,57,0.4202,0.6971,0.7629,0.5789
+pylint,code+reader+issues,57,0.4202,0.6532,0.7839,0.5263
+pylint,code+reader+habits,57,0.4202,0.7102,0.7585,0.5614
+pylint,code+reader+words,57,0.4202,0.7058,0.7497,0.5614
+pylint,code+reader+meaning,57,0.4202,0.7058,0.7629,0.5789
+pylint,eco-history,57,0.4114,0.6883,0.7541,0.5439
+pylint,"eco-history, stale dropped",57,0.4056,0.6927,0.7629,0.5439
+pylint,"eco-history, random dropped",57,0.4436,0.6664,0.7892,0.5263
+pylint,"eco-history, no reader",57,0.3421,0.6365,0.7067,0.5263
+pylint,code+issues,57,0.3772,0.6751,0.7556,0.5614
+pylint,history only,57,0.193,0.4488,0.5635,0.3509
+numpy,bm25,100,0.38,0.6255,0.7196,0.58
+numpy,embedding,100,0.1191,0.3966,0.4703,0.37
+numpy,swerank,100,0.4721,0.68,0.7228,0.63
+numpy,buglocator,100,0.324,0.6263,0.6925,0.57
+numpy,code,100,0.4891,0.7198,0.7753,0.67
+numpy,code+reader,100,0.5554,0.7073,0.7673,0.65
+numpy,code+reader+issues,100,0.5754,0.7078,0.7893,0.64
+numpy,code+reader+habits,100,0.5604,0.7211,0.7628,0.66
+numpy,code+reader+words,100,0.5754,0.7611,0.829,0.7
+numpy,code+reader+meaning,100,0.5954,0.7716,0.8086,0.71
+numpy,eco-history,100,0.5604,0.7857,0.8143,0.72
+numpy,"eco-history, stale dropped",100,0.5554,0.719,0.7511,0.66
+numpy,"eco-history, random dropped",100,0.5654,0.7283,0.784,0.67
+numpy,"eco-history, no reader",100,0.5591,0.7689,0.8151,0.72
+numpy,code+issues,100,0.4911,0.7415,0.7786,0.69
+numpy,history only,100,0.4095,0.688,0.7626,0.62
+ipython,bm25,100,0.3292,0.6875,0.7317,0.64
+ipython,embedding,100,0.23,0.4467,0.5517,0.4
+ipython,swerank,100,0.4517,0.6975,0.7475,0.64
+ipython,buglocator,100,0.2825,0.6742,0.7742,0.62
+ipython,code,100,0.4783,0.7283,0.7867,0.68
+ipython,code+reader,100,0.4883,0.7408,0.8075,0.7
+ipython,code+reader+issues,100,0.4867,0.7708,0.8458,0.72
+ipython,code+reader+habits,100,0.4983,0.7458,0.8208,0.71
+ipython,code+reader+words,100,0.4833,0.7958,0.8375,0.75
+ipython,code+reader+meaning,100,0.5108,0.7658,0.815,0.71
+ipython,eco-history,100,0.4958,0.7908,0.8283,0.74
+ipython,"eco-history, stale dropped",100,0.4883,0.7525,0.8258,0.71
+ipython,"eco-history, random dropped",100,0.4783,0.7608,0.8158,0.73
+ipython,"eco-history, no reader",100,0.46,0.7567,0.8108,0.71
+ipython,code+issues,100,0.505,0.745,0.81,0.7
+ipython,history only,100,0.3567,0.5933,0.7342,0.54
+qiskit,bm25,100,0.1722,0.4615,0.6,0.35
+qiskit,embedding,100,0.3221,0.4981,0.6156,0.42
+qiskit,swerank,100,0.4128,0.5703,0.705,0.47
+qiskit,buglocator,100,0.2394,0.4799,0.5879,0.37
+qiskit,code,100,0.4225,0.6411,0.6946,0.55
+qiskit,code+reader,100,0.468,0.6609,0.7242,0.56
+qiskit,code+reader+issues,100,0.4772,0.679,0.7341,0.57
+qiskit,code+reader+habits,100,0.478,0.6589,0.7255,0.56
+qiskit,code+reader+words,100,0.4476,0.6585,0.7368,0.56
+qiskit,code+reader+meaning,100,0.4762,0.6823,0.7251,0.59
+qiskit,eco-history,100,0.4658,0.6633,0.7352,0.57
+qiskit,"eco-history, stale dropped",100,0.488,0.6669,0.7231,0.56
+qiskit,"eco-history, random dropped",100,0.488,0.6613,0.7349,0.56
+qiskit,"eco-history, no reader",100,0.4357,0.6764,0.7531,0.58
+qiskit,code+issues,100,0.4258,0.6637,0.7196,0.57
+qiskit,history only,100,0.2907,0.5492,0.6569,0.44
+astropy,bm25,95,0.3709,0.6538,0.689,0.6
+astropy,embedding,95,0.4051,0.6966,0.7651,0.6211
+astropy,swerank,95,0.5656,0.8242,0.8753,0.7474
+astropy,buglocator,95,0.2709,0.5892,0.6855,0.5368
+astropy,code,95,0.5577,0.7917,0.8363,0.6947
+astropy,code+reader,95,0.6025,0.84,0.8674,0.7579
+astropy,code+reader+issues,95,0.62,0.84,0.878,0.7579
+astropy,code+reader+habits,95,0.613,0.84,0.8622,0.7579
+astropy,code+reader+words,95,0.6525,0.8421,0.8648,0.7579
+astropy,code+reader+meaning,95,0.6332,0.8295,0.8674,0.7474
+astropy,eco-history,95,0.6384,0.84,0.8622,0.7579
+astropy,"eco-history, stale dropped",95,0.613,0.8348,0.8622,0.7579
+astropy,"eco-history, random dropped",95,0.6446,0.8385,0.8765,0.7579
+astropy,"eco-history, no reader",95,0.5858,0.8146,0.8639,0.7158
+astropy,code+issues,95,0.5577,0.7938,0.8363,0.6947
+astropy,history only,95,0.4156,0.7552,0.817,0.6632
+pandas,bm25,100,0.2045,0.4644,0.5944,0.4
+pandas,embedding,100,0.2409,0.3894,0.4608,0.34
+pandas,swerank,100,0.4084,0.7208,0.8375,0.68
+pandas,buglocator,100,0.1025,0.5004,0.631,0.44
+pandas,code,100,0.3784,0.7383,0.8122,0.67
+pandas,code+reader,100,0.4984,0.8222,0.8547,0.78
+pandas,code+reader+issues,100,0.4934,0.8247,0.8572,0.78
+pandas,code+reader+habits,100,0.4934,0.8347,0.8597,0.79
+pandas,code+reader+words,100,0.4834,0.8283,0.8639,0.78
+pandas,code+reader+meaning,100,0.4684,0.8275,0.855,0.78
+pandas,eco-history,100,0.4934,0.81,0.853,0.76
+pandas,"eco-history, stale dropped",100,0.4784,0.8222,0.8447,0.78
+pandas,"eco-history, random dropped",100,0.4734,0.8208,0.8564,0.78
+pandas,"eco-history, no reader",100,0.4184,0.7758,0.8289,0.71
+pandas,code+issues,100,0.3634,0.7483,0.8222,0.68
+pandas,history only,100,0.2995,0.5857,0.7066,0.53
+pants,bm25,100,0.1744,0.4495,0.5316,0.34
+pants,embedding,100,0.1216,0.3191,0.4048,0.2
+pants,swerank,100,0.2538,0.5619,0.6537,0.44
+pants,buglocator,100,0.1417,0.4047,0.5122,0.33
+pants,code,100,0.25,0.5153,0.5806,0.39
+pants,code+reader,100,0.2738,0.6072,0.6433,0.46
+pants,code+reader+issues,100,0.2988,0.6183,0.6622,0.47
+pants,code+reader+habits,100,0.2838,0.614,0.6599,0.47
+pants,code+reader+words,100,0.3188,0.6205,0.6793,0.47
+pants,code+reader+meaning,100,0.2988,0.6211,0.6814,0.47
+pants,eco-history,100,0.3088,0.6097,0.6828,0.46
+pants,"eco-history, stale dropped",100,0.2998,0.6022,0.6589,0.46
+pants,"eco-history, random dropped",100,0.2888,0.6073,0.657,0.46
+pants,"eco-history, no reader",100,0.2379,0.5517,0.6598,0.39
+pants,code+issues,100,0.2782,0.534,0.597,0.39
+pants,history only,100,0.1681,0.4157,0.5973,0.27
+matplotlib,bm25,100,0.2533,0.6053,0.7383,0.55
+matplotlib,embedding,100,0.1853,0.4403,0.5833,0.39
+matplotlib,swerank,100,0.4442,0.8189,0.9186,0.75
+matplotlib,buglocator,100,0.3167,0.5727,0.7313,0.5
+matplotlib,code,100,0.4487,0.7887,0.8779,0.72
+matplotlib,code+reader,100,0.5609,0.8646,0.9116,0.78
+matplotlib,code+reader+issues,100,0.5726,0.8312,0.9166,0.75
+matplotlib,code+reader+habits,100,0.5609,0.8679,0.9082,0.79
+matplotlib,code+reader+words,100,0.5842,0.8529,0.9129,0.79
+matplotlib,code+reader+meaning,100,0.5909,0.8429,0.9182,0.76
+matplotlib,eco-history,100,0.5642,0.8596,0.9162,0.79
+matplotlib,"eco-history, stale dropped",100,0.5576,0.8429,0.9132,0.78
+matplotlib,"eco-history, random dropped",100,0.5776,0.8512,0.9132,0.78
+matplotlib,"eco-history, no reader",100,0.5153,0.7823,0.8752,0.72
+matplotlib,code+issues,100,0.4687,0.7723,0.8729,0.7
+matplotlib,history only,100,0.4607,0.7437,0.7943,0.68
+transformers,bm25,100,0.2076,0.4427,0.5339,0.37
+transformers,embedding,100,0.2574,0.4609,0.5292,0.41
+transformers,swerank,100,0.3508,0.6486,0.7458,0.58
+transformers,buglocator,100,0.1238,0.3732,0.5219,0.31
+transformers,code,100,0.4223,0.6795,0.7204,0.6
+transformers,code+reader,100,0.4828,0.7077,0.7662,0.63
+transformers,code+reader+issues,100,0.4528,0.7003,0.7641,0.62
+transformers,code+reader+habits,100,0.4628,0.7109,0.7625,0.63
+transformers,code+reader+words,100,0.4199,0.7252,0.7662,0.65
+transformers,code+reader+meaning,100,0.4394,0.7099,0.77,0.64
+transformers,eco-history,100,0.4361,0.7215,0.7655,0.65
+transformers,"eco-history, stale dropped",100,0.4732,0.7131,0.7526,0.64
+transformers,"eco-history, random dropped",100,0.4708,0.7238,0.7671,0.65
+transformers,"eco-history, no reader",100,0.3911,0.6968,0.7506,0.63
+transformers,code+issues,100,0.4123,0.6822,0.7282,0.61
+transformers,history only,100,0.2647,0.4227,0.5197,0.36
+sympy,bm25,100,0.2398,0.5396,0.5928,0.49
+sympy,embedding,100,0.2965,0.5146,0.5981,0.45
+sympy,swerank,100,0.4657,0.7267,0.7971,0.63
+sympy,buglocator,100,0.2556,0.5266,0.6126,0.48
+sympy,code,100,0.4776,0.6538,0.7501,0.58
+sympy,code+reader,100,0.5544,0.7479,0.8039,0.65
+sympy,code+reader+issues,100,0.5548,0.7529,0.8019,0.66
+sympy,code+reader+habits,100,0.5586,0.7524,0.8172,0.65
+sympy,code+reader+words,100,0.5753,0.7549,0.8218,0.65
+sympy,code+reader+meaning,100,0.5852,0.7735,0.809,0.68
+sympy,eco-history,100,0.5561,0.7749,0.8204,0.67
+sympy,"eco-history, stale dropped",100,0.5644,0.7259,0.8009,0.63
+sympy,"eco-history, random dropped",100,0.5761,0.7699,0.8143,0.67
+sympy,"eco-history, no reader",100,0.5261,0.7377,0.819,0.65
+sympy,code+issues,100,0.4993,0.6734,0.7788,0.59
+sympy,history only,100,0.4407,0.6879,0.762,0.6

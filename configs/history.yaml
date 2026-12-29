@@ -1,6 +1,28 @@
 extends: base.yaml
 
-# DESIGN STAGE, not registered yet (scripts/run_history.py).
+# REGISTERED before any test project was scored (scripts/run_history.py mode=test, run once).
+#
+# Model: "eco-history" with l2 0.03, trained on the 22 design projects. Chosen on leave-one-project-out scores of those
+# projects (results/2026-12-29/history_design_*). No code or setting changes between this commit and the test.
+#
+# Test: 15 SWE-bench-train projects never scored before. Rule: every unused project with at least 65 issues, except
+# google-cloud-python (size) and jupyterlab (mostly TypeScript). The latest 100 issues of each, kept if the real fix
+# changes a non-test Python file that exists when the issue is open. Every issue counts once.
+#
+# Primary claims, on files@5, each judged on its own:
+#   1. ECO-History finds more of the right files than SweRankEmbed-Small searching the whole codebase.
+#      (eco-history - "swerank, whole codebase")
+#   2. The commit history adds to code search plus the code reader. (eco-history - code+reader)
+#   3. Dropping stale commits from the history costs accuracy. (eco-history - "eco-history, stale dropped")
+# A claim holds only if the 95% bootstrap interval over issues is above zero. It is called general only if the interval
+# over projects is above zero too. Otherwise the result is reported as not supported.
+#
+# Secondary: is a stale commit worth less than any other? ("eco-history, stale dropped" - "eco-history, random dropped")
+# "The stale rule picks no better than chance" is said only if the upper end of the interval over issues is below +0.01.
+#
+# Everything else (files@1, files@10, acc@5, other contrasts, single projects) is exploratory.
+# Known before the test: SweRank reads 200 tokens per function (512 gave the same files@5 on 77 design issues, and
+# +0.02 files@1); its training data may include some test projects, which would favour it and our reader alike.
 history:
   l2: 0.03
   design: [flask, seaborn, requests, xarray, pytest, pip, conan, sphinx, scikit-learn, django, meson, conda, pylint, numpy,
