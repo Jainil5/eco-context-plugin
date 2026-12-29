@@ -1,0 +1,21 @@
+extends: base.yaml
+
+# DRAFT while designing; frozen and registered before any test project is scored.
+rank:
+  design: [pytest, xarray, sphinx, scikit-learn, sympy, django]    # seen before, now all used for design
+  test: [matplotlib, astropy, pylint, requests, seaborn, flask]    # never used; scored once
+  alpha: 0.3                                                       # BugLocator's weight on similar past bugs
+  contrasts:
+    - [code+repair, code]
+    - [code+repair, code+drop]
+    - [code+trust, code+repair]
+    - [code+drop, code]
+    - [code+keep, code+drop]
+    - [code+repair, code+popular]
+    - [code+repair, code+similar]
+    - [code+popular, code]
+    - [code+trust, code+drop]
+    - [code+trust, buglocator]
+    - [code, bm25]
+    - [buglocator, bm25]
+    - [memory-repair, memory-drop]
