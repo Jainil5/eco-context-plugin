@@ -1,0 +1,23 @@
+extends: base.yaml
+
+# DESIGN STAGE, not registered yet (scripts/run_history.py).
+history:
+  l2: 0.03
+  design: [flask, seaborn, requests, xarray, pytest, pip, conan, sphinx, scikit-learn, django, meson, conda, pylint, numpy,
+           ipython, qiskit, astropy, pandas, pants, matplotlib, transformers, sympy]
+  test: [compose, GitPython, celery, youtube-dl, cryptography, twisted, mmdetection, lightning, scipy, jax, wagtail, prefect,
+         airflow, ray, dagster]
+  contrasts:
+    - [eco-history, swerank]
+    - [eco-history, code+reader]
+    - [eco-history, "eco-history, stale dropped"]
+    - ["eco-history, stale dropped", code+reader]
+    - [eco-history, code+reader+issues]
+    - [eco-history, code+reader+habits]
+    - [eco-history, code+reader+words]
+    - [eco-history, code+reader+meaning]
+    - [eco-history, "eco-history, no reader"]
+    - ["eco-history, no reader", code]
+    - [eco-history, code]
+    - [code+reader, code]
+    - [code+reader, swerank]

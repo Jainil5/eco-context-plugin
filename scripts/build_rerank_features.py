@@ -5,7 +5,8 @@
 SweRankEmbed-Small (issue localization model, full precision) embeds the issue and the best functions of each candidate
 file. nomic-embed-text embeds the issue and the messages of the 40 most similar commits. Candidates come from a fixed
 rank fusion, nothing trained. Writes <feats>/<repo>_deep.pkl:
-  {task: {"fn": [(file number, function, cosine)], "commit": [(sha, cosine, fused rank)]}}
+  {task: {"cand": [file number], "fn": [(file number, function, cosine)], "commit": [(sha, cosine, fused rank)],
+          "commit_fresh": the same, retrieved from the commits that are not stale}}
 Vectors are cached per text in <feats>/vec_*.npz, so an interrupted run resumes.
 """
 import hashlib
@@ -100,6 +101,7 @@ def main() -> None:
         data = {x["id"]: x for x in map(json.loads, open(REPO_ROOT / "dataset" / "coding" / f"{name}.jsonl"))}
         rows = pick(pickle.load(open(feats / f"{name}.pkl", "rb")), int(args.get("tasks", 100)))
         dense, hist = (pickle.load(open(feats / f"{name}_{s}.pkl", "rb")) for s in ("dense", "hist"))
+        shas = np.array(hist["shas"])
         path = f"{args['repos']}/{name}.git"
         repo, h, out = Repo(path), load(path, [data[r["task"]]["base"] for r in rows]), {}
         for i, r in enumerate(rows):
@@ -114,7 +116,7 @@ def main() -> None:
             df = Counter(t for e in ents.values() for b in e.values() for t in set(code_terms(b)) & set(q))
             n = max(sum(map(len, ents.values())), 1)
             fns = [(f, m) for f in cand for m in best_functions(q, ents[f], PER_FILE, lambda t: math.log(1 + (n - df[t] + .5) / (df[t] + .5)))]
-            row = {"fn": [], "commit": [], "cand": cand}
+            row = {"fn": [], "cand": cand}
             if fns:
                 D = code([f"{r['files'][f]}\n{m}\n{ents[f][m]}" for f, m in fns], FN_TOKENS)
                 v = code(["Represent this query for searching relevant code: " + x["issue"][:6000]], ISSUE_TOKENS)[0]
@@ -123,15 +125,19 @@ def main() -> None:
             for sha in subprocess.run(["git", "-C", path, "rev-list", x["base"]], capture_output=True, text=True, check=True).stdout.split():
                 if sha in h.pos:
                     on[h.pos[sha]] = True
-            f = fuse([h.msg.score(q, on), h.diff.score(q, on)])
-            top = [int(c) for c in np.argsort(-f, kind="stable")[:COMMITS] if f[c] > 0]
-            if top:
-                msgs = subprocess.run(["git", "-C", path, "show", "-s", "--format=%B%x00", *[h.shas[c] for c in top]],
-                                      capture_output=True, text=True, errors="replace", check=True).stdout.split("\0")
-                msgs = [m.strip()[:600] or "empty" for m in msgs[:len(top)]]
-                C = text(["search_document: " + m for m in msgs], MSG_TOKENS)
-                v = text(["search_query: " + x["issue"][:1500]], ISSUE_TOKENS)[0]
-                row["commit"] = [(h.shas[c], float(s), k) for k, (c, s) in enumerate(zip(top, C @ v))]
+            v = text(["search_query: " + x["issue"][:1500]], ISSUE_TOKENS)[0]
+            old = np.unpackbits(hist[r["task"]]["stale"])[:len(shas)].astype(bool)
+            fresh = on & ~np.isin(np.array(h.shas), shas[old])
+            for key, mask in (("commit", on), ("commit_fresh", fresh)):       # each retrieves its own 40
+                f = fuse([h.msg.score(q, mask), h.diff.score(q, mask)]) if mask.any() else np.zeros(len(mask))
+                top = [int(c) for c in np.argsort(-f, kind="stable")[:COMMITS] if f[c] > 0]
+                row[key] = []
+                if top:
+                    msgs = subprocess.run(["git", "-C", path, "show", "-s", "--format=%B%x00", *[h.shas[c] for c in top]],
+                                          capture_output=True, text=True, errors="replace", check=True).stdout.split("\0")
+                    msgs = [m.strip()[:600] or "empty" for m in msgs[:len(top)]]
+                    C = text(["search_document: " + m for m in msgs], MSG_TOKENS)
+                    row[key] = [(h.shas[c], float(s), k) for k, (c, s) in enumerate(zip(top, C @ v))]
             out[r["task"]] = row
             if i % 25 == 24:
                 code.save()
