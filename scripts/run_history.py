@@ -34,6 +34,7 @@ RANKERS = {                                            # trained; the feature gr
     "code+reader+meaning": ("code", "reader", "meaning"),
     "eco-history": ("code", "reader", "habits", "words", "meaning"),
     "eco-history, stale dropped": ("code", "reader", "habits_drop", "words_drop", "meaning_drop"),
+    "eco-history, random dropped": ("code", "reader", "habits_rand", "words_rand", "meaning_rand"),
     "eco-history, no reader": ("code", "habits", "words", "meaning"),
     "code+issues": ("code", "issues"),
     "history only": ("habits", "words", "meaning"),
@@ -54,18 +55,24 @@ def changed_files(repo: str, shas: list[str]) -> dict[str, list[str]]:
 
 def load(name: str, feats: str, repos: str) -> list[dict]:
     rows, hist, deep, dense = (pickle.load(open(f"{feats}/{name}{s}.pkl", "rb")) for s in ("", "_hist", "_deep", "_dense"))
+    rand = pickle.load(open(f"{feats}/{name}_rand.pkl", "rb"))
+    full = Path(f"{feats}/{name}_full.pkl")            # needed for the test only: nothing is trained on it
+    full = pickle.load(open(full, "rb")) if full.exists() else {}
     out = []
-    changed = changed_files(f"{repos}/{name}.git", sorted({c[0] for d in deep.values() for c in d["commit"] + d["commit_fresh"]}))
+    changed = changed_files(f"{repos}/{name}.git", sorted({c[0] for d in deep.values() for c in d["commit"] + d["commit_fresh"]}
+                                                          | {c[0] for d in rand.values() for c in d["commit"]}))
     for r in rows:
         if r["task"] not in deep or r["task"] not in hist:
             continue
         h, X = hist[r["task"]], r["X"]
-        g = groups(r, h, deep[r["task"]], dense[r["task"]], changed, FC)
+        g = groups(r, h, deep[r["task"]], dense[r["task"]], changed, FC, rand[r["task"]])
         gold = set(r["gold"])
         y = np.array([p in gold for p in r["files"]])
         simi, bm = X[:, FC["simi_intact"]] + X[:, FC["simi_stale"]], X[:, 0]
         fixed = {"bm25": bm, "embedding": dense[r["task"]], "swerank": g.pop("plain"),
                  "buglocator": 0.7 * bm / max(bm.max(), 1e-9) + 0.3 * simi / max(simi.max(), 1e-9)}
+        if full:
+            fixed["swerank, whole codebase"] = full[r["task"]].astype(float)
         hard = y | (X[:, FC["path_spelled"]] > 0)      # training candidates, the same for every ranker
         hard[deep[r["task"]]["cand"]] = True
         for x in (X[:, 0], X[:, 1], dense[r["task"]], *(h["H"][:, COLS.index(c)] for c in ("msg_vote", "msg_vote_wide", "diff_vote_wide", "cochange"))):
@@ -88,7 +95,7 @@ def evaluate(train: list[dict], on: list[dict], l2: float) -> tuple[dict, dict]:
     n: dict[str, int] = {}
     for t in train:
         n[t["repo"]] = n.get(t["repo"], 0) + 1
-    res = {k: {t["task"]: score(t, t["fixed"][k]) for t in on} for k in on[0]["fixed"]}
+    res = {k: {t["task"]: score(t, t["fixed"][k]) for t in on} for k in on[0]["fixed"] if all(k in t["fixed"] for t in on)}
     weights = {}
     for name, cols in RANKERS.items():
         w = fit([(matrix(t, cols)[t["hard"]], t["y"][t["hard"]], 1 / n[t["repo"]]) for t in train], l2=l2)
@@ -134,12 +141,16 @@ def main() -> None:
         on = load_all(cfg["test"], args["test"])
         res, weights = evaluate([t for v in design.values() for t in v], [t for v in on.values() for t in v], l2)
     tasks = [t for v in on.values() for t in v]
+    if args["mode"] == "test":
+        missing = {k for a, b in cfg["contrasts"] for k in (a, b) if len(res.get(k, ())) != len(tasks)}
+        if missing:
+            raise SystemExit(f"not ready, no scores for: {sorted(missing)}")
     repo_of = {t["task"]: t["repo"] for t in tasks}
     groups_of = {"all": list(repo_of), **{n: [t["task"] for t in v] for n, v in on.items()}}
     summary = [{"tasks": g, "ranker": k, "n": len(ids), **{m: round(float(np.mean([v[t][m] for t in ids])), 4) for m in METRICS}}
-               for g, ids in groups_of.items() for k, v in res.items()]
+               for g, ids in groups_of.items() for k, v in res.items() if all(t in v for t in ids)]
     pairs = [{"ranker": a, "baseline": b, "metric": m, **paired(res[a], res[b], m, list(repo_of), repo_of)}
-             for a, b in cfg["contrasts"] for m in METRICS]
+             for a, b in cfg["contrasts"] if len(res.get(a, ())) == len(res.get(b, ())) == len(tasks) for m in METRICS]
     for r in summary:
         if r["tasks"] == "all":
             print(f"{r['ranker']:<28}{r['n']:>5}  " + "  ".join(f"{m} {r[m]:.3f}" for m in METRICS))

@@ -67,12 +67,14 @@ def meaning(commits: list[tuple[str, float, int]], changed: dict[str, list[str]]
     return np.stack([top(X[:, 0]), top(X[:, 1]), X[:, 2] / 2, rr(X[:, 1])], 1)
 
 
-def groups(t: dict, h: dict, deep: dict, dense: np.ndarray, changed: dict, col: dict[str, int]) -> dict[str, np.ndarray]:
-    """All feature groups of one task. `t`: row of build_rank_features, `h`: of build_history_features."""
+def groups(t: dict, h: dict, deep: dict, dense: np.ndarray, changed: dict, col: dict[str, int], rand: dict) -> dict[str, np.ndarray]:
+    """All feature groups of one task. `t`: row of build_rank_features, `h`: of build_history_features, `rand`: the memory
+    after dropping as many commits at random as the stale rule drops."""
     d, X, files = dense.astype(float), t["X"], t["files"]
     read, plain = reader(len(files), deep["fn"], deep["cand"])
     return {"code": file_features(X, col, "none", True, d)[0], "reader": read, "plain": plain,
             "issues": file_features(X, col, "keep", False, d)[0],
             "words": words(h["H"]), "habits": habits(h["H"]), "meaning": meaning(deep["commit"], changed, files),
             "words_drop": words(h["H_drop"]), "habits_drop": habits(h["H_drop"]),
-            "meaning_drop": meaning(deep["commit_fresh"], changed, files)}
+            "meaning_drop": meaning(deep["commit_fresh"], changed, files),
+            "words_rand": words(rand["H"]), "habits_rand": habits(rand["H"]), "meaning_rand": meaning(rand["commit"], changed, files)}

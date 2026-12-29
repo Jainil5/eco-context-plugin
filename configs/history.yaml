@@ -9,8 +9,11 @@ history:
          airflow, ray, dagster]
   contrasts:
     - [eco-history, swerank]
+    - [eco-history, "swerank, whole codebase"]
     - [eco-history, code+reader]
     - [eco-history, "eco-history, stale dropped"]
+    - [eco-history, "eco-history, random dropped"]
+    - ["eco-history, stale dropped", "eco-history, random dropped"]
     - ["eco-history, stale dropped", code+reader]
     - [eco-history, code+reader+issues]
     - [eco-history, code+reader+habits]

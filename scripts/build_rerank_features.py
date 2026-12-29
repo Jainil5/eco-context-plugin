@@ -90,6 +90,28 @@ def best_functions(issue: Counter, ents: dict[str, str], k: int, idf) -> list[st
     return sorted(ents, key=lambda n: (-score(n), n))[:k]
 
 
+def known(path: str, base: str, h) -> np.ndarray:
+    """Which commits existed when the issue was open."""
+    on = np.zeros(len(h.shas), dtype=bool)
+    for sha in subprocess.run(["git", "-C", path, "rev-list", base], capture_output=True, text=True, check=True).stdout.split():
+        if sha in h.pos:
+            on[h.pos[sha]] = True
+    return on
+
+
+def similar_commits(h, path: str, q: Counter, v: np.ndarray, mask: np.ndarray, text: Encoder) -> list[tuple[str, float, int]]:
+    """The 40 commits in `mask` that share most words with the issue, and how close their messages are in meaning."""
+    f = fuse([h.msg.score(q, mask), h.diff.score(q, mask)]) if mask.any() else np.zeros(len(mask))
+    top = [int(c) for c in np.argsort(-f, kind="stable")[:COMMITS] if f[c] > 0]
+    if not top:
+        return []
+    msgs = subprocess.run(["git", "-C", path, "show", "-s", "--format=%B%x00", *[h.shas[c] for c in top]],
+                          capture_output=True, text=True, errors="replace", check=True).stdout.split("\0")
+    msgs = [m.strip()[:600] or "empty" for m in msgs[:len(top)]]
+    C = text(["search_document: " + m for m in msgs], MSG_TOKENS)
+    return [(h.shas[c], float(s), k) for k, (c, s) in enumerate(zip(top, C @ v))]
+
+
 def main() -> None:
     args = dict(a.split("=", 1) for a in sys.argv[1:])
     import os
@@ -121,23 +143,12 @@ def main() -> None:
                 D = code([f"{r['files'][f]}\n{m}\n{ents[f][m]}" for f, m in fns], FN_TOKENS)
                 v = code(["Represent this query for searching relevant code: " + x["issue"][:6000]], ISSUE_TOKENS)[0]
                 row["fn"] = [(f, m, float(c)) for (f, m), c in zip(fns, D @ v)]
-            on = np.zeros(len(h.shas), dtype=bool)
-            for sha in subprocess.run(["git", "-C", path, "rev-list", x["base"]], capture_output=True, text=True, check=True).stdout.split():
-                if sha in h.pos:
-                    on[h.pos[sha]] = True
+            on = known(path, x["base"], h)
             v = text(["search_query: " + x["issue"][:1500]], ISSUE_TOKENS)[0]
             old = np.unpackbits(hist[r["task"]]["stale"])[:len(shas)].astype(bool)
             fresh = on & ~np.isin(np.array(h.shas), shas[old])
             for key, mask in (("commit", on), ("commit_fresh", fresh)):       # each retrieves its own 40
-                f = fuse([h.msg.score(q, mask), h.diff.score(q, mask)]) if mask.any() else np.zeros(len(mask))
-                top = [int(c) for c in np.argsort(-f, kind="stable")[:COMMITS] if f[c] > 0]
-                row[key] = []
-                if top:
-                    msgs = subprocess.run(["git", "-C", path, "show", "-s", "--format=%B%x00", *[h.shas[c] for c in top]],
-                                          capture_output=True, text=True, errors="replace", check=True).stdout.split("\0")
-                    msgs = [m.strip()[:600] or "empty" for m in msgs[:len(top)]]
-                    C = text(["search_document: " + m for m in msgs], MSG_TOKENS)
-                    row[key] = [(h.shas[c], float(s), k) for k, (c, s) in enumerate(zip(top, C @ v))]
+                row[key] = similar_commits(h, path, q, v, mask, text)
             out[r["task"]] = row
             if i % 25 == 24:
                 code.save()

@@ -17,12 +17,17 @@ WHAT = "files@5: share of the files changed by the real fix that are in the top 
 # and the project chart's reference
 HISTORY = ("eco-history", "eco-history, stale dropped",
            [("bm25", "Keyword search (BM25)"), ("buglocator", "BugLocator-style"), ("embedding", "File embeddings"),
-            ("swerank", "SweRankEmbed-Small*"), ("code", "Code signals"), ("eco-history, no reader", "Code signals + memory"),
+            ("swerank", "SweRankEmbed-Small*"), ("swerank, whole codebase", "SweRankEmbed-Small, whole codebase"),
+            ("code", "Code signals"), ("eco-history, no reader", "Code signals + memory"),
             ("code+reader", "Code signals + reader"), ("eco-history, stale dropped", "ECO-History, stale dropped"),
+            ("eco-history, random dropped", "ECO-History, random dropped"),
             ("eco-history", "ECO-History")],
            [("eco-history", "swerank", "ECO-History vs SweRankEmbed-Small*"),
+            ("eco-history", "swerank, whole codebase", "ECO-History vs SweRank, whole codebase"),
             ("eco-history", "code+reader", "ECO-History vs same model, no memory"),
             ("eco-history", "eco-history, stale dropped", "ECO-History vs stale dropped"),
+            ("eco-history", "eco-history, random dropped", "ECO-History vs random dropped"),
+            ("eco-history, stale dropped", "eco-history, random dropped", "Stale dropped vs random dropped"),
             ("eco-history, stale dropped", "code+reader", "Stale dropped vs no memory"),
             ("eco-history", "code+reader+meaning", "ECO-History vs commit meaning only"),
             ("eco-history", "code+reader+habits", "ECO-History vs file habits only"),
@@ -43,7 +48,7 @@ FIXES = ("code+keep", "code+drop",
 def axes(rows: int, title: str, sub: str, note: str):
     h = 1.35 + 0.3 * rows
     fig, ax = plt.subplots(figsize=(7.4, h), dpi=200)
-    fig.subplots_adjust(left=0.37, right=0.95, top=1 - 0.68 / h, bottom=(0.62 if note else 0.42) / h)
+    fig.subplots_adjust(left=0.39, right=0.95, top=1 - 0.68 / h, bottom=(0.62 if note else 0.42) / h)
     fig.text(0.02, 1 - 0.24 / h, title, fontsize=11, color=INK, fontweight="bold")
     fig.text(0.02, 1 - 0.45 / h, sub, fontsize=8, color=MUTED)
     if note:
@@ -72,6 +77,7 @@ def main() -> None:
     main_, drop, rankers, diffs, (ref, ref_label), own, star = HISTORY if ("all", "eco-history") in mean else FIXES
     pair = {(r["ranker"], r["baseline"]): r for r in paired if r["metric"] == M and r.get("tasks", "all") == "all"}
     n, k = int(mean["all", main_]["n"]), int(pair[diffs[0][:2]]["projects"])
+    diffs = [d for d in diffs if d[:2] in pair]        # some comparisons exist only in the final test
     data = f"{n:,} issues, {k} projects"
     note = ". ".join(x for x in (star, args.get("note", "")) if x)
 
@@ -81,7 +87,7 @@ def main() -> None:
         plt.close(fig)
         print("wrote", out / f"{base.name}_{name}.png")
 
-    vals = sorted(((float(mean["all", key][M]), key, label) for key, label in rankers), reverse=True)
+    vals = sorted(((float(mean["all", key][M]), key, label) for key, label in rankers if ("all", key) in mean), reverse=True)
     fig, ax = axes(len(vals), f"Finding the files to change ({data})", WHAT, note)
     for i, (v, key, _) in enumerate(vals):
         ax.barh(i, v, height=0.56, color=BLUE if key == main_ else ORANGE if key == drop else REST)
