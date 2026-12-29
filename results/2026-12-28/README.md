@@ -3,9 +3,9 @@
 This folder will hold the results of the registered agent run
 (`configs/agent.yaml`): 60 SWE-bench Verified tasks, four memory arms each.
 
-**Status: 60 of 60 tasks run, none graded yet.** Nothing here supports a
-conclusion about any arm. The rule is fixed in the config, and the result will
-be reported whatever it is.
+**Status: all 60 tasks run and graded; write-up to follow.** A check that the
+official fixes pass in this grading setup is still running. So far there is no
+measurable difference between the arms: tables in `agent_main_*.csv`.
 
 - `raw/agent.jsonl`: one line per task and arm, with the patch, files opened and
   edited, and the full tool log.

@@ -1,0 +1,5 @@
+arm,n,resolved,edited_gold,opened_gold,memory_names_gold,patched,turns,prompt_tokens,run_id
+none,59,0.2203,0.6949,0.8305,0.0,0.7797,7.339,15381.3729,agent_main
+keep,59,0.2203,0.678,0.8644,0.5254,0.7458,7.6441,20623.2373,agent_main
+drop,59,0.2373,0.6441,0.8475,0.3051,0.7627,7.8814,20897.6949,agent_main
+repair,59,0.2373,0.6102,0.8814,0.5424,0.7119,7.678,20238.5424,agent_main
