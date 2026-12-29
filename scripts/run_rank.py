@@ -105,7 +105,14 @@ def paired(a: dict, b: dict, m: str, tasks: list[str]) -> dict:
     d = [a[t][m] - b[t][m] for t in tasks if m in a[t]]
     rng = random.Random(0)
     boot = sorted(sum(rng.choices(d, k=len(d))) / len(d) for _ in range(5000))
+    by: dict[str, list[float]] = {}
+    for t, x in zip([t for t in tasks if m in a[t]], d):
+        by.setdefault(t.rsplit("-", 1)[0], []).append(x)          # task ids are <project>-<number>
+    groups = [(sum(v), len(v)) for v in by.values()]
+    clus = sorted(sum(s for s, _ in g) / sum(n for _, n in g)
+                  for g in (rng.choices(groups, k=len(groups)) for _ in range(5000)))
     return {"n": len(d), "diff": round(sum(d) / len(d), 4), "ci_low": round(boot[125], 4), "ci_high": round(boot[4874], 4),
+            "projects": len(by), "project_ci_low": round(clus[125], 4), "project_ci_high": round(clus[4874], 4),
             "better": sum(x > 0 for x in d), "worse": sum(x < 0 for x in d)}
 
 
