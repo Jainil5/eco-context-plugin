@@ -1,5 +1,8 @@
 # Results, 2026-12-27
 
+> **Update, 2026-12-29:** with a code-search baseline added, keeping stale memories still beats dropping them, but
+> repairing them adds nothing. See [`results/2026-12-29/README.md`](../2026-12-29/README.md).
+
 New round. The archive in `results/tables/` is untouched. No LLM was called anywhere here, so nothing below is answer
 accuracy or task success; those need a reader or agent model. The agent run followed in `results/2026-12-28/`.
 

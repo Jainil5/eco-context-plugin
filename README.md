@@ -10,7 +10,16 @@ The result this repo is organized around is the first table under **Results**: o
 other table is something smaller than the system — a proxy that makes no LLM calls, a granularity control, or one
 objective mechanism switched on inside `eco_spans` — and is labelled as such.
 
-## Newest result (2026-12-28): better pointers did not mean more bugs fixed
+## Newest result (2026-12-29): do not throw stale memories away
+
+On 3,336 issues from 16 projects never used before, adding past fixes to a code search raised the share of right files
+in the top five from 0.632 to 0.648 (+0.016, 95% CI [0.009, 0.022]). Dropping the memories whose code had changed lost
+about two thirds of that (keep minus drop +0.011, [0.005, 0.016]). Both claims were registered first and also hold when
+projects are resampled. The effects are small, and **repairing stale memories added nothing** over keeping them as they
+are. This is about finding files, not fixing bugs. Details and limits:
+[`results/2026-12-29/README.md`](results/2026-12-29/README.md).
+
+## Agent result (2026-12-28): better pointers did not mean more bugs fixed
 
 We gave an agent four kinds of memory on 60 SWE-bench Verified tasks and graded it with the official tests. **ECO-locate
 showed no measurable benefit**: repaired memory and dropped memory each fixed 14 of 59 bugs (difference 0.000, 95% CI
@@ -18,7 +27,9 @@ showed no measurable benefit**: repaired memory and dropped memory each fixed 14
 more. The agent already opened a right file 83% of the time without memory, which may be why. Details and limits:
 [`results/2026-12-28/README.md`](results/2026-12-28/README.md).
 
-## Retrieval result (2026-12-27): repair outdated memory, do not drop it
+## Earlier retrieval result (2026-12-27): memory alone, without code search
+
+*Updated 2026-12-29: this study had no code-search baseline. With one, repair no longer helps; keeping does.*
 
 A coding agent's memory goes out of date as the code changes, and the common answer, including our own paper's design,
 is to drop what no longer matches. Replaying real fixes from SWE-bench in history order says otherwise: over 1,291

@@ -121,6 +121,14 @@ Registered agent run (`configs/agent.yaml`, `results/2026-12-28/`): repair minus
 [-0.102, 0.085], n = 59, and on editing a right file -0.034 [-0.136, 0.068]. Neither claim is made. The retrieval
 result in D-010 stands, but no text may present it as making agents fix more bugs. n = 59 only excludes large effects.
 
+## D-013 · 2026-12-29 · The claim is "keep stale memories", not "repair" them
+
+Registered test (`configs/rank.yaml`, `results/2026-12-29/`), 3,336 issues, 16 unseen projects, files@5: memory adds
++0.016 [0.009, 0.022] to code search, and dropping stale memories costs 0.011 [0.005, 0.016]; both also hold resampled
+by project. Repair minus keep is 0.000 and learned trust minus keep -0.003 [-0.007, 0.001], so neither is claimed. This
+narrows D-010: validity should not be a gate, but the repair step has no measured value beside code search. These test
+projects are now seen and cannot be used as a test again.
+
 ## Next, in order
 
 1. Only if task success is still the goal: a new registered run where finding the code is the hard part (tasks an agent

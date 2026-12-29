@@ -1,0 +1,495 @@
+tasks,ranker,baseline,metric,n,diff,ci_low,ci_high,projects,project_ci_low,project_ci_high,better,worse
+all,code+keep,code,files@5,3336,0.0159,0.0094,0.0221,16,0.0094,0.0219,181,96
+all,code+keep,code,fns@10,3053,0.0122,0.0055,0.0192,16,0.0037,0.0206,201,127
+all,code+keep,code+drop,files@5,3336,0.0105,0.0048,0.0163,16,0.0031,0.0168,161,83
+all,code+keep,code+drop,fns@10,3053,0.0061,0.0004,0.0122,16,-0.0,0.0124,159,112
+all,code+trust,code+keep,files@5,3336,-0.0031,-0.007,0.0007,16,-0.0076,0.0007,43,63
+all,code+trust,code+keep,fns@10,3053,0.0011,-0.0027,0.0048,16,-0.0026,0.0049,64,54
+all,code+drop,code,files@5,3336,0.0054,-0.0002,0.0108,16,0.0009,0.0103,104,96
+all,code+drop,code,fns@10,3053,0.0061,0.0004,0.0118,16,0.0024,0.0101,123,102
+all,code+repair,code+keep,files@5,3336,-0.0001,-0.0004,0.0001,16,-0.0003,0.0001,2,2
+all,code+repair,code+keep,fns@10,3053,-0.0001,-0.0006,0.0003,16,-0.0006,0.0003,8,5
+all,code+keep,code+popular,files@5,3336,0.0098,0.0044,0.0154,16,0.0035,0.0157,136,75
+all,code+keep,code+popular,fns@10,3053,0.0082,0.0018,0.0146,16,0.0009,0.0161,170,126
+all,code+keep,code+similar,files@5,3336,0.0037,-0.0005,0.0079,16,0.0007,0.0068,100,63
+all,code+keep,code+similar,fns@10,3053,-0.0005,-0.0041,0.0031,16,-0.0046,0.0033,53,56
+all,code+popular,code,files@5,3336,0.006,0.0006,0.0115,16,-0.0005,0.0122,129,99
+all,code+popular,code,fns@10,3053,0.0041,-0.0005,0.0087,16,-0.0008,0.0088,103,71
+all,code+trust,code+drop,files@5,3336,0.0074,0.0023,0.0126,16,-0.0007,0.0142,138,79
+all,code+trust,code+drop,fns@10,3053,0.0072,0.0017,0.0127,16,0.0026,0.0121,149,97
+all,code+keep,buglocator,files@5,3336,0.158,0.1435,0.1725,16,0.1314,0.1852,948,244
+all,code+keep,buglocator,fns@10,3053,0.1042,0.092,0.1165,16,0.0848,0.127,741,222
+all,code,bm25,files@5,3336,0.1195,0.1053,0.1336,16,0.09,0.1533,813,284
+all,code,bm25,fns@10,3053,0.0919,0.08,0.1044,16,0.0681,0.1198,695,244
+all,buglocator,bm25,files@5,3336,-0.0226,-0.0326,-0.0123,16,-0.038,-0.0082,226,354
+all,buglocator,bm25,fns@10,3053,0.0,0.0,0.0,16,0.0,0.0,0,0
+all,memory-repair,memory-drop,files@5,3336,0.1122,0.1,0.1251,16,0.085,0.1405,684,156
+all,memory-repair,memory-drop,fns@10,3053,0.009,0.0025,0.0154,16,0.003,0.015,218,133
+past fix in a changed file,code+keep,code,files@5,2445,0.0304,0.0229,0.0382,16,0.0227,0.0374,173,59
+past fix in a changed file,code+keep,code,fns@10,2256,0.0228,0.0145,0.0317,16,0.0127,0.0325,191,96
+past fix in a changed file,code+keep,code+drop,files@5,2445,0.0196,0.0129,0.0266,16,0.01,0.0282,154,60
+past fix in a changed file,code+keep,code+drop,fns@10,2256,0.0102,0.003,0.0177,16,0.0032,0.0181,147,95
+past fix in a changed file,code+trust,code+keep,files@5,2445,-0.0039,-0.0089,0.0011,16,-0.0101,0.0014,40,59
+past fix in a changed file,code+trust,code+keep,fns@10,2256,0.0018,-0.0029,0.0064,16,-0.0024,0.0056,57,46
+past fix in a changed file,code+drop,code,files@5,2445,0.0108,0.0041,0.0175,16,0.0042,0.0174,96,75
+past fix in a changed file,code+drop,code,fns@10,2256,0.0126,0.0056,0.02,16,0.0076,0.0172,118,79
+past fix in a changed file,code+repair,code+keep,files@5,2445,-0.0001,-0.0005,0.0002,16,-0.0004,0.0002,2,2
+past fix in a changed file,code+repair,code+keep,fns@10,2256,-0.0002,-0.0008,0.0004,16,-0.0008,0.0005,8,5
+past fix in a changed file,code+keep,code+popular,files@5,2445,0.0142,0.0075,0.0208,16,0.0069,0.0198,126,63
+past fix in a changed file,code+keep,code+popular,fns@10,2256,0.0142,0.0063,0.0224,16,0.0052,0.0242,159,104
+past fix in a changed file,code+keep,code+similar,files@5,2445,0.01,0.0054,0.0148,16,0.0048,0.0152,94,41
+past fix in a changed file,code+keep,code+similar,fns@10,2256,0.0017,-0.0023,0.0059,16,-0.003,0.007,50,42
+past fix in a changed file,code+popular,code,files@5,2445,0.0162,0.0101,0.0227,16,0.0095,0.0228,118,61
+past fix in a changed file,code+popular,code,fns@10,2256,0.0086,0.0031,0.0144,16,0.0025,0.0151,95,52
+past fix in a changed file,code+trust,code+drop,files@5,2445,0.0157,0.0095,0.0222,16,0.0061,0.0237,134,58
+past fix in a changed file,code+trust,code+drop,fns@10,2256,0.012,0.0053,0.0191,16,0.0063,0.0182,142,83
+past fix in a changed file,code+keep,buglocator,files@5,2445,0.1371,0.1208,0.1539,16,0.114,0.1606,684,208
+past fix in a changed file,code+keep,buglocator,fns@10,2256,0.1101,0.0962,0.1246,16,0.0911,0.1353,578,181
+past fix in a changed file,code,bm25,files@5,2445,0.111,0.0948,0.1268,16,0.085,0.1432,595,227
+past fix in a changed file,code,bm25,fns@10,2256,0.0873,0.0732,0.1014,16,0.0661,0.1171,516,204
+past fix in a changed file,buglocator,bm25,files@5,2445,0.0043,-0.0077,0.0161,16,-0.0135,0.0228,226,251
+past fix in a changed file,buglocator,bm25,fns@10,2256,0.0,0.0,0.0,16,0.0,0.0,0,0
+past fix in a changed file,memory-repair,memory-drop,files@5,2445,0.1527,0.1356,0.1697,16,0.1166,0.1909,683,156
+past fix in a changed file,memory-repair,memory-drop,fns@10,2256,0.0198,0.0114,0.028,16,0.0117,0.0281,212,98
+no such past fix,code+keep,code,files@5,891,-0.024,-0.0352,-0.0134,16,-0.0387,-0.0097,8,37
+no such past fix,code+keep,code,fns@10,797,-0.0178,-0.0286,-0.0079,16,-0.0302,-0.0066,10,31
+no such past fix,code+keep,code+drop,files@5,891,-0.0143,-0.0247,-0.0046,16,-0.0235,-0.0066,7,23
+no such past fix,code+keep,code+drop,fns@10,797,-0.0055,-0.0145,0.0035,16,-0.0161,0.0047,12,17
+no such past fix,code+trust,code+keep,files@5,891,-0.0011,-0.0062,0.0039,16,-0.0052,0.0023,3,4
+no such past fix,code+trust,code+keep,fns@10,797,-0.0009,-0.0065,0.0045,16,-0.0062,0.0036,7,8
+no such past fix,code+drop,code,files@5,891,-0.0097,-0.0192,-0.0006,16,-0.0252,0.0029,8,21
+no such past fix,code+drop,code,fns@10,797,-0.0123,-0.0201,-0.0053,16,-0.0167,-0.0073,5,23
+no such past fix,code+repair,code+keep,files@5,891,0.0,0.0,0.0,16,0.0,0.0,0,0
+no such past fix,code+repair,code+keep,fns@10,797,0.0,0.0,0.0,16,0.0,0.0,0,0
+no such past fix,code+keep,code+popular,files@5,891,-0.002,-0.0103,0.0065,16,-0.0103,0.0078,10,12
+no such past fix,code+keep,code+popular,fns@10,797,-0.0088,-0.018,0.0002,16,-0.0173,-0.002,11,22
+no such past fix,code+keep,code+similar,files@5,891,-0.0138,-0.0225,-0.0054,16,-0.022,-0.0063,6,22
+no such past fix,code+keep,code+similar,fns@10,797,-0.0069,-0.0138,-0.0006,16,-0.0128,-0.001,3,14
+no such past fix,code+popular,code,files@5,891,-0.0219,-0.0341,-0.0102,16,-0.0425,-0.0065,11,38
+no such past fix,code+popular,code,fns@10,797,-0.009,-0.0175,-0.0007,16,-0.0153,-0.0017,8,19
+no such past fix,code+trust,code+drop,files@5,891,-0.0154,-0.0247,-0.0069,16,-0.0256,-0.0074,4,21
+no such past fix,code+trust,code+drop,fns@10,797,-0.0064,-0.0141,0.0005,16,-0.0136,0.0003,7,14
+no such past fix,code+keep,buglocator,files@5,891,0.2152,0.1848,0.2453,16,0.1604,0.2662,264,36
+no such past fix,code+keep,buglocator,fns@10,797,0.0873,0.0647,0.1104,16,0.0558,0.1182,163,41
+no such past fix,code,bm25,files@5,891,0.1429,0.1143,0.1727,16,0.0973,0.1902,218,57
+no such past fix,code,bm25,fns@10,797,0.1051,0.0796,0.1308,16,0.0724,0.1352,179,40
+no such past fix,buglocator,bm25,files@5,891,-0.0963,-0.1147,-0.0781,16,-0.1136,-0.0759,0,103
+no such past fix,buglocator,bm25,fns@10,797,0.0,0.0,0.0,16,0.0,0.0,0,0
+no such past fix,memory-repair,memory-drop,files@5,891,0.0011,0.0,0.0034,16,0.0,0.0038,1,0
+no such past fix,memory-repair,memory-drop,fns@10,797,-0.0218,-0.0322,-0.0124,16,-0.032,-0.0135,6,35
+matplotlib,code+keep,code,files@5,184,-0.0019,-0.0277,0.0231,1,-0.0019,-0.0019,6,5
+matplotlib,code+keep,code,fns@10,169,0.0072,-0.0141,0.0323,1,0.0072,0.0072,8,10
+matplotlib,code+keep,code+drop,files@5,184,-0.0065,-0.0342,0.02,1,-0.0065,-0.0065,6,5
+matplotlib,code+keep,code+drop,fns@10,169,0.0133,-0.0023,0.0333,1,0.0133,0.0133,10,4
+matplotlib,code+trust,code+keep,files@5,184,-0.0145,-0.0362,0.0027,1,-0.0145,-0.0145,2,4
+matplotlib,code+trust,code+keep,fns@10,169,0.0057,-0.0011,0.0152,1,0.0057,0.0057,4,1
+matplotlib,code+drop,code,files@5,184,0.0045,-0.0145,0.0245,1,0.0045,0.0045,3,2
+matplotlib,code+drop,code,fns@10,169,-0.0061,-0.0223,0.0113,1,-0.0061,-0.0061,4,9
+matplotlib,code+repair,code+keep,files@5,184,0.0,0.0,0.0,1,0.0,0.0,0,0
+matplotlib,code+repair,code+keep,fns@10,169,0.0015,0.0,0.0044,1,0.0015,0.0015,1,0
+matplotlib,code+keep,code+popular,files@5,184,0.0151,-0.0069,0.0396,1,0.0151,0.0151,7,3
+matplotlib,code+keep,code+popular,fns@10,169,0.0061,-0.0134,0.0292,1,0.0061,0.0061,9,8
+matplotlib,code+keep,code+similar,files@5,184,-0.0018,-0.0181,0.0145,1,-0.0018,-0.0018,1,2
+matplotlib,code+keep,code+similar,fns@10,169,-0.0055,-0.0134,0.0,1,-0.0055,-0.0055,1,4
+matplotlib,code+popular,code,files@5,184,-0.017,-0.0444,0.0069,1,-0.017,-0.017,4,6
+matplotlib,code+popular,code,fns@10,169,0.0011,-0.0098,0.016,1,0.0011,0.0011,1,4
+matplotlib,code+trust,code+drop,files@5,184,-0.021,-0.0474,0.0024,1,-0.021,-0.021,5,6
+matplotlib,code+trust,code+drop,fns@10,169,0.019,0.0035,0.0394,1,0.019,0.019,10,2
+matplotlib,code+keep,buglocator,files@5,184,0.2199,0.1556,0.2866,1,0.2199,0.2199,52,6
+matplotlib,code+keep,buglocator,fns@10,169,0.0656,0.0242,0.1096,1,0.0656,0.0656,33,11
+matplotlib,code,bm25,files@5,184,0.2425,0.1775,0.3125,1,0.2425,0.2425,60,10
+matplotlib,code,bm25,fns@10,169,0.0584,0.0173,0.1007,1,0.0584,0.0584,33,9
+matplotlib,buglocator,bm25,files@5,184,0.0206,-0.0305,0.075,1,0.0206,0.0206,24,18
+matplotlib,buglocator,bm25,fns@10,169,0.0,0.0,0.0,1,0.0,0.0,0,0
+matplotlib,memory-repair,memory-drop,files@5,184,0.2184,0.1562,0.2827,1,0.2184,0.2184,56,4
+matplotlib,memory-repair,memory-drop,fns@10,169,0.0153,-0.0115,0.0427,1,0.0153,0.0153,14,5
+astropy,code+keep,code,files@5,95,0.0041,-0.0286,0.0346,1,0.0041,0.0041,3,1
+astropy,code+keep,code,fns@10,90,0.0121,-0.0282,0.0556,1,0.0121,0.0121,4,4
+astropy,code+keep,code+drop,files@5,95,0.0,-0.0316,0.0316,1,0.0,0.0,1,1
+astropy,code+keep,code+drop,fns@10,90,0.001,-0.0323,0.0333,1,0.001,0.001,2,3
+astropy,code+trust,code+keep,files@5,95,-0.0105,-0.0316,0.0,1,-0.0105,-0.0105,0,1
+astropy,code+trust,code+keep,fns@10,90,0.0004,0.0,0.0012,1,0.0004,0.0004,1,0
+astropy,code+drop,code,files@5,95,0.0041,0.0,0.0109,1,0.0041,0.0041,2,0
+astropy,code+drop,code,fns@10,90,0.0111,-0.0111,0.0389,1,0.0111,0.0111,2,1
+astropy,code+repair,code+keep,files@5,95,0.0,0.0,0.0,1,0.0,0.0,0,0
+astropy,code+repair,code+keep,fns@10,90,0.0,0.0,0.0,1,0.0,0.0,0,0
+astropy,code+keep,code+popular,files@5,95,0.0053,0.0,0.0158,1,0.0053,0.0053,1,0
+astropy,code+keep,code+popular,fns@10,90,-0.0018,-0.005,0.0,1,-0.0018,-0.0018,0,2
+astropy,code+keep,code+similar,files@5,95,-0.0064,-0.0316,0.0094,1,-0.0064,-0.0064,2,1
+astropy,code+keep,code+similar,fns@10,90,-0.0004,-0.0012,0.0,1,-0.0004,-0.0004,0,1
+astropy,code+popular,code,files@5,95,-0.0011,-0.0342,0.0316,1,-0.0011,-0.0011,3,2
+astropy,code+popular,code,fns@10,90,0.0139,-0.025,0.0583,1,0.0139,0.0139,4,2
+astropy,code+trust,code+drop,files@5,95,-0.0105,-0.0316,0.0,1,-0.0105,-0.0105,0,1
+astropy,code+trust,code+drop,fns@10,90,0.0014,-0.0319,0.0333,1,0.0014,0.0014,2,2
+astropy,code+keep,buglocator,files@5,95,0.2114,0.1407,0.2903,1,0.2114,0.2114,26,0
+astropy,code+keep,buglocator,fns@10,90,0.1236,0.0541,0.1984,1,0.1236,0.1236,24,4
+astropy,code,bm25,files@5,95,0.1426,0.0709,0.2192,1,0.1426,0.1426,21,3
+astropy,code,bm25,fns@10,90,0.1115,0.0302,0.1953,1,0.1115,0.1115,25,7
+astropy,buglocator,bm25,files@5,95,-0.0647,-0.1173,-0.0211,1,-0.0647,-0.0647,0,7
+astropy,buglocator,bm25,fns@10,90,0.0,0.0,0.0,1,0.0,0.0,0,0
+astropy,memory-repair,memory-drop,files@5,95,0.1155,0.0576,0.1825,1,0.1155,0.1155,14,1
+astropy,memory-repair,memory-drop,fns@10,90,-0.0088,-0.0481,0.0305,1,-0.0088,-0.0088,4,5
+pylint,code+keep,code,files@5,57,0.0307,-0.0219,0.1009,1,0.0307,0.0307,3,4
+pylint,code+keep,code,fns@10,55,0.0452,-0.0242,0.1238,1,0.0452,0.0452,6,2
+pylint,code+keep,code+drop,files@5,57,0.0088,-0.0307,0.057,1,0.0088,0.0088,2,3
+pylint,code+keep,code+drop,fns@10,55,0.0483,-0.0212,0.1268,1,0.0483,0.0483,6,2
+pylint,code+trust,code+keep,files@5,57,-0.0658,-0.136,-0.0088,1,-0.0658,-0.0658,1,5
+pylint,code+trust,code+keep,fns@10,55,-0.0242,-0.0667,0.0,1,-0.0242,-0.0242,0,2
+pylint,code+drop,code,files@5,57,0.0219,-0.0307,0.0877,1,0.0219,0.0219,3,3
+pylint,code+drop,code,fns@10,55,-0.003,-0.0091,0.0,1,-0.003,-0.003,0,1
+pylint,code+repair,code+keep,files@5,57,0.0,0.0,0.0,1,0.0,0.0,0,0
+pylint,code+repair,code+keep,fns@10,55,-0.0014,-0.0042,0.0,1,-0.0014,-0.0014,0,1
+pylint,code+keep,code+popular,files@5,57,0.0044,-0.0307,0.0482,1,0.0044,0.0044,1,2
+pylint,code+keep,code+popular,fns@10,55,0.0406,-0.028,0.1163,1,0.0406,0.0406,5,2
+pylint,code+keep,code+similar,files@5,57,0.0439,-0.0044,0.1053,1,0.0439,0.0439,4,2
+pylint,code+keep,code+similar,fns@10,55,0.0408,-0.0016,0.1014,1,0.0408,0.0408,4,1
+pylint,code+popular,code,files@5,57,0.0263,-0.0219,0.0877,1,0.0263,0.0263,3,3
+pylint,code+popular,code,fns@10,55,0.0047,-0.0042,0.0182,1,0.0047,0.0047,1,1
+pylint,code+trust,code+drop,files@5,57,-0.057,-0.114,-0.0088,1,-0.057,-0.057,1,6
+pylint,code+trust,code+drop,fns@10,55,0.024,-0.0366,0.0932,1,0.024,0.024,4,2
+pylint,code+keep,buglocator,files@5,57,0.1003,0.0178,0.1895,1,0.1003,0.1003,12,5
+pylint,code+keep,buglocator,fns@10,55,0.1317,0.0472,0.2239,1,0.1317,0.1317,15,6
+pylint,code,bm25,files@5,57,0.1003,0.0088,0.1953,1,0.1003,0.1003,13,5
+pylint,code,bm25,fns@10,55,0.0865,0.0128,0.1684,1,0.0865,0.0865,12,7
+pylint,buglocator,bm25,files@5,57,0.0307,-0.0132,0.0833,1,0.0307,0.0307,4,2
+pylint,buglocator,bm25,fns@10,55,0.0,0.0,0.0,1,0.0,0.0,0,0
+pylint,memory-repair,memory-drop,files@5,57,0.1374,0.0424,0.2339,1,0.1374,0.1374,13,2
+pylint,memory-repair,memory-drop,fns@10,55,0.0225,-0.0095,0.0667,1,0.0225,0.0225,4,1
+requests,code+keep,code,files@5,44,-0.0114,-0.1023,0.0682,1,-0.0114,-0.0114,2,2
+requests,code+keep,code,fns@10,42,0.0602,-0.0119,0.1441,1,0.0602,0.0602,4,1
+requests,code+keep,code+drop,files@5,44,-0.0327,-0.1335,0.0568,1,-0.0327,-0.0327,3,3
+requests,code+keep,code+drop,fns@10,42,0.0482,0.0,0.1197,1,0.0482,0.0482,3,0
+requests,code+trust,code+keep,files@5,44,0.0114,-0.0341,0.0682,1,0.0114,0.0114,1,1
+requests,code+trust,code+keep,fns@10,42,0.0,0.0,0.0,1,0.0,0.0,0,0
+requests,code+drop,code,files@5,44,0.0213,-0.0043,0.0682,1,0.0213,0.0213,1,1
+requests,code+drop,code,fns@10,42,0.0119,-0.0357,0.0714,1,0.0119,0.0119,1,1
+requests,code+repair,code+keep,files@5,44,0.0,0.0,0.0,1,0.0,0.0,0,0
+requests,code+repair,code+keep,fns@10,42,0.0,0.0,0.0,1,0.0,0.0,0,0
+requests,code+keep,code+popular,files@5,44,-0.0099,-0.0994,0.0696,1,-0.0099,-0.0099,3,2
+requests,code+keep,code+popular,fns@10,42,0.0482,0.0,0.1197,1,0.0482,0.0482,3,0
+requests,code+keep,code+similar,files@5,44,-0.0114,-0.0682,0.0341,1,-0.0114,-0.0114,1,1
+requests,code+keep,code+similar,fns@10,42,0.0,0.0,0.0,1,0.0,0.0,0,0
+requests,code+popular,code,files@5,44,-0.0014,-0.0043,0.0,1,-0.0014,-0.0014,0,1
+requests,code+popular,code,fns@10,42,0.0119,-0.0357,0.0714,1,0.0119,0.0119,1,1
+requests,code+trust,code+drop,files@5,44,-0.0213,-0.0909,0.0483,1,-0.0213,-0.0213,2,2
+requests,code+trust,code+drop,fns@10,42,0.0482,0.0,0.1197,1,0.0482,0.0482,3,0
+requests,code+keep,buglocator,files@5,44,0.0227,-0.0682,0.1136,1,0.0227,0.0227,3,2
+requests,code+keep,buglocator,fns@10,42,0.2011,0.0848,0.3281,1,0.2011,0.2011,13,3
+requests,code,bm25,files@5,44,0.0743,-0.0241,0.1804,1,0.0743,0.0743,6,3
+requests,code,bm25,fns@10,42,0.141,0.0418,0.2521,1,0.141,0.141,11,3
+requests,buglocator,bm25,files@5,44,0.0402,-0.0014,0.0985,1,0.0402,0.0402,3,1
+requests,buglocator,bm25,fns@10,42,0.0,0.0,0.0,1,0.0,0.0,0,0
+requests,memory-repair,memory-drop,files@5,44,0.3916,0.2348,0.5455,1,0.3916,0.3916,22,1
+requests,memory-repair,memory-drop,fns@10,42,0.0226,-0.0992,0.1495,1,0.0226,0.0226,7,8
+seaborn,code+keep,code,files@5,22,0.0,0.0,0.0,1,0.0,0.0,0,0
+seaborn,code+keep,code,fns@10,22,-0.0227,-0.0909,0.0455,1,-0.0227,-0.0227,1,2
+seaborn,code+keep,code+drop,files@5,22,0.0455,0.0,0.1364,1,0.0455,0.0455,1,0
+seaborn,code+keep,code+drop,fns@10,22,-0.0455,-0.1136,0.0,1,-0.0455,-0.0455,0,2
+seaborn,code+trust,code+keep,files@5,22,-0.0379,-0.0985,0.0,1,-0.0379,-0.0379,0,2
+seaborn,code+trust,code+keep,fns@10,22,0.0227,0.0,0.0682,1,0.0227,0.0227,1,0
+seaborn,code+drop,code,files@5,22,-0.0455,-0.1364,0.0,1,-0.0455,-0.0455,0,1
+seaborn,code+drop,code,fns@10,22,0.0227,0.0,0.0682,1,0.0227,0.0227,1,0
+seaborn,code+repair,code+keep,files@5,22,0.0,0.0,0.0,1,0.0,0.0,0,0
+seaborn,code+repair,code+keep,fns@10,22,0.0,0.0,0.0,1,0.0,0.0,0,0
+seaborn,code+keep,code+popular,files@5,22,0.0,0.0,0.0,1,0.0,0.0,0,0
+seaborn,code+keep,code+popular,fns@10,22,0.0,0.0,0.0,1,0.0,0.0,0,0
+seaborn,code+keep,code+similar,files@5,22,0.0,0.0,0.0,1,0.0,0.0,0,0
+seaborn,code+keep,code+similar,fns@10,22,-0.0455,-0.1136,0.0,1,-0.0455,-0.0455,0,2
+seaborn,code+popular,code,files@5,22,0.0,0.0,0.0,1,0.0,0.0,0,0
+seaborn,code+popular,code,fns@10,22,-0.0227,-0.0909,0.0455,1,-0.0227,-0.0227,1,2
+seaborn,code+trust,code+drop,files@5,22,0.0076,-0.0833,0.1212,1,0.0076,0.0076,1,2
+seaborn,code+trust,code+drop,fns@10,22,-0.0227,-0.0682,0.0,1,-0.0227,-0.0227,0,1
+seaborn,code+keep,buglocator,files@5,22,0.1364,0.0152,0.2803,1,0.1364,0.1364,5,1
+seaborn,code+keep,buglocator,fns@10,22,0.0341,-0.0455,0.1364,1,0.0341,0.0341,3,2
+seaborn,code,bm25,files@5,22,0.1818,0.0379,0.3409,1,0.1818,0.1818,6,1
+seaborn,code,bm25,fns@10,22,0.0568,-0.0455,0.1818,1,0.0568,0.0568,3,2
+seaborn,buglocator,bm25,files@5,22,0.0455,0.0,0.1364,1,0.0455,0.0455,1,0
+seaborn,buglocator,bm25,fns@10,22,0.0,0.0,0.0,1,0.0,0.0,0,0
+seaborn,memory-repair,memory-drop,files@5,22,0.1364,-0.0076,0.2955,1,0.1364,0.1364,6,2
+seaborn,memory-repair,memory-drop,fns@10,22,-0.0114,-0.0341,0.0,1,-0.0114,-0.0114,0,1
+flask,code+keep,code,files@5,11,-0.0227,-0.0682,0.0,1,-0.0227,-0.0227,0,1
+flask,code+keep,code,fns@10,11,0.0,0.0,0.0,1,0.0,0.0,0,0
+flask,code+keep,code+drop,files@5,11,0.0,0.0,0.0,1,0.0,0.0,0,0
+flask,code+keep,code+drop,fns@10,11,0.0,0.0,0.0,1,0.0,0.0,0,0
+flask,code+trust,code+keep,files@5,11,0.0,0.0,0.0,1,0.0,0.0,0,0
+flask,code+trust,code+keep,fns@10,11,0.0,0.0,0.0,1,0.0,0.0,0,0
+flask,code+drop,code,files@5,11,-0.0227,-0.0682,0.0,1,-0.0227,-0.0227,0,1
+flask,code+drop,code,fns@10,11,0.0,0.0,0.0,1,0.0,0.0,0,0
+flask,code+repair,code+keep,files@5,11,0.0,0.0,0.0,1,0.0,0.0,0,0
+flask,code+repair,code+keep,fns@10,11,0.0,0.0,0.0,1,0.0,0.0,0,0
+flask,code+keep,code+popular,files@5,11,0.0,0.0,0.0,1,0.0,0.0,0,0
+flask,code+keep,code+popular,fns@10,11,0.0,0.0,0.0,1,0.0,0.0,0,0
+flask,code+keep,code+similar,files@5,11,0.0,0.0,0.0,1,0.0,0.0,0,0
+flask,code+keep,code+similar,fns@10,11,0.0,0.0,0.0,1,0.0,0.0,0,0
+flask,code+popular,code,files@5,11,-0.0227,-0.0682,0.0,1,-0.0227,-0.0227,0,1
+flask,code+popular,code,fns@10,11,0.0,0.0,0.0,1,0.0,0.0,0,0
+flask,code+trust,code+drop,files@5,11,0.0,0.0,0.0,1,0.0,0.0,0,0
+flask,code+trust,code+drop,fns@10,11,0.0,0.0,0.0,1,0.0,0.0,0,0
+flask,code+keep,buglocator,files@5,11,0.0227,0.0,0.0682,1,0.0227,0.0227,1,0
+flask,code+keep,buglocator,fns@10,11,0.1409,-0.0182,0.3455,1,0.1409,0.1409,3,1
+flask,code,bm25,files@5,11,0.1364,0.0,0.3182,1,0.1364,0.1364,2,0
+flask,code,bm25,fns@10,11,0.1409,-0.0182,0.3455,1,0.1409,0.1409,3,1
+flask,buglocator,bm25,files@5,11,0.0909,0.0,0.2727,1,0.0909,0.0909,1,0
+flask,buglocator,bm25,fns@10,11,0.0,0.0,0.0,1,0.0,0.0,0,0
+flask,memory-repair,memory-drop,files@5,11,0.3864,0.1439,0.6515,1,0.3864,0.3864,6,0
+flask,memory-repair,memory-drop,fns@10,11,0.0663,-0.0852,0.2784,1,0.0663,0.0663,2,1
+pandas,code+keep,code,files@5,228,-0.0005,-0.0281,0.0287,1,-0.0005,-0.0005,8,8
+pandas,code+keep,code,fns@10,221,0.0168,-0.0046,0.0403,1,0.0168,0.0168,11,6
+pandas,code+keep,code+drop,files@5,228,-0.0163,-0.0387,0.0042,1,-0.0163,-0.0163,4,8
+pandas,code+keep,code+drop,fns@10,221,0.0078,-0.0177,0.033,1,0.0078,0.0078,10,7
+pandas,code+trust,code+keep,files@5,228,0.0155,-0.0035,0.0361,1,0.0155,0.0155,7,2
+pandas,code+trust,code+keep,fns@10,221,-0.0068,-0.0294,0.0158,1,-0.0068,-0.0068,3,5
+pandas,code+drop,code,files@5,228,0.0158,-0.0073,0.0399,1,0.0158,0.0158,9,5
+pandas,code+drop,code,fns@10,221,0.009,-0.018,0.0372,1,0.009,0.009,9,8
+pandas,code+repair,code+keep,files@5,228,0.0,0.0,0.0,1,0.0,0.0,0,0
+pandas,code+repair,code+keep,fns@10,221,0.0,0.0,0.0,1,0.0,0.0,0,0
+pandas,code+keep,code+popular,files@5,228,-0.0107,-0.0329,0.0104,1,-0.0107,-0.0107,4,6
+pandas,code+keep,code+popular,fns@10,221,0.0128,-0.015,0.0407,1,0.0128,0.0128,11,8
+pandas,code+keep,code+similar,files@5,228,-0.0069,-0.0212,0.0037,1,-0.0069,-0.0069,3,3
+pandas,code+keep,code+similar,fns@10,221,-0.0026,-0.0139,0.0057,1,-0.0026,-0.0026,2,2
+pandas,code+popular,code,files@5,228,0.0102,-0.0129,0.0341,1,0.0102,0.0102,9,6
+pandas,code+popular,code,fns@10,221,0.004,-0.0166,0.0264,1,0.004,0.004,6,4
+pandas,code+trust,code+drop,files@5,228,-0.0008,-0.0124,0.0079,1,-0.0008,-0.0008,3,2
+pandas,code+trust,code+drop,fns@10,221,0.001,-0.0175,0.0197,1,0.001,0.001,6,5
+pandas,code+keep,buglocator,files@5,228,0.2513,0.1813,0.3221,1,0.2513,0.2513,91,23
+pandas,code+keep,buglocator,fns@10,221,0.1431,0.0939,0.1926,1,0.1431,0.1431,55,9
+pandas,code,bm25,files@5,228,0.2398,0.1767,0.3029,1,0.2398,0.2398,81,17
+pandas,code,bm25,fns@10,221,0.1263,0.0791,0.1734,1,0.1263,0.1263,49,7
+pandas,buglocator,bm25,files@5,228,-0.012,-0.0544,0.0316,1,-0.012,-0.012,19,24
+pandas,buglocator,bm25,fns@10,221,0.0,0.0,0.0,1,0.0,0.0,0,0
+pandas,memory-repair,memory-drop,files@5,228,-0.0134,-0.0561,0.0281,1,-0.0134,-0.0134,19,18
+pandas,memory-repair,memory-drop,fns@10,221,0.0003,-0.0216,0.0218,1,0.0003,0.0003,10,8
+qiskit,code+keep,code,files@5,300,0.0107,-0.0057,0.0284,1,0.0107,0.0107,12,7
+qiskit,code+keep,code,fns@10,284,-0.0033,-0.0251,0.0182,1,-0.0033,-0.0033,22,16
+qiskit,code+keep,code+drop,files@5,300,0.0066,-0.0018,0.0168,1,0.0066,0.0066,7,3
+qiskit,code+keep,code+drop,fns@10,284,-0.0031,-0.021,0.0148,1,-0.0031,-0.0031,17,13
+qiskit,code+trust,code+keep,files@5,300,-0.0056,-0.0144,0.0011,1,-0.0056,-0.0056,2,3
+qiskit,code+trust,code+keep,fns@10,284,-0.0017,-0.0081,0.0045,1,-0.0017,-0.0017,5,7
+qiskit,code+drop,code,files@5,300,0.0041,-0.0091,0.019,1,0.0041,0.0041,8,7
+qiskit,code+drop,code,fns@10,284,-0.0002,-0.0198,0.0185,1,-0.0002,-0.0002,10,8
+qiskit,code+repair,code+keep,files@5,300,0.0,0.0,0.0,1,0.0,0.0,0,0
+qiskit,code+repair,code+keep,fns@10,284,-0.0007,-0.0021,0.0,1,-0.0007,-0.0007,0,1
+qiskit,code+keep,code+popular,files@5,300,0.0071,-0.0089,0.0243,1,0.0071,0.0071,8,5
+qiskit,code+keep,code+popular,fns@10,284,-0.0016,-0.0202,0.0178,1,-0.0016,-0.0016,15,14
+qiskit,code+keep,code+similar,files@5,300,0.0043,-0.0063,0.0153,1,0.0043,0.0043,6,2
+qiskit,code+keep,code+similar,fns@10,284,0.0037,-0.0041,0.0135,1,0.0037,0.0037,10,4
+qiskit,code+popular,code,files@5,300,0.0036,-0.0102,0.018,1,0.0036,0.0036,10,8
+qiskit,code+popular,code,fns@10,284,-0.0017,-0.0194,0.0151,1,-0.0017,-0.0017,12,7
+qiskit,code+trust,code+drop,files@5,300,0.001,-0.0093,0.011,1,0.001,0.001,6,3
+qiskit,code+trust,code+drop,fns@10,284,-0.0048,-0.022,0.0127,1,-0.0048,-0.0048,12,11
+qiskit,code+keep,buglocator,files@5,300,0.1847,0.1405,0.2318,1,0.1847,0.1847,97,23
+qiskit,code+keep,buglocator,fns@10,284,0.1374,0.0988,0.1765,1,0.1374,0.1374,93,18
+qiskit,code,bm25,files@5,300,0.1542,0.1113,0.1987,1,0.1542,0.1542,85,24
+qiskit,code,bm25,fns@10,284,0.1407,0.0999,0.1821,1,0.1407,0.1407,90,18
+qiskit,buglocator,bm25,files@5,300,-0.0198,-0.0536,0.0145,1,-0.0198,-0.0198,17,30
+qiskit,buglocator,bm25,fns@10,284,0.0,0.0,0.0,1,0.0,0.0,0,0
+qiskit,memory-repair,memory-drop,files@5,300,0.0746,0.0379,0.1111,1,0.0746,0.0746,49,16
+qiskit,memory-repair,memory-drop,fns@10,284,-0.0031,-0.0201,0.0133,1,-0.0031,-0.0031,17,19
+transformers,code+keep,code,files@5,300,0.0005,-0.0137,0.0153,1,0.0005,0.0005,8,9
+transformers,code+keep,code,fns@10,279,-0.0098,-0.0325,0.013,1,-0.0098,-0.0098,11,15
+transformers,code+keep,code+drop,files@5,300,-0.0041,-0.013,0.0023,1,-0.0041,-0.0041,4,7
+transformers,code+keep,code+drop,fns@10,279,-0.0086,-0.0248,0.0068,1,-0.0086,-0.0086,8,10
+transformers,code+trust,code+keep,files@5,300,-0.0002,-0.0005,0.0,1,-0.0002,-0.0002,0,1
+transformers,code+trust,code+keep,fns@10,279,0.0077,-0.0067,0.0233,1,0.0077,0.0077,5,4
+transformers,code+drop,code,files@5,300,0.0047,-0.0073,0.0179,1,0.0047,0.0047,5,3
+transformers,code+drop,code,fns@10,279,-0.0011,-0.0221,0.0203,1,-0.0011,-0.0011,9,13
+transformers,code+repair,code+keep,files@5,300,0.0,0.0,0.0,1,0.0,0.0,0,0
+transformers,code+repair,code+keep,fns@10,279,-0.0018,-0.0054,0.0,1,-0.0018,-0.0018,0,1
+transformers,code+keep,code+popular,files@5,300,-0.0023,-0.0148,0.0092,1,-0.0023,-0.0023,4,5
+transformers,code+keep,code+popular,fns@10,279,-0.015,-0.0361,0.0042,1,-0.015,-0.015,8,14
+transformers,code+keep,code+similar,files@5,300,0.005,-0.0074,0.0185,1,0.005,0.005,8,8
+transformers,code+keep,code+similar,fns@10,279,0.0005,-0.0096,0.0096,1,0.0005,0.0005,6,3
+transformers,code+popular,code,files@5,300,0.0028,-0.0132,0.0193,1,0.0028,0.0028,7,8
+transformers,code+popular,code,fns@10,279,0.0052,-0.0107,0.0219,1,0.0052,0.0052,11,8
+transformers,code+trust,code+drop,files@5,300,-0.0043,-0.0131,0.0021,1,-0.0043,-0.0043,4,8
+transformers,code+trust,code+drop,fns@10,279,-0.0009,-0.0157,0.0143,1,-0.0009,-0.0009,9,9
+transformers,code+keep,buglocator,files@5,300,0.1909,0.1465,0.2358,1,0.1909,0.1909,88,11
+transformers,code+keep,buglocator,fns@10,279,0.1844,0.1399,0.2313,1,0.1844,0.1844,90,12
+transformers,code,bm25,files@5,300,0.1609,0.119,0.2038,1,0.1609,0.1609,78,13
+transformers,code,bm25,fns@10,279,0.1942,0.1482,0.2415,1,0.1942,0.1942,89,14
+transformers,buglocator,bm25,files@5,300,-0.0295,-0.0578,-0.0021,1,-0.0295,-0.0295,9,29
+transformers,buglocator,bm25,fns@10,279,0.0,0.0,0.0,1,0.0,0.0,0,0
+transformers,memory-repair,memory-drop,files@5,300,0.0605,0.0236,0.0978,1,0.0605,0.0605,44,16
+transformers,memory-repair,memory-drop,fns@10,279,-0.0005,-0.0178,0.0171,1,-0.0005,-0.0005,10,9
+meson,code+keep,code,files@5,299,0.0118,-0.0115,0.0359,1,0.0118,0.0118,17,16
+meson,code+keep,code,fns@10,284,0.0268,0.0006,0.0541,1,0.0268,0.0268,28,17
+meson,code+keep,code+drop,files@5,299,0.0129,-0.0086,0.0347,1,0.0129,0.0129,15,13
+meson,code+keep,code+drop,fns@10,284,0.0074,-0.015,0.0302,1,0.0074,0.0074,17,16
+meson,code+trust,code+keep,files@5,299,-0.0001,-0.0139,0.0128,1,-0.0001,-0.0001,8,5
+meson,code+trust,code+keep,fns@10,284,0.0052,-0.0066,0.017,1,0.0052,0.0052,12,4
+meson,code+drop,code,files@5,299,-0.0011,-0.0189,0.0163,1,-0.0011,-0.0011,12,12
+meson,code+drop,code,fns@10,284,0.0194,-0.0024,0.041,1,0.0194,0.0194,21,12
+meson,code+repair,code+keep,files@5,299,-0.001,-0.0033,0.0004,1,-0.001,-0.001,1,1
+meson,code+repair,code+keep,fns@10,284,0.0002,0.0,0.0005,1,0.0002,0.0002,1,0
+meson,code+keep,code+popular,files@5,299,0.0229,-0.001,0.0474,1,0.0229,0.0229,19,12
+meson,code+keep,code+popular,fns@10,284,0.014,-0.0085,0.037,1,0.014,0.014,23,17
+meson,code+keep,code+similar,files@5,299,0.0027,-0.0124,0.019,1,0.0027,0.0027,8,11
+meson,code+keep,code+similar,fns@10,284,-0.0023,-0.0179,0.013,1,-0.0023,-0.0023,7,13
+meson,code+popular,code,files@5,299,-0.0111,-0.0302,0.0067,1,-0.0111,-0.0111,11,16
+meson,code+popular,code,fns@10,284,0.0128,-0.0023,0.0296,1,0.0128,0.0128,13,10
+meson,code+trust,code+drop,files@5,299,0.0128,-0.0078,0.0338,1,0.0128,0.0128,16,12
+meson,code+trust,code+drop,fns@10,284,0.0125,-0.0072,0.0335,1,0.0125,0.0125,20,12
+meson,code+keep,buglocator,files@5,299,0.1473,0.0979,0.1964,1,0.1473,0.1473,86,31
+meson,code+keep,buglocator,fns@10,284,0.1046,0.0662,0.1441,1,0.1046,0.1046,73,21
+meson,code,bm25,files@5,299,0.0931,0.0509,0.1366,1,0.0931,0.0931,70,29
+meson,code,bm25,fns@10,284,0.0778,0.0429,0.1144,1,0.0778,0.0778,62,24
+meson,buglocator,bm25,files@5,299,-0.0424,-0.0862,0.0005,1,-0.0424,-0.0424,35,51
+meson,buglocator,bm25,fns@10,284,0.0,0.0,0.0,1,0.0,0.0,0,0
+meson,memory-repair,memory-drop,files@5,299,0.1377,0.0903,0.1858,1,0.1377,0.1377,80,20
+meson,memory-repair,memory-drop,fns@10,284,0.0098,-0.0163,0.0367,1,0.0098,0.0098,23,15
+numpy,code+keep,code,files@5,299,0.0295,0.0097,0.0514,1,0.0295,0.0295,16,4
+numpy,code+keep,code,fns@10,225,-0.009,-0.0347,0.0162,1,-0.009,-0.009,7,15
+numpy,code+keep,code+drop,files@5,299,0.0146,0.0,0.0305,1,0.0146,0.0146,13,2
+numpy,code+keep,code+drop,fns@10,225,-0.0125,-0.0362,0.0101,1,-0.0125,-0.0125,7,9
+numpy,code+trust,code+keep,files@5,299,-0.0025,-0.0125,0.0075,1,-0.0025,-0.0025,1,4
+numpy,code+trust,code+keep,fns@10,225,0.0165,0.0009,0.0349,1,0.0165,0.0165,8,3
+numpy,code+drop,code,files@5,299,0.0149,-0.0055,0.0363,1,0.0149,0.0149,10,9
+numpy,code+drop,code,fns@10,225,0.0035,-0.0165,0.0257,1,0.0035,0.0035,5,13
+numpy,code+repair,code+keep,files@5,299,0.0,0.0,0.0,1,0.0,0.0,0,0
+numpy,code+repair,code+keep,fns@10,225,0.0,0.0,0.0,1,0.0,0.0,0,0
+numpy,code+keep,code+popular,files@5,299,0.0123,-0.0009,0.0264,1,0.0123,0.0123,11,2
+numpy,code+keep,code+popular,fns@10,225,-0.0024,-0.0323,0.0267,1,-0.0024,-0.0024,10,13
+numpy,code+keep,code+similar,files@5,299,0.0011,-0.0123,0.0139,1,0.0011,0.0011,5,3
+numpy,code+keep,code+similar,fns@10,225,-0.0141,-0.0311,-0.0007,1,-0.0141,-0.0141,2,4
+numpy,code+popular,code,files@5,299,0.0172,0.0018,0.0355,1,0.0172,0.0172,8,5
+numpy,code+popular,code,fns@10,225,-0.0067,-0.0267,0.0133,1,-0.0067,-0.0067,3,7
+numpy,code+trust,code+drop,files@5,299,0.0121,-0.0028,0.0279,1,0.0121,0.0121,11,3
+numpy,code+trust,code+drop,fns@10,225,0.004,-0.0176,0.0251,1,0.004,0.004,7,4
+numpy,code+keep,buglocator,files@5,299,0.1377,0.0878,0.1884,1,0.1377,0.1377,77,19
+numpy,code+keep,buglocator,fns@10,225,0.0945,0.0505,0.1415,1,0.0945,0.0945,41,12
+numpy,code,bm25,files@5,299,0.0777,0.0251,0.1302,1,0.0777,0.0777,67,31
+numpy,code,bm25,fns@10,225,0.1035,0.0575,0.1509,1,0.1035,0.1035,48,13
+numpy,buglocator,bm25,files@5,299,-0.0305,-0.0651,0.0038,1,-0.0305,-0.0305,13,27
+numpy,buglocator,bm25,fns@10,225,0.0,0.0,0.0,1,0.0,0.0,0,0
+numpy,memory-repair,memory-drop,files@5,299,0.0913,0.0544,0.1283,1,0.0913,0.0913,41,7
+numpy,memory-repair,memory-drop,fns@10,225,-0.0062,-0.0233,0.0107,1,-0.0062,-0.0062,5,9
+pants,code+keep,code,files@5,300,0.0156,-0.0027,0.0352,1,0.0156,0.0156,23,10
+pants,code+keep,code,fns@10,286,0.018,0.0008,0.0365,1,0.018,0.018,26,6
+pants,code+keep,code+drop,files@5,300,0.0207,-0.0015,0.0434,1,0.0207,0.0207,25,10
+pants,code+keep,code+drop,fns@10,286,0.0148,-0.0018,0.0326,1,0.0148,0.0148,22,8
+pants,code+trust,code+keep,files@5,300,-0.0079,-0.0163,-0.0017,1,-0.0079,-0.0079,0,7
+pants,code+trust,code+keep,fns@10,286,-0.0029,-0.0165,0.0082,1,-0.0029,-0.0029,6,4
+pants,code+drop,code,files@5,300,-0.0051,-0.0207,0.0112,1,-0.0051,-0.0051,9,13
+pants,code+drop,code,fns@10,286,0.0032,-0.0081,0.0146,1,0.0032,0.0032,10,4
+pants,code+repair,code+keep,files@5,300,0.0,0.0,0.0,1,0.0,0.0,0,0
+pants,code+repair,code+keep,fns@10,286,0.0,0.0,0.0,1,0.0,0.0,0,0
+pants,code+keep,code+popular,files@5,300,-0.0029,-0.0213,0.0145,1,-0.0029,-0.0029,15,8
+pants,code+keep,code+popular,fns@10,286,0.0034,-0.0089,0.0157,1,0.0034,0.0034,15,6
+pants,code+keep,code+similar,files@5,300,0.0093,-0.0085,0.0279,1,0.0093,0.0093,17,9
+pants,code+keep,code+similar,fns@10,286,0.0041,-0.0079,0.017,1,0.0041,0.0041,6,4
+pants,code+popular,code,files@5,300,0.0185,-0.0011,0.0395,1,0.0185,0.0185,17,10
+pants,code+popular,code,fns@10,286,0.0146,0.0,0.0312,1,0.0146,0.0146,17,5
+pants,code+trust,code+drop,files@5,300,0.0128,-0.0081,0.0338,1,0.0128,0.0128,21,11
+pants,code+trust,code+drop,fns@10,286,0.0119,-0.0,0.0255,1,0.0119,0.0119,23,7
+pants,code+keep,buglocator,files@5,300,0.105,0.0589,0.1497,1,0.105,0.105,96,27
+pants,code+keep,buglocator,fns@10,286,0.0761,0.0424,0.1109,1,0.0761,0.0761,76,27
+pants,code,bm25,files@5,300,0.0617,0.0154,0.1064,1,0.0617,0.0617,83,34
+pants,code,bm25,fns@10,286,0.0582,0.0203,0.0959,1,0.0582,0.0582,65,32
+pants,buglocator,bm25,files@5,300,-0.0277,-0.056,0.0001,1,-0.0277,-0.0277,15,42
+pants,buglocator,bm25,fns@10,286,0.0,0.0,0.0,1,0.0,0.0,0,0
+pants,memory-repair,memory-drop,files@5,300,0.104,0.0717,0.1375,1,0.104,0.104,53,7
+pants,memory-repair,memory-drop,fns@10,286,0.0204,0.0034,0.0386,1,0.0204,0.0204,36,11
+conan,code+keep,code,files@5,300,0.0266,0.0086,0.0459,1,0.0266,0.0266,19,5
+conan,code+keep,code,fns@10,275,0.019,-0.0002,0.0402,1,0.019,0.019,15,8
+conan,code+keep,code+drop,files@5,300,0.0215,0.0059,0.0387,1,0.0215,0.0215,21,5
+conan,code+keep,code+drop,fns@10,275,0.0142,-0.0025,0.0321,1,0.0142,0.0142,11,6
+conan,code+trust,code+keep,files@5,300,0.0015,-0.0089,0.0136,1,0.0015,0.0015,4,8
+conan,code+trust,code+keep,fns@10,275,-0.0022,-0.0073,0.002,1,-0.0022,-0.0022,1,4
+conan,code+drop,code,files@5,300,0.0051,-0.0086,0.0192,1,0.0051,0.0051,7,8
+conan,code+drop,code,fns@10,275,0.0048,-0.0132,0.0232,1,0.0048,0.0048,8,9
+conan,code+repair,code+keep,files@5,300,-0.0007,-0.002,0.0,1,-0.0007,-0.0007,0,1
+conan,code+repair,code+keep,fns@10,275,-0.0004,-0.0012,0.0,1,-0.0004,-0.0004,0,1
+conan,code+keep,code+popular,files@5,300,0.0119,-0.0015,0.0248,1,0.0119,0.0119,16,5
+conan,code+keep,code+popular,fns@10,275,0.0194,-0.0017,0.0422,1,0.0194,0.0194,17,9
+conan,code+keep,code+similar,files@5,300,0.0025,-0.0097,0.0144,1,0.0025,0.0025,9,6
+conan,code+keep,code+similar,fns@10,275,0.0107,-0.0007,0.0247,1,0.0107,0.0107,6,3
+conan,code+popular,code,files@5,300,0.0147,-0.0022,0.0331,1,0.0147,0.0147,13,9
+conan,code+popular,code,fns@10,275,-0.0004,-0.0096,0.0097,1,-0.0004,-0.0004,7,5
+conan,code+trust,code+drop,files@5,300,0.0229,0.0075,0.0406,1,0.0229,0.0229,19,7
+conan,code+trust,code+drop,fns@10,275,0.012,-0.005,0.0307,1,0.012,0.012,11,9
+conan,code+keep,buglocator,files@5,300,0.1865,0.1328,0.2395,1,0.1865,0.1865,102,29
+conan,code+keep,buglocator,fns@10,275,0.0862,0.0439,0.13,1,0.0862,0.0862,64,27
+conan,code,bm25,files@5,300,0.0737,0.0284,0.12,1,0.0737,0.0737,60,32
+conan,code,bm25,fns@10,275,0.0672,0.0274,0.1075,1,0.0672,0.0672,60,27
+conan,buglocator,bm25,files@5,300,-0.0861,-0.1226,-0.0516,1,-0.0861,-0.0861,13,45
+conan,buglocator,bm25,fns@10,275,0.0,0.0,0.0,1,0.0,0.0,0,0
+conan,memory-repair,memory-drop,files@5,300,0.1597,0.116,0.2062,1,0.1597,0.1597,78,12
+conan,memory-repair,memory-drop,fns@10,275,0.0145,-0.0137,0.044,1,0.0145,0.0145,25,15
+ipython,code+keep,code,files@5,298,0.0321,0.0077,0.0584,1,0.0321,0.0321,17,5
+ipython,code+keep,code,fns@10,247,0.0253,-0.0,0.0516,1,0.0253,0.0253,15,7
+ipython,code+keep,code+drop,files@5,298,0.0114,-0.0057,0.0304,1,0.0114,0.0114,8,4
+ipython,code+keep,code+drop,fns@10,247,0.0108,-0.0146,0.0373,1,0.0108,0.0108,11,9
+ipython,code+trust,code+keep,files@5,298,-0.0062,-0.019,0.0067,1,-0.0062,-0.0062,2,6
+ipython,code+trust,code+keep,fns@10,247,-0.0093,-0.0261,0.0066,1,-0.0093,-0.0093,3,6
+ipython,code+drop,code,files@5,298,0.0207,0.0011,0.0414,1,0.0207,0.0207,10,2
+ipython,code+drop,code,fns@10,247,0.0145,-0.0121,0.0418,1,0.0145,0.0145,13,7
+ipython,code+repair,code+keep,files@5,298,0.0,0.0,0.0,1,0.0,0.0,0,0
+ipython,code+repair,code+keep,fns@10,247,0.0012,0.0,0.0034,1,0.0012,0.0012,2,0
+ipython,code+keep,code+popular,files@5,298,0.0112,-0.0073,0.0302,1,0.0112,0.0112,10,5
+ipython,code+keep,code+popular,fns@10,247,0.0349,0.0097,0.063,1,0.0349,0.0349,17,8
+ipython,code+keep,code+similar,files@5,298,0.0034,-0.0084,0.0162,1,0.0034,0.0034,4,2
+ipython,code+keep,code+similar,fns@10,247,-0.0024,-0.0144,0.0071,1,-0.0024,-0.0024,3,4
+ipython,code+popular,code,files@5,298,0.0209,0.0008,0.0433,1,0.0209,0.0209,12,5
+ipython,code+popular,code,fns@10,247,-0.0096,-0.0304,0.0088,1,-0.0096,-0.0096,4,6
+ipython,code+trust,code+drop,files@5,298,0.0053,-0.0134,0.0237,1,0.0053,0.0053,5,5
+ipython,code+trust,code+drop,fns@10,247,0.0015,-0.0251,0.0275,1,0.0015,0.0015,10,11
+ipython,code+keep,buglocator,files@5,298,0.0678,0.0252,0.1114,1,0.0678,0.0678,44,19
+ipython,code+keep,buglocator,fns@10,247,0.0974,0.0566,0.1387,1,0.0974,0.0974,51,18
+ipython,code,bm25,files@5,298,0.0342,-0.0119,0.0814,1,0.0342,0.0342,40,29
+ipython,code,bm25,fns@10,247,0.0721,0.0312,0.1151,1,0.0721,0.0721,47,20
+ipython,buglocator,bm25,files@5,298,-0.0015,-0.0329,0.0297,1,-0.0015,-0.0015,18,20
+ipython,buglocator,bm25,fns@10,247,0.0,0.0,0.0,1,0.0,0.0,0,0
+ipython,memory-repair,memory-drop,files@5,298,0.1328,0.0887,0.1758,1,0.1328,0.1328,55,10
+ipython,memory-repair,memory-drop,fns@10,247,0.0209,0.0033,0.0407,1,0.0209,0.0209,13,2
+pip,code+keep,code,files@5,300,0.027,0.0077,0.0481,1,0.027,0.027,24,6
+pip,code+keep,code,fns@10,281,0.0314,0.0161,0.0504,1,0.0314,0.0314,22,1
+pip,code+keep,code+drop,files@5,300,0.0247,0.0047,0.0465,1,0.0247,0.0247,23,7
+pip,code+keep,code+drop,fns@10,281,0.0189,0.0053,0.0349,1,0.0189,0.0189,20,7
+pip,code+trust,code+keep,files@5,300,-0.0014,-0.0166,0.0149,1,-0.0014,-0.0014,7,9
+pip,code+trust,code+keep,fns@10,281,0.0009,-0.007,0.0107,1,0.0009,0.0009,5,6
+pip,code+drop,code,files@5,300,0.0022,-0.0167,0.0207,1,0.0022,0.0022,10,8
+pip,code+drop,code,fns@10,281,0.0125,0.0029,0.024,1,0.0125,0.0125,15,6
+pip,code+repair,code+keep,files@5,300,0.0007,0.0,0.002,1,0.0007,0.0007,1,0
+pip,code+repair,code+keep,fns@10,281,-0.0008,-0.0027,0.0002,1,-0.0008,-0.0008,1,1
+pip,code+keep,code+popular,files@5,300,0.0202,-0.0004,0.0416,1,0.0202,0.0202,18,9
+pip,code+keep,code+popular,fns@10,281,0.0135,-0.0021,0.0316,1,0.0135,0.0135,18,8
+pip,code+keep,code+similar,files@5,300,0.0126,0.0004,0.0254,1,0.0126,0.0126,15,3
+pip,code+keep,code+similar,fns@10,281,0.0013,-0.0112,0.0142,1,0.0013,0.0013,2,4
+pip,code+popular,code,files@5,300,0.0067,-0.0125,0.0258,1,0.0067,0.0067,17,6
+pip,code+popular,code,fns@10,281,0.0179,0.0061,0.0325,1,0.0179,0.0179,14,2
+pip,code+trust,code+drop,files@5,300,0.0233,0.0071,0.0419,1,0.0233,0.0233,18,4
+pip,code+trust,code+drop,fns@10,281,0.0198,0.0042,0.038,1,0.0198,0.0198,17,7
+pip,code+keep,buglocator,files@5,300,0.1826,0.135,0.2311,1,0.1826,0.1826,93,21
+pip,code+keep,buglocator,fns@10,281,0.0674,0.0324,0.1034,1,0.0674,0.0674,55,25
+pip,code,bm25,files@5,300,0.1344,0.0891,0.1809,1,0.1344,0.1344,77,29
+pip,code,bm25,fns@10,281,0.036,0.0016,0.0705,1,0.036,0.036,45,31
+pip,buglocator,bm25,files@5,300,-0.0213,-0.0539,0.0105,1,-0.0213,-0.0213,27,34
+pip,buglocator,bm25,fns@10,281,0.0,0.0,0.0,1,0.0,0.0,0,0
+pip,memory-repair,memory-drop,files@5,300,0.1179,0.0718,0.164,1,0.1179,0.1179,82,24
+pip,memory-repair,memory-drop,fns@10,281,0.0246,0.003,0.0478,1,0.0246,0.0246,22,9
+conda,code+keep,code,files@5,299,0.0202,-0.005,0.0461,1,0.0202,0.0202,23,13
+conda,code+keep,code,fns@10,282,-0.002,-0.0261,0.0233,1,-0.002,-0.002,21,17
+conda,code+keep,code+drop,files@5,299,0.0252,0.0006,0.051,1,0.0252,0.0252,28,12
+conda,code+keep,code+drop,fns@10,282,-0.0041,-0.024,0.0153,1,-0.0041,-0.0041,15,16
+conda,code+trust,code+keep,files@5,299,0.0015,-0.0167,0.0186,1,0.0015,0.0015,8,5
+conda,code+trust,code+keep,fns@10,282,0.0043,-0.011,0.0193,1,0.0043,0.0043,10,8
+conda,code+drop,code,files@5,299,-0.0051,-0.0316,0.0214,1,-0.0051,-0.0051,15,21
+conda,code+drop,code,fns@10,282,0.0021,-0.016,0.0216,1,0.0021,0.0021,15,10
+conda,code+repair,code+keep,files@5,299,0.0,0.0,0.0,1,0.0,0.0,0,0
+conda,code+repair,code+keep,fns@10,282,0.0006,0.0,0.0016,1,0.0006,0.0006,3,0
+conda,code+keep,code+popular,files@5,299,0.0271,0.0064,0.0501,1,0.0271,0.0271,19,11
+conda,code+keep,code+popular,fns@10,282,-0.0017,-0.0251,0.0222,1,-0.0017,-0.0017,19,17
+conda,code+keep,code+similar,files@5,299,0.0015,-0.0165,0.0197,1,0.0015,0.0015,17,10
+conda,code+keep,code+similar,fns@10,282,-0.0091,-0.0203,-0.0006,1,-0.0091,-0.0091,4,7
+conda,code+popular,code,files@5,299,-0.0069,-0.0295,0.0146,1,-0.0069,-0.0069,15,13
+conda,code+popular,code,fns@10,282,-0.0002,-0.0116,0.0113,1,-0.0002,-0.0002,8,7
+conda,code+trust,code+drop,files@5,299,0.0267,0.0054,0.0488,1,0.0267,0.0267,26,7
+conda,code+trust,code+drop,fns@10,282,0.0002,-0.0176,0.0172,1,0.0002,0.0002,15,15
+conda,code+keep,buglocator,files@5,299,0.1302,0.0839,0.177,1,0.1302,0.1302,75,27
+conda,code+keep,buglocator,fns@10,282,0.0578,0.0223,0.0945,1,0.0578,0.0578,52,26
+conda,code,bm25,files@5,299,0.1159,0.0717,0.1613,1,0.1159,0.1159,64,24
+conda,code,bm25,fns@10,282,0.0598,0.021,0.0994,1,0.0598,0.0598,53,29
+conda,buglocator,bm25,files@5,299,0.0059,-0.0267,0.0391,1,0.0059,0.0059,27,24
+conda,buglocator,bm25,fns@10,282,0.0,0.0,0.0,1,0.0,0.0,0,0
+conda,memory-repair,memory-drop,files@5,299,0.1031,0.0629,0.1442,1,0.1031,0.1031,66,16
+conda,memory-repair,memory-drop,fns@10,282,0.0019,-0.0225,0.0256,1,0.0019,0.0019,26,15

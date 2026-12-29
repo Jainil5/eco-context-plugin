@@ -35,3 +35,12 @@ excluded because its tests timed out. Repaired memory and gated memory each reso
 about 15 points, so smaller effects remain possible. Without memory the agent already opened a correct file in 83\% of
 tasks, which may have left little for better localization to improve. The retrieval gain therefore did not translate into
 a measurable gain in task success.
+
+The replay above had no code search to compare with. A third study, also under a rule fixed in advance, added one. A
+linear ranker was trained on the six repositories above and scored once on 3,336 issues from 16 repositories not used
+before. Adding past fixes to the code search raised the share of truly changed files among the first five from 0.632 to
+0.648 ($+0.016$, 95\% CI $[0.009,0.022]$). Removing the experiences with $V<1$ first gave 0.638, a loss of 0.011
+($[0.005,0.016]$) relative to keeping them. Both intervals also exclude zero when repositories are resampled. Repairing
+the outdated experiences gave no improvement over keeping them unchanged, so the gain from repair reported above does
+not carry over to a system that already searches the code. The effects are small, and they concern localization only.
+Together the studies argue against validity as a hard gate; they do not show that repair is needed.
