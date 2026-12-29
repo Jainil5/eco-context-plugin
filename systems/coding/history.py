@@ -156,13 +156,12 @@ def load(repo: str, heads: list[str]) -> History:
 
 
 COLS = ["msg_vote", "msg_max", "msg_vote_wide", "diff_vote", "diff_max", "diff_vote_wide", "msg_vote_old", "diff_vote_old",
-        "freq", "freq_year", "freq_fix", "recent", "cochange"]
+        "freq", "freq_year", "freq_fix", "recent", "cochange", "bio_msg", "bio_diff"]
 CTX = ["msg_top", "diff_top", "msg_peak", "diff_peak", "n_commits"]
 
 
-def features(h: History, on: np.ndarray, issue: str, files: list[str], seeds: np.ndarray, now: int) -> tuple[np.ndarray, dict, np.ndarray, dict]:
-    """Per file of the current tree: votes from similar commits, habits, and spread from `seeds` (a weight per file) over
-    files that changed together. Also issue-level context, and function votes {(file number, short name): weight}."""
+def locate(h: History, on: np.ndarray, files: list[str]) -> np.ndarray:
+    """Number in `files` of every path ever seen, following renames; -1 when it is gone."""
     at = {p: i for i, p in enumerate(files)}
     where = np.full(len(h.names), -1)
     for n, p in enumerate(h.names):
@@ -174,6 +173,34 @@ def features(h: History, on: np.ndarray, issue: str, files: list[str], seeds: np
                 break
             q = past[-1]
         where[n] = at.get(q, -1)
+    return where
+
+
+def stale(h: History, on: np.ndarray, where: np.ndarray) -> np.ndarray:
+    """Per commit: has any function it touched been touched again by a later commit that exists at this point? Changes
+    outside functions count per file. The same rule as V < 1, read from history instead of comparing texts."""
+    if not hasattr(h, "_touch"):
+        ids: dict = {}
+        rows = [(int(c), int(f), ids.setdefault(n, len(ids))) for c, f in zip(h.pair_c, h.pair_f)
+                for n in (h.funcs.get((int(c), int(f))) or [""])]
+        h._touch = np.array(rows, dtype=np.int64).reshape(-1, 3)
+    c, f, n = h._touch.T
+    gone = c[on[c] & (where[f] < 0)]                   # a file that no longer exists cannot match either
+    ok = on[c] & (where[f] >= 0)
+    c, key = c[ok], where[f[ok]] * (n.max() + 1 if len(n) else 1) + n[ok]
+    uniq, inv = np.unique(key, return_inverse=True)
+    newest = np.zeros(len(uniq), dtype=np.int64)
+    np.maximum.at(newest, inv, c)
+    out = np.zeros(len(h.shas), dtype=bool)
+    out[c[newest[inv] > c]] = True
+    out[gone] = True
+    return out
+
+
+def features(h: History, on: np.ndarray, issue: str, files: list[str], seeds: np.ndarray, now: int) -> tuple[np.ndarray, dict, np.ndarray, dict]:
+    """Per file of the current tree: votes from similar commits, habits, and spread from `seeds` (a weight per file) over
+    files that changed together. Also issue-level context, and function votes {(file number, short name): weight}."""
+    where = locate(h, on, files)
     ok = on[h.pair_c] & (where[h.pair_f] >= 0) & (h.n_files[h.pair_c] <= MAX_FILES)
     C, F = h.pair_c[ok], where[h.pair_f[ok]]
     raw = h.pair_f[ok]
@@ -210,6 +237,7 @@ def features(h: History, on: np.ndarray, issue: str, files: list[str], seeds: np
                     for fn in h.funcs.get((int(C[j]), int(raw[j])), ()):
                         fn_votes[int(F[j]), fn] = fn_votes.get((int(F[j]), fn), 0.0) + float(pw[j])
         np.maximum.at(X[:, COLS.index(f"{name}_max")], F, (s[C] / max(s.max(), 1e-9) / np.sqrt(size[C])).astype(np.float32))
+    X[:, COLS.index("bio_msg")], X[:, COLS.index("bio_diff")] = (_biography(p, q, on & has, C, F, size, N) for p in (h.msg, h.diff))
     age = (now - h.time[C]) / (365 * 86400)
     X[:, COLS.index("freq")] = np.log1p(np.bincount(F, minlength=N))
     X[:, COLS.index("freq_year")] = np.log1p(np.bincount(F, age < 1, N))
@@ -222,3 +250,26 @@ def features(h: History, on: np.ndarray, issue: str, files: list[str], seeds: np
     own = np.bincount(F, (seeds / np.maximum(deg, 1))[F] / size[C], N)
     X[:, COLS.index("cochange")] = np.bincount(F, cw[C] / size[C], N) - own
     return X, ctx, np.bincount(F, minlength=N), fn_votes
+
+
+def _biography(post: Postings, query: Counter, on: np.ndarray, C: np.ndarray, F: np.ndarray, size: np.ndarray, N: int) -> np.ndarray:
+    """BM25 where a file's document is everything its past commits said: a term counts once per commit, shared among the
+    files of that commit. Issues are written in the language of commit messages more than in that of code."""
+    share = 1 / np.sqrt(size[C])
+    length = np.bincount(F, share, N)
+    alive = length > 0
+    n, mean = int(alive.sum()), length[alive].mean()
+    norm = 1.2 * (0.25 + 0.75 * length / mean)
+    out = np.zeros(N)
+    for t in sorted(query):
+        if t not in post.post:
+            continue
+        i, _ = post.post[t]
+        has = np.zeros(len(on), dtype=bool)
+        has[i] = True
+        has &= on
+        tf = np.bincount(F, share * has[C], N)
+        df = int((tf > 0).sum())
+        if df:
+            out += math.log(1 + (n - df + 0.5) / (df + 0.5)) * tf * 2.2 / (tf + norm)
+    return out

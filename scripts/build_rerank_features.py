@@ -12,7 +12,6 @@ import hashlib
 import json
 import math
 import pickle
-import random
 import subprocess
 import sys
 import time
@@ -25,15 +24,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from core.config import REPO_ROOT  # noqa: E402
 from systems.coding.codesearch import code_terms  # noqa: E402
 from systems.coding.history import COLS, load  # noqa: E402
-from systems.coding.state import Repo, file_state, is_test  # noqa: E402
+from systems.coding.state import Repo, file_state  # noqa: E402
+from build_history_features import pick  # noqa: E402
 
 FILES, PER_FILE, COMMITS = 30, 3, 40
 FN_TOKENS, MSG_TOKENS, ISSUE_TOKENS = 200, 64, 512
-
-
-def pick(rows: list[dict], n: int) -> list[dict]:
-    """The same random tasks whenever a project has more than n."""
-    return rows if len(rows) <= n else sorted(random.Random(0).sample(rows, n), key=lambda r: r["task"])
 
 
 class Encoder:
