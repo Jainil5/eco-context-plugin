@@ -10,7 +10,15 @@ The result this repo is organized around is the first table under **Results**: o
 other table is something smaller than the system — a proxy that makes no LLM calls, a granularity control, or one
 objective mechanism switched on inside `eco_spans` — and is labelled as such.
 
-## Newest result (2026-12-27): repair outdated memory, do not drop it
+## Newest result (2026-12-28): better pointers did not mean more bugs fixed
+
+We gave an agent four kinds of memory on 60 SWE-bench Verified tasks and graded it with the official tests. **ECO-locate
+showed no measurable benefit**: repaired memory and dropped memory each fixed 14 of 59 bugs (difference 0.000, 95% CI
+[-0.102, 0.085]); kept-as-is memory and no memory each fixed 13. The sample can only show gaps of about 15 points or
+more. The agent already opened a right file 83% of the time without memory, which may be why. Details and limits:
+[`results/2026-12-28/README.md`](results/2026-12-28/README.md).
+
+## Retrieval result (2026-12-27): repair outdated memory, do not drop it
 
 A coding agent's memory goes out of date as the code changes, and the common answer, including our own paper's design,
 is to drop what no longer matches. Replaying real fixes from SWE-bench in history order says otherwise: over 1,291
@@ -23,7 +31,7 @@ code lines that no longer exist, and picks fixes to cover the code locations tha
 
 It beats relevance-only retrieval at 500 and 1,000 tokens (pre-registered); from 2,000 tokens the file-level advantage
 disappears, and most of the gain is the compact rendering. This measures whether the context points at the right
-code. No agent was run, so it is **not** a task-success result. Full tables, controls and caveats:
+code, **not** task success; the agent run above found no gain there. Full tables, controls and caveats:
 [`results/2026-12-27/README.md`](results/2026-12-27/README.md).
 
 Everything below is the earlier LongMemEval study.

@@ -1,7 +1,7 @@
 # Results, 2026-12-27
 
 New round. The archive in `results/tables/` is untouched. No LLM was called anywhere here, so nothing below is answer
-accuracy or task success; those need a reader/agent model and are the next step.
+accuracy or task success; those need a reader or agent model. The agent run followed in `results/2026-12-28/`.
 
 ## 1. Past fixes as agent memory (the paper's setting)
 

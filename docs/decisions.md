@@ -115,9 +115,15 @@ often-fixed paths scored 0.92 on it.
 All 948 gold session ids start with `answer_`, none of the 22,919 others do, and contexts print them. The n=8
 full-view probes of 2026-10-24 (`005417`, `010714`) were run with the leak and should not be cited.
 
+## D-012 · 2026-12-28 · ECO-locate does not measurably raise task success
+
+Registered agent run (`configs/agent.yaml`, `results/2026-12-28/`): repair minus drop on resolved is 0.000
+[-0.102, 0.085], n = 59, and on editing a right file -0.034 [-0.136, 0.068]. Neither claim is made. The retrieval
+result in D-010 stands, but no text may present it as making agents fix more bugs. n = 59 only excludes large effects.
+
 ## Next, in order
 
-1. Task success: a real agent on SWE-bench Verified with four arms (no memory, relevance, gate, eco-locate). Needs a
-   paid model and an execution sandbox. This decides whether the finding matters; REM reports it may not.
-2. Necessity N and task compatibility T can only be estimated from those agent outcomes. Neither is tested yet.
+1. Only if task success is still the goal: a new registered run where finding the code is the hard part (tasks an agent
+   without memory fails to locate, chosen on separate data) with a stronger model and several hundred tasks.
+2. Necessity N and task compatibility T need agent outcomes that differ between arms; this run gives almost none.
 3. LongMemEval QA for `eco_compact` with a reader and a different judge.

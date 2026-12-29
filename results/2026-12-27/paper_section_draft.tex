@@ -6,7 +6,7 @@
 %   - abstract and conclusion: "a hard validity gate"
 \subsection{Preliminary Replay Study: Gate or Repair?}
 \label{sec:ecopilot}
-The retrieval half of H1 was tested without running an agent. Fixes from SWE-bench~\cite{jimenez2023swebench} were
+The retrieval half of H1 was first tested without running an agent. Fixes from SWE-bench~\cite{jimenez2023swebench} were
 replayed in order: a fix becomes an experience only at the commit where its code appears in the repository history,
 and every later issue is a task. Two repositories (pytest, xarray) were used for design and four (sphinx,
 scikit-learn, sympy, django) were run once, under a rule fixed in advance. Of their tasks, 1,291 have at least one earlier
@@ -26,4 +26,12 @@ moved files, and drop only the code lines that no longer exist. Combined with a 
 objective over code locations, this reached 0.495 at 500 tokens ($+0.153$, $[0.134,0.174]$, over relevance-only) and
 0.502 at 1,000 ($+0.055$, $[0.038,0.072]$); from 2,000 tokens the advantage on this measure disappears. Ablations
 attribute most of the gain to the compact rendering and a smaller, significant part to repair. The study measures
-whether the context points at the right code, not whether an agent resolves the issue, which remains to be tested.
+whether the context points at the right code, not whether an agent resolves the issue.
+
+That second question was tested separately, again under a rule fixed in advance. An agent based on a 20-billion-parameter
+open model attempted 60 short SWE-bench Verified tasks under four conditions, graded by the official tests; one task was
+excluded because its tests timed out. Repaired memory and gated memory each resolved 14 of 59 tasks (difference 0.000,
+95\% CI $[-0.102,0.085]$), and unmodified memory and no memory each resolved 13. The study can only detect differences of
+about 15 points, so smaller effects remain possible. Without memory the agent already opened a correct file in 83\% of
+tasks, which may have left little for better localization to improve. The retrieval gain therefore did not translate into
+a measurable gain in task success.
