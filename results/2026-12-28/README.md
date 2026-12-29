@@ -3,7 +3,7 @@
 This folder will hold the results of the registered agent run
 (`configs/agent.yaml`): 60 SWE-bench Verified tasks, four memory arms each.
 
-**Status: 59 of 60 tasks run, none graded yet.** Nothing here supports a
+**Status: 60 of 60 tasks run, none graded yet.** Nothing here supports a
 conclusion about any arm. The rule is fixed in the config, and the result will
 be reported whatever it is.
 
