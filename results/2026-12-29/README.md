@@ -123,7 +123,8 @@ so only the test above counts as evidence.
   achieves.
 - *Drop* also leaves fewer memories. No arm dropped the same number at random,
   so the result says that dropping costs accuracy, not that stale memories are
-  better than intact ones.
+  better than intact ones. The [next test](../2026-12-30/README.md) added that control: there, dropping
+  stale commits did no better than dropping at random.
 - "Stale" means the text changed. A filter that reads the code and judges
   whether the lesson still holds could do better; it was not tested.
 - The ranker is linear, and only Python projects from SWE-bench were used.
@@ -137,6 +138,8 @@ so only the test above counts as evidence.
 - `rank_test_{rankers,differences,projects}` (`.png`, `.pdf`): the charts, drawn from these tables by
   `scripts/make_rank_figures.py results/2026-12-29/rank_test`.
 - `design_cv_*`: the design-stage results.
+- `history_design_*`: design-stage results of the next model, ECO-History, on 22 projects. Not a test; its final test is
+  in [2026-12-30](../2026-12-30/README.md).
 
 To rerun: `scripts/build_coding_bench.py`, `scripts/build_rank_features.py` and
 `scripts/build_dense_files.py`, then

@@ -10,7 +10,24 @@ The result this repo is organized around is the first table under **Results**: o
 other table is something smaller than the system — a proxy that makes no LLM calls, a granularity control, or one
 objective mechanism switched on inside `eco_spans` — and is labelled as such.
 
-## Newest result (2026-12-29): do not throw stale memories away
+## Newest result (2026-12-30): ECO-History finds more of the right files
+
+ECO-History ranks the files an issue needs changed from code search, a small code reader and the project's commit
+history, with no LLM calls. On 1,437 issues from 15 projects never used before, all three registered claims hold:
+
+- It finds 0.689 of the right files in its top five, against 0.650 for SweRankEmbed-Small searching the whole codebase
+  (+0.039, 95% CI [0.025, 0.054]).
+- Commit history adds to the same model without it, but only just (+0.008, [0.0005, 0.015]). Most of the lead over SweRank
+  comes from combining code search with the reader.
+- Dropping commits whose code has changed since costs 0.014 [0.007, 0.022], and does no better than dropping the same
+  number at random.
+
+![Files found by each ranker](results/2026-12-30/history_test_rankers.png)
+
+This is about finding files, not fixing bugs. Details and limits:
+[`results/2026-12-30/README.md`](results/2026-12-30/README.md).
+
+## Earlier ranking test (2026-12-29): do not throw stale memories away
 
 On 3,336 issues from 16 projects never used before, adding past fixes to a code search raised the share of right files
 in the top five from 0.632 to 0.648 (+0.016, 95% CI [0.009, 0.022]). Dropping the memories whose code had changed lost

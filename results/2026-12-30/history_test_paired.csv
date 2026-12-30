@@ -1,0 +1,65 @@
+ranker,baseline,metric,n,diff,ci_low,ci_high,projects,project_ci_low,project_ci_high,better,worse,projects_better,projects_worse
+eco-history,swerank,files@1,1437,0.0364,0.0197,0.0532,15,0.0014,0.0675,155,78,12,3
+eco-history,swerank,files@5,1437,0.0488,0.0364,0.0615,15,0.0351,0.0621,176,52,15,0
+eco-history,swerank,files@10,1437,0.0414,0.0314,0.0517,15,0.0267,0.0551,167,37,14,1
+eco-history,swerank,acc@5,1437,0.0459,0.032,0.0598,15,0.034,0.0579,84,18,15,0
+eco-history,"swerank, whole codebase",files@1,1437,0.0221,0.0047,0.0402,15,-0.014,0.0534,151,100,9,6
+eco-history,"swerank, whole codebase",files@5,1437,0.039,0.0251,0.0535,15,0.0229,0.0543,188,77,14,1
+eco-history,"swerank, whole codebase",files@10,1437,0.04,0.0267,0.0532,15,0.0252,0.0544,201,80,14,1
+eco-history,"swerank, whole codebase",acc@5,1437,0.0397,0.0251,0.055,15,0.0243,0.055,92,35,13,1
+eco-history,code+reader,files@1,1437,0.0033,-0.0079,0.0145,15,-0.0154,0.0203,60,52,9,6
+eco-history,code+reader,files@5,1437,0.0078,0.0005,0.0149,15,0.0022,0.0132,79,43,11,4
+eco-history,code+reader,files@10,1437,0.0147,0.0076,0.022,15,0.0083,0.0214,83,34,13,2
+eco-history,code+reader,acc@5,1437,0.009,0.0007,0.0181,15,0.0014,0.0167,27,14,8,3
+eco-history,"eco-history, stale dropped",files@1,1437,0.0007,-0.0108,0.0119,15,-0.0151,0.0145,56,51,9,5
+eco-history,"eco-history, stale dropped",files@5,1437,0.0144,0.0071,0.0219,15,0.0068,0.0221,93,37,13,2
+eco-history,"eco-history, stale dropped",files@10,1437,0.014,0.0076,0.0209,15,0.0076,0.0208,84,27,13,2
+eco-history,"eco-history, stale dropped",acc@5,1437,0.0153,0.0063,0.0244,15,0.0084,0.0228,34,12,10,0
+eco-history,"eco-history, random dropped",files@1,1437,-0.0033,-0.0146,0.0077,15,-0.0141,0.007,49,50,6,8
+eco-history,"eco-history, random dropped",files@5,1437,0.0093,0.0022,0.0166,15,0.0003,0.0188,74,44,10,3
+eco-history,"eco-history, random dropped",files@10,1437,0.0089,0.0018,0.0162,15,0.001,0.0167,65,34,11,4
+eco-history,"eco-history, random dropped",acc@5,1437,0.009,0.0,0.0181,15,-0.0027,0.0204,28,15,7,2
+"eco-history, stale dropped","eco-history, random dropped",files@1,1437,-0.004,-0.014,0.0057,15,-0.0136,0.0055,39,45,7,7
+"eco-history, stale dropped","eco-history, random dropped",files@5,1437,-0.0051,-0.0126,0.0023,15,-0.0129,0.0033,44,67,4,11
+"eco-history, stale dropped","eco-history, random dropped",files@10,1437,-0.0051,-0.0112,0.0009,15,-0.0108,0.0003,33,57,5,9
+"eco-history, stale dropped","eco-history, random dropped",acc@5,1437,-0.0063,-0.0153,0.0021,15,-0.0167,0.004,16,25,5,8
+"eco-history, stale dropped",code+reader,files@1,1437,0.0026,-0.0053,0.0102,15,-0.0047,0.0097,32,29,7,6
+"eco-history, stale dropped",code+reader,files@5,1437,-0.0067,-0.0129,-0.0007,15,-0.0117,-0.0011,32,53,3,10
+"eco-history, stale dropped",code+reader,files@10,1437,0.0007,-0.004,0.0057,15,-0.004,0.0052,32,40,8,5
+"eco-history, stale dropped",code+reader,acc@5,1437,-0.0063,-0.0139,0.0014,15,-0.0121,0.0,11,20,2,9
+eco-history,code+reader+issues,files@1,1437,0.002,-0.0093,0.0137,15,-0.0113,0.0133,60,54,11,4
+eco-history,code+reader+issues,files@5,1437,0.0068,-0.0007,0.0142,15,-0.0008,0.015,74,43,8,5
+eco-history,code+reader+issues,files@10,1437,0.0077,0.001,0.0145,15,0.0021,0.0134,68,31,11,4
+eco-history,code+reader+issues,acc@5,1437,0.009,0.0,0.0181,15,0.0,0.0173,28,15,9,2
+eco-history,code+reader+habits,files@1,1437,0.0005,-0.0107,0.0118,15,-0.0186,0.0176,53,51,6,8
+eco-history,code+reader+habits,files@5,1437,0.008,0.0018,0.0143,15,0.0051,0.0108,72,39,13,0
+eco-history,code+reader+habits,files@10,1437,0.0105,0.0047,0.0166,15,0.0032,0.0173,63,28,11,4
+eco-history,code+reader+habits,acc@5,1437,0.0111,0.0035,0.0195,15,0.0054,0.0174,26,10,9,0
+eco-history,code+reader+words,files@1,1437,0.0006,-0.0078,0.0089,15,-0.0109,0.0111,29,27,7,7
+eco-history,code+reader+words,files@5,1437,0.0011,-0.0041,0.0062,15,-0.0032,0.006,41,33,7,6
+eco-history,code+reader+words,files@10,1437,0.0075,0.0028,0.0126,15,0.0038,0.0116,33,10,13,1
+eco-history,code+reader+words,acc@5,1437,0.0028,-0.0035,0.009,15,-0.0035,0.0095,13,9,4,3
+eco-history,code+reader+meaning,files@1,1437,-0.0008,-0.0079,0.0061,15,-0.0085,0.0074,22,21,5,7
+eco-history,code+reader+meaning,files@5,1437,0.0084,0.0026,0.0145,15,0.0018,0.0162,50,25,12,3
+eco-history,code+reader+meaning,files@10,1437,0.0066,0.0008,0.0125,15,0.0002,0.0129,49,27,9,5
+eco-history,code+reader+meaning,acc@5,1437,0.0097,0.0035,0.0167,15,0.002,0.0181,19,5,10,2
+eco-history,"eco-history, no reader",files@1,1437,0.0719,0.0562,0.0876,15,0.0396,0.1177,162,44,14,1
+eco-history,"eco-history, no reader",files@5,1437,0.0323,0.0202,0.0445,15,0.0165,0.0485,138,65,14,1
+eco-history,"eco-history, no reader",files@10,1437,0.0062,-0.0037,0.0162,15,-0.0061,0.0185,101,63,7,7
+eco-history,"eco-history, no reader",acc@5,1437,0.0299,0.0167,0.0438,15,0.01,0.0494,73,30,12,3
+"eco-history, no reader",code,files@1,1437,-0.0027,-0.0148,0.0096,15,-0.0158,0.0102,73,67,7,8
+"eco-history, no reader",code,files@5,1437,0.0281,0.0175,0.0396,15,0.0156,0.041,135,62,13,2
+"eco-history, no reader",code,files@10,1437,0.0337,0.0234,0.0443,15,0.0207,0.0457,137,46,13,2
+"eco-history, no reader",code,acc@5,1437,0.0278,0.0153,0.0411,15,0.0164,0.0402,63,23,13,1
+eco-history,code,files@1,1437,0.0691,0.0523,0.086,15,0.0352,0.1183,184,60,14,1
+eco-history,code,files@5,1437,0.0604,0.047,0.0741,15,0.0373,0.0849,206,64,15,0
+eco-history,code,files@10,1437,0.04,0.0293,0.0508,15,0.0238,0.0564,168,44,14,1
+eco-history,code,acc@5,1437,0.0578,0.0424,0.0731,15,0.032,0.0849,111,28,13,1
+code+reader,code,files@1,1437,0.0659,0.0505,0.0821,15,0.028,0.1176,164,48,12,3
+code+reader,code,files@5,1437,0.0527,0.0402,0.0654,15,0.0296,0.0774,177,59,13,2
+code+reader,code,files@10,1437,0.0252,0.0159,0.0349,15,0.0105,0.0417,131,47,12,3
+code+reader,code,acc@5,1437,0.0487,0.0348,0.0633,15,0.0244,0.0752,95,25,11,1
+code+reader,swerank,files@1,1437,0.0331,0.0182,0.0486,15,0.0068,0.0554,136,67,12,3
+code+reader,swerank,files@5,1437,0.0411,0.0294,0.053,15,0.0306,0.0518,153,59,15,0
+code+reader,swerank,files@10,1437,0.0267,0.0176,0.0363,15,0.0145,0.0388,141,55,13,2
+code+reader,swerank,acc@5,1437,0.0369,0.0237,0.0501,15,0.0251,0.0497,72,19,14,0

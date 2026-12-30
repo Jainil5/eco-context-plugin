@@ -109,6 +109,8 @@ def main() -> None:
     ax.set_yticks(range(len(diffs)), [d[2] for d in diffs])
     save(fig, "differences")
 
+    if ("all", "swerank, whole codebase") in mean:      # the stronger version, and the one in the registered claim
+        ref, ref_label, note = "swerank, whole codebase", "SweRank, whole codebase", args.get("note", "")
     projects = [r["tasks"] for r in summary if r["ranker"] == main_ and r["tasks"] != "all" and " " not in r["tasks"]]
     pts = sorted(((float(mean[p, main_][M]), float(mean[p, ref][M]), p) for p in projects), key=lambda t: t[1] - t[0])
     fig, ax = axes(len(pts), f"Project by project: {own} against {ref_label}", "files@5 per project, largest gain first. "

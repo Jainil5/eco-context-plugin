@@ -1,0 +1,16 @@
+project,tasks,commits,files,stale_share
+compose,100,3922,48,0.8
+GitPython,68,1695,39,0.835
+celery,100,8155,216,0.858
+youtube-dl,100,16798,841,0.922
+cryptography,100,5709,140,0.794
+twisted,69,21942,668,0.811
+mmdetection,100,1179,737,0.906
+lightning,100,2030,99,0.856
+scipy,100,9727,339,0.8
+jax,100,3544,109,0.836
+wagtail,100,8243,774,0.834
+prefect,100,7191,285,0.844
+airflow,100,13018,1738,0.875
+ray,100,3417,776,0.836
+dagster,100,8395,1770,0.913

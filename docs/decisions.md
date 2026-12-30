@@ -129,6 +129,15 @@ by project. Repair minus keep is 0.000 and learned trust minus keep -0.003 [-0.0
 narrows D-010: validity should not be a gate, but the repair step has no measured value beside code search. These test
 projects are now seen and cannot be used as a test again.
 
+## D-014 · 2026-12-30 · ECO-History passes its test; staleness is no reason to drop a commit
+
+Registered test (`configs/history.yaml`, commit `953d188`, `results/2026-12-30/`), 1,437 issues, 15 unseen projects,
+files@5: +0.039 [0.025, 0.054] over SweRankEmbed-Small on the whole codebase; +0.008 [0.0005, 0.015] from commit history;
++0.014 [0.007, 0.022] for keeping stale commits. All three also hold resampled by project. Stale dropped minus random
+dropped is -0.005 [-0.013, 0.002], so the stale rule picks no better than chance, and D-013 should be read as "less memory
+is worse", not "stale memories are better". The memory gain is small: do not credit it with the lead over SweRank,
+which is mostly code search plus the reader. These 15 projects are now seen and cannot be used as a test again.
+
 ## Next, in order
 
 1. Only if task success is still the goal: a new registered run where finding the code is the hard part (tasks an agent
